@@ -76,7 +76,7 @@ function App() {
     if (savedCode) {
       setCode(savedCode)
     } else {
-      setCode(currentLesson.starterCode)
+      setCode('')
     }
     setRunResult(null)
     setShowHint(false)
@@ -159,13 +159,19 @@ function App() {
   }, [runCode])
 
   const handleReset = useCallback(() => {
+    setCode('')
+    localStorage.removeItem(`ts-code-${currentLessonId}`)
+    setRunResult(null)
+    setIsValidated(false)
+  }, [currentLessonId])
+
+  const handleLoadExercise = useCallback(() => {
     if (currentLesson) {
       setCode(currentLesson.starterCode)
-      localStorage.removeItem(`ts-code-${currentLessonId}`)
       setRunResult(null)
       setIsValidated(false)
     }
-  }, [currentLesson, currentLessonId])
+  }, [currentLesson])
 
   // Challenge-gated actions
   const handleRequestHint = useCallback(() => {
@@ -256,6 +262,7 @@ function App() {
             onChange={setCode}
             onRun={handleRun}
             onReset={handleReset}
+            onLoadExercise={handleLoadExercise}
             onShowAnswer={handleRequestAnswer}
             isRunning={isRunning}
           />

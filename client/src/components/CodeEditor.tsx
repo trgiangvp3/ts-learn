@@ -5,11 +5,12 @@ interface CodeEditorProps {
   onChange: (code: string) => void
   onRun: () => void
   onReset: () => void
+  onLoadExercise: () => void
   onShowAnswer: () => void
   isRunning: boolean
 }
 
-function CodeEditor({ code, onChange, onRun, onReset, onShowAnswer, isRunning }: CodeEditorProps) {
+function CodeEditor({ code, onChange, onRun, onReset, onLoadExercise, onShowAnswer, isRunning }: CodeEditorProps) {
   return (
     <div className="flex flex-col flex-1 min-h-0">
       {/* Toolbar */}
@@ -19,6 +20,12 @@ function CodeEditor({ code, onChange, onRun, onReset, onShowAnswer, isRunning }:
         </div>
         <div className="flex items-center gap-2">
           <button
+            onClick={onLoadExercise}
+            className="px-3 py-1.5 text-xs bg-blue-700 hover:bg-blue-600 text-blue-100 rounded transition-colors"
+          >
+            🎯 Làm bài tập
+          </button>
+          <button
             onClick={onShowAnswer}
             className="px-3 py-1.5 text-xs bg-gray-700 hover:bg-gray-600 text-gray-300 rounded transition-colors"
           >
@@ -27,8 +34,9 @@ function CodeEditor({ code, onChange, onRun, onReset, onShowAnswer, isRunning }:
           <button
             onClick={onReset}
             className="px-3 py-1.5 text-xs bg-gray-700 hover:bg-gray-600 text-gray-300 rounded transition-colors"
+            title="Xóa trắng editor"
           >
-            🔄 Reset
+            🔄 Xóa
           </button>
           <button
             onClick={onRun}
