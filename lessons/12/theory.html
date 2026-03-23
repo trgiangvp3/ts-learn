@@ -1,0 +1,211 @@
+<h3>1. Tại sao cần chia code thành nhiều file?</h3>
+<p>Khi chương trình lớn lên, viết tất cả code trong một file sẽ trở nên hỗn loạn và khó quản lý. Hãy tưởng tượng một cuốn sách 500 trang mà không chia chương — bạn sẽ không bao giờ tìm được thông tin cần thiết!</p>
+<p><strong>Module</strong> là cách TypeScript cho phép bạn chia code thành nhiều file riêng biệt, mỗi file đảm nhận một nhiệm vụ cụ thể. Lợi ích:</p>
+<ul>
+<li><strong>Dễ quản lý</strong>: Mỗi file nhỏ, dễ đọc, dễ sửa</li>
+<li><strong>Tái sử dụng</strong>: Viết một lần, dùng nhiều nơi (import vào bất kỳ file nào cần)</li>
+<li><strong>Tránh xung đột tên</strong>: Mỗi module có phạm vi riêng, biến trong file này không ảnh hưởng file khác</li>
+<li><strong>Làm việc nhóm</strong>: Nhiều người có thể làm việc trên các file khác nhau mà không conflict</li>
+<li><strong>Test dễ dàng</strong>: Test từng module độc lập</li>
+</ul>
+
+<h3>2. export — Xuất ra để file khác dùng</h3>
+<p>Để một biến, function, hoặc class có thể được dùng ở file khác, bạn phải <code>export</code> nó:</p>
+
+<p><strong>Named Export (Xuất có tên)</strong> — Xuất nhiều thứ từ một file:</p>
+<pre><code>// file: utils.ts
+// Trong thực tế, các hàm này sẽ được export ra file khác
+// export function cong(...)
+// export function tru(...)
+// export const PI = 3.14159;
+
+function cong(a: number, b: number): number {
+  return a + b;
+}
+
+function tru(a: number, b: number): number {
+  return a - b;
+}
+
+const PI = 3.14159;
+
+// Kiểm tra các hàm hoạt động
+console.log("cong(2, 3) =", cong(2, 3));
+console.log("tru(10, 4) =", tru(10, 4));
+console.log("PI =", PI);</code></pre>
+<p>Bạn có thể export ngay khi khai báo (thêm <code>export</code> trước) hoặc export ở cuối file:</p>
+<pre><code>// Cách 2: export ở cuối file
+function nhan(a: number, b: number): number {
+  return a * b;
+}
+function chia(a: number, b: number): number {
+  return a / b;
+}
+// Trong thực tế: export { nhan, chia };
+
+console.log("nhan(3, 4) =", nhan(3, 4));
+console.log("chia(15, 3) =", chia(15, 3));</code></pre>
+
+<p><strong>Default Export (Xuất mặc định)</strong> — Mỗi file chỉ có MỘT default export:</p>
+<pre><code>// file: Calculator.ts
+// Trong thực tế: export default class Calculator { ... }
+class Calculator {
+  add(a: number, b: number): number {
+    return a + b;
+  }
+  subtract(a: number, b: number): number {
+    return a - b;
+  }
+}
+
+const calc = new Calculator();
+console.log("calc.add(5, 3) =", calc.add(5, 3));
+console.log("calc.subtract(10, 4) =", calc.subtract(10, 4));</code></pre>
+<p>Default export thường dùng khi file chỉ xuất một thứ chính (một class, một function chính).</p>
+
+<h3>3. import — Nhập vào để sử dụng</h3>
+<p><strong>Import named export</strong> — dùng dấu ngoặc nhọn <code>{ }</code>:</p>
+<pre><code>// Trong thực tế, đây sẽ là import từ file khác:
+// import { cong, tru, PI } from './utils';
+
+// Mô phỏng: giả sử đã import các hàm từ utils.ts
+function cong(a: number, b: number): number { return a + b; }
+function tru(a: number, b: number): number { return a - b; }
+const PI = 3.14159;
+
+console.log("cong(2, 3) =", cong(2, 3));   // 5
+console.log("PI =", PI);                    // 3.14159</code></pre>
+
+<p><strong>Import default export</strong> — không cần dấu ngoặc nhọn, có thể đặt tên tùy ý:</p>
+<pre><code>// Trong thực tế, đây sẽ là import từ file khác:
+// import Calculator from './Calculator';
+// hoặc đặt tên khác:
+// import MayTinh from './Calculator';
+
+// Mô phỏng: giả sử đã import class Calculator
+class Calculator {
+  add(a: number, b: number): number { return a + b; }
+}
+
+// Có thể đặt tên bất kỳ khi import default
+const MayTinh = Calculator;
+const mt = new MayTinh();
+console.log("Import default — mt.add(10, 20) =", mt.add(10, 20));</code></pre>
+
+<p><strong>Import tất cả</strong> — dùng <code>* as</code>:</p>
+<pre><code>// Trong thực tế, đây sẽ là import từ file khác:
+// import * as MathUtils from './utils';
+
+// Mô phỏng: gom tất cả vào một object giống import * as
+const MathUtils = {
+  cong: (a: number, b: number): number => a + b,
+  tru: (a: number, b: number): number => a - b,
+  PI: 3.14159
+};
+
+console.log("MathUtils.cong(2, 3) =", MathUtils.cong(2, 3));
+console.log("MathUtils.PI =", MathUtils.PI);</code></pre>
+
+<p><strong>Import kết hợp</strong> — vừa default vừa named:</p>
+<pre><code>// Trong thực tế, đây sẽ là import từ file khác:
+// import Calculator, { cong, tru } from './math';
+
+// Mô phỏng: import kết hợp default và named
+class Calculator {
+  multiply(a: number, b: number): number { return a * b; }
+}
+function cong(a: number, b: number): number { return a + b; }
+function tru(a: number, b: number): number { return a - b; }
+
+const calc = new Calculator();
+console.log("Import kết hợp:");
+console.log("  cong(1, 2) =", cong(1, 2));
+console.log("  tru(5, 3) =", tru(5, 3));
+console.log("  calc.multiply(4, 5) =", calc.multiply(4, 5));</code></pre>
+
+<h3>4. Đổi tên khi import/export (alias)</h3>
+<p>Dùng <code>as</code> để đổi tên khi import hoặc export:</p>
+<pre><code>// Trong thực tế, đây sẽ là import từ file khác:
+// import { cong as add, tru as subtract } from './utils';
+
+// Mô phỏng: đổi tên (alias) khi import
+function cong(a: number, b: number): number { return a + b; }
+function tru(a: number, b: number): number { return a - b; }
+
+// Dùng alias — đổi tên thành tiếng Anh
+const add = cong;
+const subtract = tru;
+
+console.log("Alias: add(2, 3) =", add(2, 3));       // 5
+console.log("Alias: subtract(10, 4) =", subtract(10, 4)); // 6
+
+// Trong thực tế khi export, có thể đổi tên:
+// export { nhan as multiply, chia as divide };</code></pre>
+<p>Alias hữu ích khi tên bị trùng hoặc bạn muốn tên ngắn gọn hơn.</p>
+
+<h3>5. Re-export — Xuất lại từ file khác</h3>
+<p>Bạn có thể tạo một file "index" để gom các export từ nhiều file lại:</p>
+<pre><code>// file: index.ts — Re-export gom các module lại
+// Trong thực tế:
+// export { cong, tru } from './utils';
+// export { default as Calculator } from './Calculator';
+// export { loginHelper } from './helpers';
+
+// Mô phỏng: tạo các hàm rồi gom vào một object "index"
+function cong(a: number, b: number): number { return a + b; }
+function tru(a: number, b: number): number { return a - b; }
+function loginHelper(user: string): string { return `Đăng nhập: ${user}`; }
+
+// Gom tất cả lại (giống re-export từ index.ts)
+const index = { cong, tru, loginHelper };
+
+console.log("Re-export qua index:");
+console.log("  index.cong(5, 5) =", index.cong(5, 5));
+console.log("  index.loginHelper('admin') =", index.loginHelper("admin"));</code></pre>
+<p>Điều này giúp người dùng chỉ cần import từ một nơi thay vì nhiều file khác nhau.</p>
+
+<h3>6. Cấu trúc project Playwright thực tế</h3>
+<p>Trong một dự án Playwright, code thường được tổ chức như sau:</p>
+<pre><code>// Cấu trúc project Playwright thực tế:
+// project/
+// ├── tests/
+// │   ├── login.spec.ts      → import { test, expect } from '@playwright/test'
+// │   ├── checkout.spec.ts   → import { LoginPage } from '../pages/login'
+// │   └── search.spec.ts
+// ├── pages/
+// │   ├── login.page.ts      → export class LoginPage { ... }
+// │   ├── home.page.ts       → export class HomePage { ... }
+// │   └── index.ts           → re-export tất cả pages
+// ├── helpers/
+// │   ├── auth.helper.ts     → export function login() { ... }
+// │   └── data.helper.ts     → export function generateUser() { ... }
+// └── playwright.config.ts
+
+// Mô phỏng cấu trúc trên trong một file:
+class LoginPage {
+  url = "/login";
+  login(user: string, pass: string): string {
+    return `Đăng nhập ${user} tại ${this.url}`;
+  }
+}
+
+class HomePage {
+  getTitle(): string { return "Trang chủ"; }
+}
+
+function generateUser(): { name: string; email: string } {
+  return { name: "TestUser", email: "test@example.com" };
+}
+
+// Sử dụng — giống như import từ các file khác nhau
+const loginPage = new LoginPage();
+const homePage = new HomePage();
+const user = generateUser();
+
+console.log(loginPage.login(user.name, "pass123"));
+console.log("Tiêu đề:", homePage.getTitle());
+console.log("User tạo ra:", user);</code></pre>
+<p>Mỗi file có trách nhiệm riêng, và import/export kết nối chúng lại với nhau.</p>
+
+<h3>7. Lưu ý quan trọng cho bài tập</h3>
+<p>Vì playground của chúng ta chạy từng file đơn lẻ, chúng ta không thể thực sự import/export giữa các file. Trong bài tập, chúng ta sẽ <strong>mô phỏng</strong> bằng cách viết code trong cùng một file nhưng đánh dấu rõ phần nào sẽ export, phần nào sẽ import. Mục tiêu là bạn hiểu cú pháp và cách tổ chức.</p>

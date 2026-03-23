@@ -1,0 +1,1 @@
+Trong Playwright, if/else được dùng để kiểm tra điều kiện trước khi thực hiện action. Ví dụ: kiểm tra xem một element có visible không trước khi click.

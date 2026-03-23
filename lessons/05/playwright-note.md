@@ -1,0 +1,1 @@
+Trong Playwright, array và vòng lặp dùng để xử lý danh sách elements. Ví dụ: lấy tất cả các link trên trang rồi duyệt qua từng link.

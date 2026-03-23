@@ -1,0 +1,145 @@
+<h3>1. Arrow Function là gì?</h3>
+<p>Arrow function (hàm mũi tên) là cách viết function ngắn gọn hơn, được giới thiệu từ ES6. Nó dùng dấu <code>=></code> (mũi tên) thay cho từ khóa <code>function</code>. Hãy so sánh:</p>
+<pre><code>// Function thường
+function congThuong(a: number, b: number): number {
+  return a + b;
+}
+console.log("Function thường - congThuong(3, 5):", congThuong(3, 5)); // 8
+
+// Arrow function
+const congArrow = (a: number, b: number): number => {
+  return a + b;
+};
+console.log("Arrow function - congArrow(3, 5):", congArrow(3, 5)); // 8</code></pre>
+<p>Cả hai đều hoạt động giống nhau. Arrow function được gán cho một <strong>biến const</strong> (hoặc let), không dùng từ khóa <code>function</code>. Trong TypeScript và Playwright hiện đại, arrow function là cách viết phổ biến nhất.</p>
+
+<h3>2. Cú pháp ngắn gọn</h3>
+<p>Arrow function có nhiều cách viết tắt giúp code gọn hơn:</p>
+<p><strong>Implicit return (trả về ngầm)</strong> — Nếu function chỉ có một biểu thức, bạn bỏ dấu <code>{}</code> và từ khóa <code>return</code>:</p>
+<pre><code>// Dài
+const nhanDoiDai = (n: number): number => {
+  return n * 2;
+};
+console.log("Cách dài - nhanDoiDai(5):", nhanDoiDai(5)); // 10
+
+// Ngắn gọn — implicit return
+const nhanDoiNgan = (n: number): number => n * 2;
+console.log("Implicit return - nhanDoiNgan(5):", nhanDoiNgan(5)); // 10</code></pre>
+<p><strong>Một tham số — bỏ dấu ngoặc</strong>:</p>
+<pre><code>// Có ngoặc
+const chao = (ten: string): string => `Xin chào ${ten}!`;
+console.log(chao("An")); // "Xin chào An!"
+
+// Không ngoặc (chỉ khi 1 tham số, KHÔNG có kiểu dữ liệu)
+// Trong TypeScript thường giữ ngoặc vì cần chỉ định kiểu
+const numbers = [1, 2, 3];
+const doubled = numbers.map(n => n * 2); // OK vì TypeScript tự suy luận kiểu
+console.log("numbers:", numbers);
+console.log("doubled:", doubled); // [2, 4, 6]</code></pre>
+<p><strong>Nhiều dòng — dùng dấu ngoặc nhọn</strong>:</p>
+<pre><code>const tinhTong = (a: number, b: number): number => {
+  const ketQua = a + b;
+  console.log("Đang tính...");
+  return ketQua; // Phải có return khi dùng {}
+};
+console.log("tinhTong(10, 20):", tinhTong(10, 20)); // 30</code></pre>
+
+<h3>3. Arrow Function và <code>this</code></h3>
+<p>Đây là khác biệt quan trọng nhất giữa arrow function và function thường: <strong>arrow function không có <code>this</code> riêng</strong>. Nó "mượn" <code>this</code> từ scope bên ngoài (lexical this).</p>
+<pre><code>// Ví dụ thực tế
+const nguoi = {
+  ten: "An",
+
+  // Function thường: this = đối tượng nguoi
+  chaoThuong: function() {
+    console.log("Chào, tôi là " + this.ten); // OK: "An"
+  },
+
+  // Arrow function: this = scope bên ngoài (KHÔNG phải nguoi)
+  chaoArrow: () => {
+    console.log("Chào, tôi là " + (this as any).ten); // undefined!
+  }
+};
+
+nguoi.chaoThuong(); // "Chào, tôi là An"
+nguoi.chaoArrow();  // "Chào, tôi là undefined"</code></pre>
+<p><strong>Quy tắc đơn giản</strong>: Khi viết method (hàm bên trong object), dùng function thường. Khi viết callback hoặc hàm độc lập, dùng arrow function. Trong Playwright, bạn chủ yếu viết callback nên arrow function là lựa chọn đúng.</p>
+
+<h3>4. Arrow Function làm callback</h3>
+<p>Đây là nơi arrow function tỏa sáng nhất — làm callback cho các phương thức mảng:</p>
+<pre><code>const diemSo = [3, 7, 5, 9, 2, 8];
+console.log("diemSo:", diemSo);
+
+// forEach — lặp qua từng phần tử
+console.log("--- forEach ---");
+diemSo.forEach(d => console.log("Điểm: " + d));
+
+// map — biến đổi mỗi phần tử
+const diemNhan2 = diemSo.map(d => d * 2);
+console.log("map (nhân 2):", diemNhan2); // [6, 14, 10, 18, 4, 16]
+
+// filter — lọc phần tử thỏa điều kiện
+const diemCao = diemSo.filter(d => d >= 7);
+console.log("filter (>= 7):", diemCao); // [7, 9, 8]
+
+// sort — sắp xếp
+const sapXep = [...diemSo].sort((a, b) => a - b);
+console.log("sort (tăng dần):", sapXep); // [2, 3, 5, 7, 8, 9]
+
+// Kết hợp nhiều phương thức (chaining)
+console.log("--- Chaining: filter + map + forEach ---");
+diemSo
+  .filter(d => d >= 5)
+  .map(d => `Đậu: ${d}`)
+  .forEach(s => console.log(s));</code></pre>
+<p>So sánh với cách viết dài:</p>
+<pre><code>const diemSo2 = [3, 7, 5, 9, 2, 8];
+
+// Không dùng arrow function (dài dòng)
+const ketQua1 = diemSo2.filter(function(d) {
+  return d >= 5;
+});
+console.log("Không dùng arrow:", ketQua1);
+
+// Dùng arrow function (gọn gàng)
+const ketQua2 = diemSo2.filter(d => d >= 5);
+console.log("Dùng arrow:", ketQua2);
+// Cả hai cho cùng kết quả: [7, 5, 9, 8]</code></pre>
+
+<h3>5. Arrow Function với async/await</h3>
+<p>Khi kết hợp với <code>async/await</code>, arrow function thêm từ khóa <code>async</code> trước dấu ngoặc tham số:</p>
+<pre><code>// Async arrow function
+const layDuLieu = async (url: string): Promise&lt;string&gt; => {
+  // Giả lập async operation
+  const ketQua = await Promise.resolve("Dữ liệu từ " + url);
+  return ketQua;
+};
+
+// Gọi async function để thấy kết quả
+layDuLieu("https://example.com").then(data => {
+  console.log("layDuLieu:", data); // "Dữ liệu từ https://example.com"
+});
+
+// Đây chính là pattern mà Playwright dùng!
+// test('kiểm tra trang chủ', async ({ page }) => {
+//   await page.goto('https://example.com');
+//   await expect(page).toHaveTitle('Example');
+// });
+console.log("Pattern Playwright: test('...', async ({ page }) => { ... })");</code></pre>
+<p>Pattern <code>async () => { ... }</code> xuất hiện ở <strong>mọi test case</strong> trong Playwright. Bạn sẽ viết nó hàng trăm lần.</p>
+
+<h3>6. Khi nào dùng Arrow Function?</h3>
+<p><strong>Nên dùng arrow function khi:</strong></p>
+<ul>
+<li>Viết callback cho <code>map</code>, <code>filter</code>, <code>forEach</code>, <code>sort</code>, v.v.</li>
+<li>Viết hàm ngắn, đơn giản (1-2 dòng)</li>
+<li>Viết callback cho Playwright test, event handler</li>
+<li>Viết async function độc lập</li>
+</ul>
+<p><strong>Không nên dùng arrow function khi:</strong></p>
+<ul>
+<li>Viết method bên trong object (cần <code>this</code> riêng)</li>
+<li>Cần dùng <code>arguments</code> object (arrow function không có)</li>
+<li>Cần function hoisting (arrow function không được hoisted)</li>
+</ul>
+<p><strong>Trong thực tế</strong>: Khoảng 90% function bạn viết trong Playwright sẽ là arrow function. Đây là cú pháp mặc định của lập trình TypeScript hiện đại.</p>

@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4a4a4a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a5a5a;
+}
+
+/* ===== Theory Panel Styles ===== */
+
+.theory-content h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #60a5fa; /* blue-400 */
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #374151;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theory-content h3::before {
+  content: '▸';
+  color: #3b82f6;
+  font-size: 0.9rem;
+}
+
+.theory-content p {
+  margin-bottom: 0.75rem;
+  line-height: 1.75;
+  color: #d1d5db; /* gray-300 */
+}
+
+.theory-content ul {
+  list-style: none;
+  margin-bottom: 0.75rem;
+  padding-left: 0;
+}
+
+.theory-content ul li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.7;
+  color: #d1d5db;
+}
+
+.theory-content ul li::before {
+  content: '•';
+  position: absolute;
+  left: 0.3rem;
+  color: #60a5fa;
+  font-weight: bold;
+}
+
+.theory-content ol {
+  list-style: none;
+  counter-reset: ol-counter;
+  margin-bottom: 0.75rem;
+  padding-left: 0;
+}
+
+.theory-content ol li {
+  counter-increment: ol-counter;
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.7;
+  color: #d1d5db;
+}
+
+.theory-content ol li::before {
+  content: counter(ol-counter);
+  position: absolute;
+  left: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: #1e40af;
+  color: #93c5fd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  top: 0.15rem;
+}
+
+/* Inline code */
+.theory-content code {
+  background: rgba(59, 130, 246, 0.15);
+  color: #fbbf24; /* yellow-400 */
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-family: Consolas, 'Courier New', monospace;
+  font-variant-ligatures: none;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* Code blocks */
+.theory-content pre {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  position: relative;
+}
+
+.theory-content pre::before {
+  content: 'TypeScript';
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #1e40af;
+  color: #93c5fd;
+  font-size: 0.65rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px 0 6px 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Run button injected into code blocks */
+.run-code-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #16a34a;
+  color: #fff;
+  font-size: 0.65rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0 8px 0 6px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+  z-index: 2;
+}
+
+pre:hover .run-code-btn {
+  opacity: 1;
+}
+
+.run-code-btn:hover {
+  background: #15803d;
+}
+
+.theory-content pre code,
+pre code.hljs {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  display: block;
+  white-space: pre;
+  font-family: Consolas, 'Courier New', monospace;
+  font-variant-ligatures: none;
+}
+
+/* Override highlight.js background to match our theme */
+.hljs {
+  background: transparent !important;
+}
+
+/* Bold / strong */
+.theory-content strong {
+  color: #f9fafb; /* white */
+  font-weight: 600;
+}
+
+/* Emphasis */
+.theory-content em {
+  color: #c084fc; /* purple-400 */
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* Links (if any) */
+.theory-content a {
+  color: #60a5fa;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.theory-content a:hover {
+  color: #93c5fd;
+}
+
+/* Horizontal rules */
+.theory-content hr {
+  border: none;
+  border-top: 1px solid #374151;
+  margin: 1rem 0;
+}
+
+/* Blockquotes for tips/notes */
+.theory-content blockquote {
+  border-left: 3px solid #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+  color: #93c5fd;
+}
+
+.theory-content blockquote p {
+  margin-bottom: 0;
+  color: #93c5fd;
+}
+
+/* Tables (if used) */
+.theory-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+}
+
+.theory-content th {
+  background: #1e293b;
+  color: #60a5fa;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border: 1px solid #374151;
+  font-weight: 600;
+}
+
+.theory-content td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #374151;
+  color: #d1d5db;
+}
+
+.theory-content tr:nth-child(even) td {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+}
+
+.success-pulse {
+  animation: pulse-green 1s ease-in-out 3;
+}
+
+/* ===== Playwright note styling ===== */
+.playwright-note {
+  white-space: pre-wrap;
+  line-height: 1.7;
+}

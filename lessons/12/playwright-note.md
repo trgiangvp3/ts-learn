@@ -1,0 +1,1 @@
+Trong Playwright, bạn sẽ import rất nhiều thứ: import { test, expect } from '@playwright/test'. Bạn cũng sẽ export page objects và helper functions để tái sử dụng.

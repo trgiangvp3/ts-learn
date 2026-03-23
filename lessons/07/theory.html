@@ -1,0 +1,110 @@
+<h3>1. Function là gì?</h3>
+<p>Function (hàm) là một khối code được đặt tên, có thể tái sử dụng nhiều lần. Thay vì viết lại cùng một đoạn code, bạn gói nó vào một function và gọi lại khi cần. Function là nền tảng quan trọng nhất trong lập trình — mọi chương trình đều được xây dựng từ các function.</p>
+<p>Hãy tưởng tượng function như một <strong>công thức nấu ăn</strong>: bạn viết công thức một lần (định nghĩa function), và mỗi khi muốn nấu món đó, bạn chỉ cần làm theo công thức (gọi function). Nguyên liệu bạn bỏ vào là <strong>tham số (parameters)</strong>, món ăn hoàn thành là <strong>giá trị trả về (return value)</strong>.</p>
+
+<h3>2. Khai báo Function (Function Declaration)</h3>
+<p>Cách phổ biến nhất để tạo function trong TypeScript:</p>
+<pre><code>// Cú pháp khai báo function (ví dụ minh họa):
+// function tenHam(thamSo1: kieuDuLieu, thamSo2: kieuDuLieu): kieuTraVe {
+//   // code xử lý
+//   return ketQua;
+// }
+
+// Ví dụ thực tế:
+function tinhTich(a: number, b: number): number {
+  return a * b;
+}
+console.log("tinhTich(3, 4):", tinhTich(3, 4)); // 12</code></pre>
+<p>Ví dụ cụ thể:</p>
+<pre><code>function chaoMung(ten: string): string {
+  return "Xin chào, " + ten + "!";
+}
+console.log(chaoMung("Minh"));  // Xin chào, Minh!
+console.log(chaoMung("Lan"));   // Xin chào, Lan!
+console.log(chaoMung("Hùng"));  // Xin chào, Hùng!</code></pre>
+<p>Trong TypeScript, bạn <strong>phải chỉ định kiểu dữ liệu</strong> cho tham số. Kiểu trả về có thể để TypeScript tự suy luận, nhưng nên viết rõ để code dễ đọc hơn.</p>
+
+<h3>3. Arrow Function (Hàm mũi tên)</h3>
+<p>Arrow function là cách viết ngắn gọn hơn, được sử dụng rất phổ biến trong JavaScript/TypeScript hiện đại:</p>
+<pre><code>// Cú pháp arrow function (ví dụ minh họa):
+// const tenHam = (thamSo: kieuDuLieu): kieuTraVe => {
+//   return ketQua;
+// };
+
+// Ví dụ thực tế:
+const tinhHieu = (a: number, b: number): number => {
+  return a - b;
+};
+console.log("tinhHieu(10, 3):", tinhHieu(10, 3)); // 7</code></pre>
+<p>Nếu function chỉ có một dòng return, bạn có thể viết ngắn hơn nữa:</p>
+<pre><code>const cong = (a: number, b: number): number => a + b;
+console.log("cong(5, 7):", cong(5, 7));   // 12
+console.log("cong(10, 20):", cong(10, 20)); // 30</code></pre>
+<p>Arrow function rất phổ biến khi dùng làm callback (sẽ nói ở phần sau).</p>
+
+<h3>4. Tham số và kiểu trả về</h3>
+<p>TypeScript yêu cầu bạn chỉ định kiểu cho mỗi tham số. Điều này giúp phát hiện lỗi sớm:</p>
+<ul>
+<li><strong>Tham số bắt buộc</strong>: Phải truyền khi gọi function — <code>function greet(name: string)</code></li>
+<li><strong>Kiểu trả về</strong>: Đặt sau dấu ngoặc đóng — <code>function add(a: number, b: number): number</code></li>
+</ul>
+
+<h3>5. Default Parameters (Tham số mặc định)</h3>
+<p>Bạn có thể gán giá trị mặc định cho tham số. Nếu người gọi không truyền giá trị, giá trị mặc định sẽ được sử dụng:</p>
+<pre><code>function chao(ten: string, loiChao: string = "Xin chào"): string {
+  return loiChao + ", " + ten + "!";
+}
+console.log(chao("An"));           // Xin chào, An! (dùng giá trị mặc định)
+console.log(chao("An", "Hello"));  // Hello, An! (truyền giá trị riêng)
+console.log(chao("Bình"));         // Xin chào, Bình!</code></pre>
+
+<h3>6. Optional Parameters (Tham số tùy chọn)</h3>
+<p>Thêm dấu <code>?</code> sau tên tham số để đánh dấu nó là tùy chọn (không bắt buộc phải truyền):</p>
+<pre><code>function taoProfile(ten: string, tuoi?: number): string {
+  if (tuoi !== undefined) {
+    return ten + " - " + tuoi + " tuổi";
+  }
+  return ten;
+}
+console.log(taoProfile("An"));       // "An" (không truyền tuổi)
+console.log(taoProfile("Bình", 25)); // "Bình - 25 tuổi" (có truyền tuổi)</code></pre>
+<p><strong>Lưu ý</strong>: Tham số tùy chọn phải đặt SAU tham số bắt buộc. Giá trị của tham số tùy chọn khi không truyền sẽ là <code>undefined</code>.</p>
+
+<h3>7. Rest Parameters (Tham số còn lại)</h3>
+<p>Khi bạn muốn nhận một số lượng tham số không xác định, dùng rest parameters với dấu <code>...</code>:</p>
+<pre><code>function tinhTong(...cacSo: number[]): number {
+  let tong = 0;
+  for (const so of cacSo) {
+    tong += so;
+  }
+  return tong;
+}
+console.log("tinhTong(1, 2, 3):", tinhTong(1, 2, 3));             // 6
+console.log("tinhTong(10, 20, 30, 40):", tinhTong(10, 20, 30, 40)); // 100
+console.log("tinhTong(5):", tinhTong(5));                           // 5</code></pre>
+
+<h3>8. Void — Function không trả về giá trị</h3>
+<p>Khi function chỉ thực hiện hành động mà không trả về gì, dùng kiểu <code>void</code>:</p>
+<pre><code>function inThongBao(msg: string): void {
+  console.log("[THÔNG BÁO]: " + msg);
+  // không có return
+}
+inThongBao("Hệ thống đang khởi động...");
+inThongBao("Đã kết nối thành công!");
+console.log("Kết quả trả về:", inThongBao("Test")); // undefined vì void</code></pre>
+<p>Function <code>void</code> rất phổ biến khi bạn chỉ muốn in ra màn hình, ghi log, hoặc thay đổi dữ liệu.</p>
+
+<h3>9. Function như giá trị và Callback</h3>
+<p>Trong TypeScript, function là <strong>first-class citizen</strong> — nghĩa là function có thể được gán cho biến, truyền như tham số, hoặc trả về từ function khác:</p>
+<pre><code>// Gán function cho biến
+const phepCong = (a: number, b: number): number => a + b;
+const phepNhan = (a: number, b: number): number => a * b;
+
+// Truyền function như tham số (callback)
+function thucHienPhepTinh(a: number, b: number, callback: (x: number, y: number) => number): number {
+  return callback(a, b);
+}
+console.log("Phép cộng 5 + 3:", thucHienPhepTinh(5, 3, phepCong));   // 8
+console.log("Phép nhân 5 * 3:", thucHienPhepTinh(5, 3, phepNhan));   // 15
+console.log("Phép trừ 10 - 4:", thucHienPhepTinh(10, 4, (a, b) => a - b)); // 6</code></pre>
+<p><strong>Callback function</strong> là function được truyền vào function khác như tham số. Đây là pattern rất quan trọng và bạn sẽ gặp nó ở khắp nơi trong TypeScript và Playwright.</p>

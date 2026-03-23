@@ -1,0 +1,7 @@
+{
+  "id": 5,
+  "title": "Mảng và vòng lặp",
+  "exercise": "Bài tập: Quản lý danh sách học sinh và điểm\n\nHãy viết chương trình:\n1. Tạo mảng hocSinh gồm 4 tên: \"An\", \"Bình\", \"Cường\", \"Dung\"\n2. Tạo mảng diemThi tương ứng: 8.5, 4, 9, 6.5\n3. Dùng vòng lặp for in ra bảng điểm theo format: \"1. An: 8.5 điểm\"\n4. Tính và in ra điểm trung bình của cả lớp\n5. Dùng filter tìm những học sinh có điểm >= 5 (đạt), đếm số lượng\n6. In ra \"Số học sinh đạt: X/Y\"",
+  "hint": "Gợi ý:\n- Mảng hocSinh: [\"An\", \"Bình\", \"Cường\", \"Dung\"]\n- Mảng diemThi: [8.5, 4, 9, 6.5]\n- Dùng .length để lấy số phần tử\n- tongDiem += diemThi[i] để cộng dồn\n- diemTB = tongDiem / diemThi.length\n- filter(d => d >= 5) để lọc điểm đạt\n- Điểm TB = (8.5 + 4 + 9 + 6.5) / 4 = 7\n- Có 3 học sinh đạt (An, Cường, Dung)",
+  "expectedOutput": "=== BẢNG ĐIỂM ===\n1. An: 8.5 điểm\n2. Bình: 4 điểm\n3. Cường: 9 điểm\n4. Dung: 6.5 điểm\n\nĐiểm trung bình: 7\nSố học sinh đạt: 3/4"
+}

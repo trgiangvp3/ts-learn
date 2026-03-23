@@ -1,0 +1,177 @@
+<h2>Destructuring — Lý thuyết chi tiết</h2>
+
+<h3>1. Destructuring là gì?</h3>
+<p>
+  Hãy tưởng tượng bạn nhận được một <strong>hộp quà</strong> chứa nhiều món đồ bên trong. Thay vì phải mở hộp rồi lấy từng món ra bằng tay (<code>box.item1</code>, <code>box.item2</code>), destructuring cho phép bạn <strong>"mở hộp"</strong> và đặt tên cho từng món ngay lập tức.
+</p>
+<pre><code>// Ví dụ minh họa:
+const person = { name: "An", age: 25, city: "HCM" };
+
+// Cách cũ — phải truy cập từng thuộc tính
+const ten1 = person.name;
+const tuoi1 = person.age;
+console.log("Cách cũ - ten1:", ten1);   // "An"
+console.log("Cách cũ - tuoi1:", tuoi1); // 25
+
+// Destructuring — "mở hộp" một lần, lấy hết
+const { name: ten2, age: tuoi2 } = person;
+console.log("Destructuring - ten2:", ten2);   // "An"
+console.log("Destructuring - tuoi2:", tuoi2); // 25</code></pre>
+<p>
+  Destructuring hoạt động với cả <strong>object</strong> và <strong>array</strong>, giúp code ngắn gọn và dễ đọc hơn rất nhiều.
+</p>
+
+<h3>2. Object Destructuring</h3>
+<p>
+  Cú pháp cơ bản: dùng <code>{ }</code> bên trái dấu <code>=</code> để lấy các thuộc tính từ object.
+</p>
+<pre><code>const person2 = { name: "An", age: 25, city: "HCM" };
+console.log("person2:", person2);
+
+// Lấy name và age từ person2
+const { name, age } = person2;
+console.log("name:", name); // "An"
+console.log("age:", age);   // 25</code></pre>
+
+<p><strong>Đổi tên biến (Rename):</strong> Dùng dấu <code>:</code> để đặt tên mới cho biến.</p>
+<pre><code>const person3 = { name: "An", age: 25, city: "HCM" };
+const { name: hoTen, age: tuoi } = person3;
+console.log("hoTen:", hoTen); // "An"
+console.log("tuoi:", tuoi);   // 25</code></pre>
+
+<p><strong>Giá trị mặc định (Default values):</strong> Dùng <code>=</code> để gán giá trị mặc định khi thuộc tính không tồn tại.</p>
+<pre><code>const person4 = { name: "An", age: 25, city: "HCM" };
+const { name: ten4, country = "Vietnam" } = person4 as any;
+console.log("ten4:", ten4);       // "An"
+console.log("country:", country); // "Vietnam" (vì person4 không có thuộc tính country)</code></pre>
+
+<h3>3. Array Destructuring</h3>
+<p>
+  Với array, dùng <code>[ ]</code> bên trái dấu <code>=</code>. Thứ tự biến tương ứng với thứ tự phần tử trong array.
+</p>
+<pre><code>const colors = ["đỏ", "xanh", "vàng"];
+console.log("colors:", colors);
+
+const [first, second, third] = colors;
+console.log("first:", first);   // "đỏ"
+console.log("second:", second); // "xanh"
+console.log("third:", third);   // "vàng"</code></pre>
+
+<p><strong>Bỏ qua phần tử (Skip values):</strong> Dùng dấu <code>,</code> để bỏ qua phần tử không cần.</p>
+<pre><code>const colors2 = ["đỏ", "xanh", "vàng"];
+const [, , mauThu3] = colors2;
+console.log("Bỏ qua 2 phần tử đầu, lấy phần tử thứ 3:", mauThu3); // "vàng"</code></pre>
+
+<p><strong>Rest operator với array:</strong></p>
+<pre><code>const colors3 = ["đỏ", "xanh", "vàng"];
+const [dau, ...conLai] = colors3;
+console.log("dau:", dau);       // "đỏ"
+console.log("conLai:", conLai); // ["xanh", "vàng"]</code></pre>
+
+<h3>4. Destructuring trong tham số hàm</h3>
+<p>
+  Đây là phần <strong>quan trọng nhất</strong> vì Playwright sử dụng pattern này ở mọi nơi! Bạn có thể destructure ngay trong tham số của function.
+</p>
+<pre><code>// Thay vì viết:
+function greet1(person: { name: string; age: number }) {
+  console.log("greet1 - name:", person.name);
+  console.log("greet1 - age:", person.age);
+}
+greet1({ name: "An", age: 25 });
+
+// Destructure ngay trong tham số:
+function greet2({ name, age }: { name: string; age: number }) {
+  console.log("greet2 - name:", name); // Dùng trực tiếp, không cần person.name
+  console.log("greet2 - age:", age);
+}
+greet2({ name: "Bình", age: 30 });</code></pre>
+
+<p><strong>Đây chính là pattern Playwright dùng:</strong></p>
+<pre><code>// Playwright destructure 'page' từ object fixtures
+// test('example', async ({ page }) => {
+//   await page.goto('https://example.com');
+// });
+
+// Minh họa tương tự với function thường:
+function xuLyFixtures({ page, browser }: { page: string; browser: string }) {
+  console.log("page:", page);
+  console.log("browser:", browser);
+}
+xuLyFixtures({ page: "trang chủ", browser: "Chrome" });
+
+// Tương đương cách không dùng destructuring:
+function xuLyFixtures2(fixtures: { page: string; browser: string }) {
+  const page = fixtures.page;
+  const browser = fixtures.browser;
+  console.log("page:", page);
+  console.log("browser:", browser);
+}
+xuLyFixtures2({ page: "trang đăng nhập", browser: "Firefox" });</code></pre>
+<p>
+  Khi bạn viết <code>({ page })</code>, bạn đang nói: "Hãy lấy thuộc tính <code>page</code> ra từ object được truyền vào và gán vào biến <code>page</code>."
+</p>
+
+<h3>5. Nested Destructuring</h3>
+<p>
+  Khi object có object lồng bên trong, bạn có thể destructure sâu nhiều cấp.
+</p>
+<pre><code>const company = {
+  name: "TechCorp",
+  address: {
+    city: "HCM",
+    district: "Q1"
+  }
+};
+console.log("company:", company);
+
+// Destructure nested object
+const { name: companyName, address: { city, district } } = company;
+console.log("companyName:", companyName); // "TechCorp"
+console.log("city:", city);               // "HCM"
+console.log("district:", district);       // "Q1"</code></pre>
+
+<h3>6. Rest operator (<code>...rest</code>)</h3>
+<p>
+  Rest operator <code>...</code> cho phép bạn lấy <strong>phần còn lại</strong> sau khi đã destructure một số giá trị.
+</p>
+<pre><code>// Với object
+const personRest = { name: "An", age: 25, city: "HCM" };
+const { name: tenRest, ...otherInfo } = personRest;
+console.log("tenRest:", tenRest);       // "An"
+console.log("otherInfo:", otherInfo);   // { age: 25, city: "HCM" }
+
+// Với array
+const [firstNum, ...remaining] = [1, 2, 3, 4, 5];
+console.log("firstNum:", firstNum);     // 1
+console.log("remaining:", remaining);   // [2, 3, 4, 5]</code></pre>
+
+<h3>7. Destructuring thực tế — Các pattern hay dùng</h3>
+<p><strong>Swap values (Hoán đổi giá trị):</strong></p>
+<pre><code>let a = 1, b = 2;
+console.log("Trước swap - a:", a, "b:", b); // a: 1, b: 2
+[a, b] = [b, a];
+console.log("Sau swap - a:", a, "b:", b);   // a: 2, b: 1</code></pre>
+
+<p><strong>Extract API response:</strong></p>
+<pre><code>const response = { data: ["item1", "item2"], status: 200, message: "OK" };
+const { data, status } = response;
+console.log("data:", data);     // ["item1", "item2"]
+console.log("status:", status); // 200
+// Chỉ lấy những gì cần, bỏ qua phần còn lại</code></pre>
+
+<p><strong>Config objects:</strong></p>
+<pre><code>function setupTest({ baseURL = "http://localhost", timeout = 30000 }) {
+  console.log(`URL: ${baseURL}, Timeout: ${timeout}`);
+}
+setupTest({ baseURL: "https://example.com" });
+// timeout sẽ dùng giá trị mặc định 30000
+setupTest({ baseURL: "https://api.test.com", timeout: 5000 });
+// Cả hai đều được truyền giá trị riêng
+setupTest({});
+// Cả hai dùng giá trị mặc định</code></pre>
+
+<ul>
+  <li><strong>Nhớ:</strong> Object destructuring dùng <code>{ }</code>, array destructuring dùng <code>[ ]</code></li>
+  <li><strong>Nhớ:</strong> Tên biến trong object destructuring phải trùng với tên thuộc tính (hoặc dùng <code>:</code> để đổi tên)</li>
+  <li><strong>Nhớ:</strong> Pattern <code>({ page }) =&gt; { }</code> của Playwright chính là function parameter destructuring</li>
+</ul>

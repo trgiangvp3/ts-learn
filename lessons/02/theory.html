@@ -1,0 +1,197 @@
+<h3>1. Phép tính cơ bản</h3>
+<p>TypeScript hỗ trợ 4 phép tính cơ bản giống như toán học: <strong>cộng (+)</strong>, <strong>trừ (-)</strong>, <strong>nhân (*)</strong>, <strong>chia (/)</strong>. Bạn có thể dùng chúng với số trực tiếp hoặc với biến.</p>
+<pre><code>// Phép cộng
+let tong: number = 10 + 5;
+console.log("10 + 5 =", tong); // 15
+
+// Phép trừ
+let hieu: number = 20 - 8;
+console.log("20 - 8 =", hieu); // 12
+
+// Phép nhân
+let tich: number = 6 * 7;
+console.log("6 * 7 =", tich); // 42
+
+// Phép chia
+let thuong: number = 100 / 4;
+console.log("100 / 4 =", thuong); // 25
+
+// Tính toán với biến
+const giaSanPham: number = 250000;
+const soLuong: number = 3;
+const tongTien: number = giaSanPham * soLuong;
+console.log("Tổng tiền:", tongTien); // 750000</code></pre>
+
+<h3>2. Phép chia lấy dư (%)</h3>
+<p>Toán tử <code>%</code> (modulo) trả về <strong>phần dư</strong> của phép chia. Đây là toán tử rất hữu ích trong thực tế, đặc biệt khi cần kiểm tra số chẵn/lẻ hoặc chia nhóm.</p>
+<pre><code>// Phép chia lấy dư cơ bản
+console.log("10 % 3 =", 10 % 3); // 1 (vì 10 ÷ 3 = 3 dư 1)
+console.log("15 % 5 =", 15 % 5); // 0 (vì 15 ÷ 5 = 3 dư 0)
+console.log("7 % 2 =", 7 % 2);   // 1 (vì 7 ÷ 2 = 3 dư 1)
+
+// Ứng dụng: Kiểm tra số chẵn hay lẻ
+let soA: number = 8;
+console.log(soA, "chia 2 dư", soA % 2); // 0 → số chẵn
+
+let soB: number = 11;
+console.log(soB, "chia 2 dư", soB % 2); // 1 → số lẻ
+
+// Ứng dụng: Chia nhóm (ví dụ 3 người/nhóm)
+let tongSoNguoi: number = 17;
+let soNhom: number = Math.floor(tongSoNguoi / 3);
+let nguoiThua: number = tongSoNguoi % 3;
+console.log("Số nhóm:", soNhom);     // 5
+console.log("Người thừa:", nguoiThua); // 2</code></pre>
+
+<h3>3. Tăng giảm giá trị</h3>
+<p>TypeScript cung cấp các cách viết tắt để tăng hoặc giảm giá trị của biến. Thay vì viết dài dòng, bạn có thể dùng các toán tử gán tắt.</p>
+<pre><code>// Toán tử ++ (tăng 1) và -- (giảm 1)
+let dem: number = 0;
+console.log("Ban đầu:", dem); // 0
+
+dem++;
+console.log("Sau dem++:", dem); // 1
+
+dem++;
+console.log("Sau dem++ lần 2:", dem); // 2
+
+dem--;
+console.log("Sau dem--:", dem); // 1
+
+// Toán tử += (cộng thêm)
+let diemSo: number = 50;
+console.log("Điểm ban đầu:", diemSo); // 50
+
+diemSo += 10; // tương đương: diemSo = diemSo + 10
+console.log("Sau += 10:", diemSo); // 60
+
+// Toán tử -= (trừ bớt)
+diemSo -= 5; // tương đương: diemSo = diemSo - 5
+console.log("Sau -= 5:", diemSo); // 55
+
+// Toán tử *= (nhân với)
+let giaTri: number = 100;
+giaTri *= 2; // tương đương: giaTri = giaTri * 2
+console.log("Sau *= 2:", giaTri); // 200
+
+// Toán tử /= (chia cho)
+giaTri /= 4; // tương đương: giaTri = giaTri / 4
+console.log("Sau /= 4:", giaTri); // 50</code></pre>
+
+<h3>4. Thứ tự thực hiện phép tính</h3>
+<p>Giống như toán học, TypeScript cũng có quy tắc <strong>thứ tự ưu tiên</strong>: nhân và chia được thực hiện trước cộng và trừ. Muốn thay đổi thứ tự, dùng <strong>dấu ngoặc đơn <code>()</code></strong>.</p>
+<pre><code>// Không có ngoặc: nhân thực hiện trước
+let ketQua1: number = 2 + 3 * 4;
+console.log("2 + 3 * 4 =", ketQua1); // 14 (không phải 20!)
+
+// Có ngoặc: phần trong ngoặc thực hiện trước
+let ketQua2: number = (2 + 3) * 4;
+console.log("(2 + 3) * 4 =", ketQua2); // 20
+
+// Ví dụ thực tế: Tính giá sau giảm giá rồi cộng thuế
+const giaGoc: number = 1000000;
+const phanTramGiam: number = 0.2;  // giảm 20%
+const thueVAT: number = 0.1;       // thuế 10%
+
+// Sai: không có ngoặc
+let giaSai: number = giaGoc - giaGoc * phanTramGiam * thueVAT;
+console.log("Tính sai (không ngoặc):", giaSai); // 980000
+
+// Đúng: dùng ngoặc để tính từng bước
+let giaSauGiam: number = giaGoc - (giaGoc * phanTramGiam);
+let giaDung: number = giaSauGiam + (giaSauGiam * thueVAT);
+console.log("Giá sau giảm:", giaSauGiam); // 800000
+console.log("Giá cuối cùng:", giaDung);   // 880000</code></pre>
+<p><strong>Mẹo:</strong> Khi không chắc thứ tự, cứ dùng ngoặc đơn <code>()</code> cho rõ ràng. Code dễ đọc hơn là code ngắn nhưng khó hiểu.</p>
+
+<h3>5. Phép tính với chuỗi</h3>
+<p>Toán tử <code>+</code> khi dùng với chuỗi (string) sẽ <strong>nối các chuỗi lại với nhau</strong>, không phải cộng số. Đây gọi là <strong>string concatenation</strong> (nối chuỗi).</p>
+<pre><code>// Nối chuỗi cơ bản
+let ho: string = "Nguyễn";
+let ten: string = "An";
+let hoTen: string = ho + " " + ten;
+console.log("Họ tên:", hoTen); // Nguyễn An
+
+// Nối chuỗi với số — số tự động chuyển thành chuỗi
+let tuoi: number = 25;
+let thongBao: string = "Tuổi: " + tuoi;
+console.log(thongBao); // Tuổi: 25
+
+// Cẩn thận: cộng hay nối?
+console.log("5" + 3);   // "53" — nối chuỗi (vì có chuỗi "5")
+console.log(5 + 3);     // 8 — cộng số (vì cả hai là number)
+console.log("5" + "3"); // "53" — nối chuỗi
+
+// Dùng += để nối thêm vào chuỗi
+let danhSach: string = "Danh sách: ";
+danhSach += "Táo, ";
+danhSach += "Cam, ";
+danhSach += "Xoài";
+console.log(danhSach); // Danh sách: Táo, Cam, Xoài</code></pre>
+<p><em>Lưu ý: Ở bài sau bạn sẽ học template string — cách nối chuỗi hiện đại và tiện hơn nhiều.</em></p>
+
+<h3>6. Chuyển đổi kiểu dữ liệu</h3>
+<p>Đôi khi bạn cần chuyển từ kiểu dữ liệu này sang kiểu khác. TypeScript cung cấp các hàm chuyển đổi sẵn.</p>
+<pre><code>// Number() — chuyển sang số
+let chuoiSo: string = "42";
+let so: number = Number(chuoiSo);
+console.log("Number('42') =", so);       // 42
+console.log("Kiểu:", typeof so);          // number
+
+// String() — chuyển sang chuỗi
+let soNguyen: number = 100;
+let chuoi: string = String(soNguyen);
+console.log("String(100) =", chuoi);      // "100"
+console.log("Kiểu:", typeof chuoi);       // string
+
+// parseInt() — chuyển chuỗi thành số nguyên
+let gia1: string = "150000đ";
+let giaNumber1: number = parseInt(gia1);
+console.log("parseInt('150000đ') =", giaNumber1); // 150000
+
+// parseFloat() — chuyển chuỗi thành số thập phân
+let gia2: string = "99.99 USD";
+let giaNumber2: number = parseFloat(gia2);
+console.log("parseFloat('99.99 USD') =", giaNumber2); // 99.99
+
+// Trường hợp không chuyển được
+let khongPhaiSo: number = Number("abc");
+console.log("Number('abc') =", khongPhaiSo); // NaN (Not a Number)
+
+// Kiểm tra NaN
+console.log("Là NaN không?", isNaN(khongPhaiSo)); // true</code></pre>
+
+<h3>7. Các hàm toán học hay dùng</h3>
+<p>TypeScript có sẵn đối tượng <code>Math</code> với nhiều hàm toán học hữu ích. Dưới đây là những hàm bạn sẽ dùng thường xuyên nhất.</p>
+<pre><code>// Math.round() — làm tròn đến số nguyên gần nhất
+console.log("Math.round(4.5) =", Math.round(4.5));   // 5
+console.log("Math.round(4.4) =", Math.round(4.4));   // 4
+console.log("Math.round(4.6) =", Math.round(4.6));   // 5
+
+// Math.floor() — làm tròn xuống (bỏ phần thập phân)
+console.log("Math.floor(4.9) =", Math.floor(4.9));   // 4
+console.log("Math.floor(4.1) =", Math.floor(4.1));   // 4
+
+// Math.ceil() — làm tròn lên
+console.log("Math.ceil(4.1) =", Math.ceil(4.1));     // 5
+console.log("Math.ceil(4.9) =", Math.ceil(4.9));     // 5
+
+// Math.random() — số ngẫu nhiên từ 0 đến 1
+console.log("Số ngẫu nhiên:", Math.random()); // ví dụ: 0.7234...
+
+// Tạo số ngẫu nhiên từ 1 đến 10
+let soNgauNhien: number = Math.floor(Math.random() * 10) + 1;
+console.log("Ngẫu nhiên 1-10:", soNgauNhien); // ví dụ: 7
+
+// Math.max() — tìm số lớn nhất
+console.log("Math.max(3, 7, 2, 9) =", Math.max(3, 7, 2, 9)); // 9
+
+// Math.min() — tìm số nhỏ nhất
+console.log("Math.min(3, 7, 2, 9) =", Math.min(3, 7, 2, 9)); // 2
+
+// Ví dụ thực tế: Tính giá trung bình và làm tròn
+const gia1vd: number = 125000;
+const gia2vd: number = 89000;
+const gia3vd: number = 210000;
+const trungBinh: number = Math.round((gia1vd + gia2vd + gia3vd) / 3);
+console.log("Giá trung bình:", trungBinh); // 141333</code></pre>

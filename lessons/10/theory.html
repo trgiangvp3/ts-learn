@@ -1,0 +1,160 @@
+<h3>1. Tại sao bài này QUAN TRỌNG NHẤT?</h3>
+<p><strong>async/await là khái niệm quan trọng nhất bạn cần hiểu để sử dụng Playwright!</strong> Mọi thao tác với trình duyệt trong Playwright — click, nhập text, điều hướng trang — đều là <strong>bất đồng bộ (asynchronous)</strong>. Nếu không hiểu async/await, bạn sẽ không thể viết test Playwright đúng cách.</p>
+
+<h3>2. Đồng bộ (Synchronous) vs Bất đồng bộ (Asynchronous)</h3>
+<p><strong>Code đồng bộ (Synchronous)</strong> chạy tuần tự từng dòng một. Dòng sau phải đợi dòng trước hoàn thành:</p>
+<pre><code>console.log("Bước 1"); // Chạy xong mới...
+console.log("Bước 2"); // ...chạy dòng này
+console.log("Bước 3"); // ...rồi mới chạy dòng này</code></pre>
+<p>Điều này giống như bạn <strong>xếp hàng ở quầy thu ngân</strong> — mỗi người phải đợi người trước xong mới được phục vụ. Nếu một người mất 10 phút, tất cả phía sau đều phải chờ.</p>
+
+<p><strong>Code bất đồng bộ (Asynchronous)</strong> cho phép chương trình tiếp tục chạy trong khi đợi một tác vụ lâu hoàn thành:</p>
+<ul>
+<li>Gọi API từ server (mất vài giây)</li>
+<li>Đọc file từ ổ cứng</li>
+<li>Thao tác với trình duyệt (click, load trang...)</li>
+<li>Chờ animation hoàn thành</li>
+</ul>
+
+<h3>3. Ví dụ thực tế: Gọi món ở nhà hàng</h3>
+<p>Hãy tưởng tượng bạn vào nhà hàng:</p>
+<ul>
+<li><strong>Bước 1</strong>: Bạn gọi món phở (đưa yêu cầu cho bếp) — Đây là lúc bạn <strong>gọi một async function</strong></li>
+<li><strong>Bước 2</strong>: Bếp bắt đầu nấu phở (tác vụ đang xử lý) — Đây là <strong>Promise đang pending</strong></li>
+<li><strong>Bước 3</strong>: Trong khi chờ, bạn có thể uống nước, nói chuyện (chương trình tiếp tục chạy)</li>
+<li><strong>Bước 4</strong>: Phở được mang ra (tác vụ hoàn thành) — <strong>Promise resolved</strong></li>
+<li><strong>Bước 5</strong>: Bạn ăn phở (sử dụng kết quả) — Đây là lúc <strong>await</strong> nhận được giá trị</li>
+</ul>
+<p>Nếu bạn dùng <code>await</code>, bạn nói: "Tôi sẽ <strong>đợi</strong> phở xong rồi mới làm bước tiếp theo." Điều này đảm bảo bạn có phở trước khi ăn!</p>
+<p>Nếu bạn <strong>QUÊN await</strong>, bạn cố ăn phở khi nó chưa được mang ra — BỊ LỖI! Đây chính xác là lỗi phổ biến nhất trong Playwright.</p>
+
+<h3>4. Promise là gì?</h3>
+<p>Promise (lời hứa) là một đối tượng đại diện cho một giá trị <strong>chưa có ngay lập tức</strong> nhưng sẽ có trong tương lai. Promise có 3 trạng thái:</p>
+<ul>
+<li><strong>Pending</strong> (đang chờ): Tác vụ đang xử lý, chưa có kết quả</li>
+<li><strong>Fulfilled / Resolved</strong> (hoàn thành): Tác vụ thành công, có kết quả</li>
+<li><strong>Rejected</strong> (thất bại): Tác vụ bị lỗi</li>
+</ul>
+<pre><code>// Tạo một Promise
+const loiHua = new Promise&lt;string&gt;((resolve, reject) => {
+  // Sau 1 giây, trả về kết quả
+  setTimeout(() => {
+    resolve("Phở đã xong!");
+  }, 1000);
+});
+
+// Sử dụng Promise với .then()
+loiHua.then(ketQua => console.log("Kết quả Promise:", ketQua));
+console.log("Promise đang pending, chờ 1 giây...");</code></pre>
+<p>Bạn không cần tạo Promise thường xuyên — Playwright và các thư viện khác đã tạo sẵn cho bạn. Bạn chỉ cần dùng <code>await</code> để chờ kết quả.</p>
+
+<h3>5. async keyword — Đánh dấu hàm bất đồng bộ</h3>
+<p>Đặt <code>async</code> trước function để đánh dấu nó là hàm bất đồng bộ. Hàm async <strong>luôn trả về một Promise</strong>:</p>
+<pre><code>async function layDuLieu(): Promise&lt;string&gt; {
+  // Bên trong có thể dùng await
+  return "Dữ liệu";
+}
+
+// Arrow function async
+const layThongTin = async (): Promise&lt;string&gt; => {
+  return "Thông tin";
+};
+
+// Gọi hàm async và in kết quả
+layDuLieu().then(kq => console.log("layDuLieu trả về:", kq));
+layThongTin().then(kq => console.log("layThongTin trả về:", kq));</code></pre>
+<p><strong>Quy tắc quan trọng</strong>: Bạn chỉ có thể dùng <code>await</code> bên trong một hàm <code>async</code>. Nếu dùng await ngoài async function, TypeScript sẽ báo lỗi.</p>
+
+<h3>6. await keyword — Đợi Promise hoàn thành</h3>
+<p><code>await</code> tạm dừng việc thực thi hàm async cho đến khi Promise được giải quyết (resolved):</p>
+<pre><code>// Hàm async trả về dữ liệu
+async function layDuLieu2(): Promise&lt;string&gt; {
+  return "Dữ liệu từ server";
+}
+
+async function main() {
+  console.log("Bắt đầu...");
+  const ketQua = await layDuLieu2(); // Đợi ở đây
+  console.log("Nhận được:", ketQua); // Chỉ chạy khi layDuLieu2() xong
+  console.log("Kết thúc.");
+}
+
+// Gọi hàm main để chạy
+main();</code></pre>
+<p>Không có <code>await</code>, biến <code>ketQua</code> sẽ là một Promise object chứ không phải giá trị thực. Đây là lỗi cực kỳ phổ biến!</p>
+
+<h3>7. Nhiều await liên tiếp</h3>
+<p>Khi có nhiều tác vụ async, mỗi <code>await</code> sẽ đợi tác vụ trước hoàn thành:</p>
+<pre><code>// Giả lập các bước test - mỗi bước mất một chút thời gian
+function moTrinhDuyet(): Promise&lt;string&gt; {
+  return new Promise(resolve => setTimeout(() => resolve("Trình duyệt đã mở"), 100));
+}
+function diChuyenDenTrang(): Promise&lt;string&gt; {
+  return new Promise(resolve => setTimeout(() => resolve("Đã đến trang login"), 100));
+}
+function nhapUsername(): Promise&lt;string&gt; {
+  return new Promise(resolve => setTimeout(() => resolve("Đã nhập username"), 100));
+}
+function nhapPassword(): Promise&lt;string&gt; {
+  return new Promise(resolve => setTimeout(() => resolve("Đã nhập password"), 100));
+}
+function nhanDangNhap(): Promise&lt;string&gt; {
+  return new Promise(resolve => setTimeout(() => resolve("Đã click đăng nhập"), 100));
+}
+function kiemTraKetQua(): Promise&lt;string&gt; {
+  return new Promise(resolve => setTimeout(() => resolve("Test PASSED!"), 100));
+}
+
+async function quyTrinhTest() {
+  console.log(await moTrinhDuyet());      // Đợi mở xong
+  console.log(await diChuyenDenTrang());  // Rồi mới điều hướng
+  console.log(await nhapUsername());      // Rồi mới nhập
+  console.log(await nhapPassword());      // Rồi mới nhập password
+  console.log(await nhanDangNhap());      // Rồi mới click
+  console.log(await kiemTraKetQua());     // Cuối cùng kiểm tra
+}
+
+// Chạy quy trình test
+quyTrinhTest();</code></pre>
+<p>Thứ tự này rất quan trọng! Bạn không thể click nút đăng nhập trước khi nhập username — giống như bạn không thể ăn phở trước khi phở được nấu xong.</p>
+
+<h3>8. Xử lý lỗi với async/await</h3>
+<p>Khi một Promise bị rejected (thất bại), bạn cần dùng <code>try/catch</code> để bắt lỗi:</p>
+<pre><code>// Giả lập API có thể thất bại
+function goiAPI(): Promise&lt;string&gt; {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      // Giả lập lỗi server
+      reject("Server không phản hồi (500)");
+    }, 500);
+  });
+}
+
+async function layDuLieuAnToan() {
+  try {
+    const data = await goiAPI();
+    console.log("Thành công:", data);
+  } catch (error) {
+    console.log("Lỗi: " + error);
+  }
+}
+
+// Gọi hàm để xem kết quả try/catch
+layDuLieuAnToan();</code></pre>
+<p>Trong Playwright, lỗi thường xảy ra khi: element không tìm thấy, trang load quá lâu (timeout), hoặc network bị lỗi.</p>
+
+<h3>9. Mô phỏng async với setTimeout và Promise</h3>
+<p>Để luyện tập, chúng ta sẽ tạo function giả lập tác vụ async bằng <code>Promise</code> và <code>setTimeout</code>:</p>
+<pre><code>function doi(ms: number): Promise&lt;void&gt; {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function moPhong() {
+  console.log("Bắt đầu nấu phở...");
+  await doi(1000); // Đợi 1 giây
+  console.log("Phở đã xong! (sau 1 giây)");
+}
+
+// Gọi hàm để chạy mô phỏng
+moPhong();</code></pre>
+<p>Hàm <code>doi()</code> trả về một Promise sẽ resolve sau <code>ms</code> mili giây. Khi bạn <code>await doi(1000)</code>, chương trình tạm dừng 1 giây rồi mới tiếp tục.</p>

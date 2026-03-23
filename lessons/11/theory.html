@@ -1,0 +1,117 @@
+<h3>1. Tại sao cần xử lý lỗi?</h3>
+<p>Trong thế giới thực, lỗi xảy ra mọi lúc: server không phản hồi, người dùng nhập sai dữ liệu, file không tồn tại, element trên trang web biến mất... Nếu không xử lý lỗi, chương trình sẽ <strong>dừng đột ngột (crash)</strong> và người dùng nhận được thông báo lỗi khó hiểu.</p>
+<p>Xử lý lỗi giúp bạn:</p>
+<ul>
+<li><strong>Ngăn chương trình crash</strong> — chương trình tiếp tục chạy dù gặp lỗi</li>
+<li><strong>Thông báo lỗi rõ ràng</strong> — người dùng biết chuyện gì xảy ra</li>
+<li><strong>Ghi log để debug</strong> — developer biết lỗi ở đâu để sửa</li>
+<li><strong>Thực hiện hành động thay thế</strong> — ví dụ: thử lại, dùng giá trị mặc định</li>
+</ul>
+
+<h3>2. Cấu trúc try / catch / finally</h3>
+<p>TypeScript cung cấp 3 block để xử lý lỗi:</p>
+<pre><code>// Ví dụ: truy cập thuộc tính của undefined sẽ gây lỗi
+try {
+  console.log("Bắt đầu try block...");
+  const obj: any = undefined;
+  obj.name; // Lỗi! Không thể truy cập thuộc tính của undefined
+  console.log("Dòng này sẽ KHÔNG chạy");
+} catch (error) {
+  // Xử lý khi có lỗi
+  console.log("Catch đã bắt được lỗi:", (error as Error).message);
+} finally {
+  // LUÔN LUÔN chạy, dù có lỗi hay không
+  console.log("Finally: luôn chạy dù có lỗi hay không!");
+}</code></pre>
+<p><strong>Cách hoạt động</strong>:</p>
+<ul>
+<li><code>try</code>: Bọc code có thể gây lỗi. Nếu mọi thứ OK, <code>catch</code> bị bỏ qua</li>
+<li><code>catch</code>: Chỉ chạy khi có lỗi trong <code>try</code>. Nhận đối tượng error chứa thông tin lỗi</li>
+<li><code>finally</code>: Luôn chạy dù có lỗi hay không. Dùng để dọn dẹp tài nguyên (đóng file, đóng kết nối...)</li>
+</ul>
+
+<h3>3. Error Object — Đối tượng lỗi</h3>
+<p>Khi lỗi xảy ra, JavaScript/TypeScript tạo một đối tượng <code>Error</code> chứa thông tin:</p>
+<pre><code>try {
+  // Tạo lỗi bằng cách parse JSON không hợp lệ
+  JSON.parse("đây không phải JSON!");
+} catch (error) {
+  if (error instanceof Error) {
+    console.log("error.message:", error.message); // Mô tả lỗi
+    console.log("error.name:", error.name);       // Loại lỗi (SyntaxError)
+  }
+}</code></pre>
+<p>Trong TypeScript, tham số <code>error</code> trong catch có kiểu <code>unknown</code> theo mặc định. Bạn cần dùng <code>instanceof Error</code> hoặc ép kiểu để truy cập các thuộc tính của nó.</p>
+
+<h3>4. Throw — Ném lỗi tùy chỉnh</h3>
+<p>Bạn có thể tự tạo và "ném" lỗi khi phát hiện điều gì đó sai:</p>
+<pre><code>function chia(a: number, b: number): number {
+  if (b === 0) {
+    throw new Error("Không thể chia cho 0!");
+  }
+  return a / b;
+}
+
+// Thử chia bình thường
+console.log("10 / 2 =", chia(10, 2));
+
+// Thử chia cho 0 — sẽ bị lỗi, dùng try/catch để bắt
+try {
+  console.log("10 / 0 =", chia(10, 0));
+} catch (error) {
+  console.log("Lỗi khi chia:", (error as Error).message);
+}</code></pre>
+<p>Khi <code>throw</code> được gọi, code ngay lập tức nhảy đến <code>catch</code> gần nhất. Nếu không có <code>try/catch</code> bao bọc, chương trình sẽ crash.</p>
+<p>Bạn nên throw error khi:</p>
+<ul>
+<li>Dữ liệu đầu vào không hợp lệ</li>
+<li>Một điều kiện bắt buộc không được thỏa mãn</li>
+<li>Một tác vụ quan trọng thất bại</li>
+</ul>
+
+<h3>5. Các loại Error phổ biến</h3>
+<ul>
+<li><strong>Error</strong>: Lỗi chung</li>
+<li><strong>TypeError</strong>: Sai kiểu dữ liệu (ví dụ: gọi method trên undefined)</li>
+<li><strong>RangeError</strong>: Giá trị ngoài phạm vi cho phép</li>
+<li><strong>ReferenceError</strong>: Biến chưa được khai báo</li>
+<li><strong>SyntaxError</strong>: Cú pháp sai</li>
+</ul>
+<p>Bạn cũng có thể tạo loại error riêng bằng cách extend class Error, nhưng ở giai đoạn này, dùng <code>new Error("mô tả")</code> là đủ.</p>
+
+<h3>6. Kết hợp try/catch với async/await</h3>
+<p>Khi làm việc với code bất đồng bộ, <code>try/catch</code> là cách tiêu chuẩn để bắt lỗi:</p>
+<pre><code>// Giả lập gọi API — có thể thành công hoặc thất bại
+function goiAPI(): Promise&lt;string&gt; {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      // Giả lập lỗi server
+      reject(new Error("Server trả về lỗi 503"));
+    }, 300);
+  });
+}
+
+async function layDuLieu() {
+  try {
+    const data = await goiAPI();
+    console.log("Thành công: " + data);
+  } catch (error) {
+    console.log("API lỗi:", (error as Error).message);
+    console.log("Sẽ thử lại sau...");
+  } finally {
+    console.log("Kết thúc request (finally luôn chạy).");
+  }
+}
+
+// Gọi hàm async
+layDuLieu();</code></pre>
+<p>Trong Playwright, bạn sẽ thường xuyên dùng pattern này để xử lý timeout, element không tìm thấy, hoặc network error.</p>
+
+<h3>7. Best Practices — Thực hành tốt</h3>
+<ul>
+<li><strong>Không bắt lỗi rồi bỏ trống catch</strong> — ít nhất phải log lỗi ra</li>
+<li><strong>Bắt lỗi cụ thể</strong> — kiểm tra kiểu lỗi trước khi xử lý</li>
+<li><strong>Dùng finally để dọn dẹp</strong> — đóng kết nối, giải phóng tài nguyên</li>
+<li><strong>Throw error có message rõ ràng</strong> — giúp debug nhanh hơn</li>
+<li><strong>Không lạm dụng try/catch</strong> — chỉ bọc code thực sự có thể lỗi</li>
+</ul>

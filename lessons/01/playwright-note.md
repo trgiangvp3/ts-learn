@@ -1,0 +1,1 @@
+Đây là bài cơ bản — các khái niệm này sẽ được dùng xuyên suốt trong Playwright test.

@@ -1,0 +1,7 @@
+{
+  "id": 3,
+  "title": "Hiển thị kết quả và nội suy chuỗi",
+  "exercise": "Bài tập: Tạo hóa đơn mua hàng\n\nHãy tạo một hóa đơn mua hàng đẹp mắt bằng template string với các yêu cầu:\n1. Tạo biến tenCuaHang = \"Siêu thị MiniMart\"\n2. Tạo biến sanPham = \"Sữa tươi\"\n3. Tạo biến donGia = 32000\n4. Tạo biến soLuong = 5\n5. Tính tongTien = donGia * soLuong\n6. Tính giamGia = tongTien * 0.05 (giảm 5%)\n7. Tính thanhToan = tongTien - giamGia\n8. Dùng template string in ra hóa đơn theo mẫu trong expectedOutput",
+  "hint": "Gợi ý:\n- Dùng dấu backtick ` thay vì dấu nháy thường để tạo template string\n- Chèn biến vào template string bằng cú pháp ${tenBien}\n- tongTien = donGia * soLuong\n- giamGia = tongTien * 0.05\n- thanhToan = tongTien - giamGia\n- Điền đúng tên biến vào các vị trí ${___}",
+  "expectedOutput": "============================\n   Siêu thị MiniMart\n============================\nSản phẩm: Sữa tươi\nĐơn giá: 32000 VNĐ\nSố lượng: 5\n----------------------------\nTổng tiền: 160000 VNĐ\nGiảm giá (5%): 8000 VNĐ\nThanh toán: 152000 VNĐ\n============================\nCảm ơn quý khách!"
+}

@@ -1,0 +1,7 @@
+{
+  "id": 2,
+  "title": "Phép tính và toán tử",
+  "exercise": "Bài tập: Tính hóa đơn mua hàng\n\nHãy tính toán hóa đơn mua hàng với các yêu cầu sau:\n1. Có 3 sản phẩm với giá và số lượng cho sẵn\n2. Tính thành tiền từng sản phẩm (giá × số lượng)\n3. Tính tổng tiền hàng (cộng thành tiền 3 sản phẩm)\n4. Tính thuế VAT 10% trên tổng tiền hàng\n5. Áp dụng giảm giá 50000 đồng\n6. Tính tổng thanh toán = tổng tiền hàng + thuế - giảm giá\n7. Tính số tiền trung bình mỗi sản phẩm (làm tròn)\n8. In ra toàn bộ hóa đơn bằng console.log",
+  "hint": "Gợi ý:\n- Thành tiền = giá × số lượng (dùng toán tử *)\n- Tổng tiền hàng = thành tiền SP1 + thành tiền SP2 + thành tiền SP3\n- Thuế VAT = tổng tiền hàng * THUE_VAT\n- Tổng thanh toán = tổng tiền hàng + thuế - giảm giá\n- Trung bình = Math.round(tổng tiền hàng / tổng số sản phẩm)\n- Nhớ điền đúng tên biến vào chỗ trống trong console.log",
+  "expectedOutput": "=== HÓA ĐƠN MUA HÀNG ===\nSP1 - Áo thun: 150000 x 2 = 300000\nSP2 - Quần jeans: 350000 x 1 = 350000\nSP3 - Giày thể thao: 500000 x 1 = 500000\n--- Tính toán ---\nTổng tiền hàng: 1150000\nThuế VAT (10%): 115000\nGiảm giá: 50000\nTổng thanh toán: 1215000\nTrung bình mỗi sản phẩm: 287500"
+}

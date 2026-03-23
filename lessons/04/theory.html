@@ -1,0 +1,109 @@
+<h3>1. Câu lệnh if — Ra quyết định trong chương trình</h3>
+<p>Trong cuộc sống, chúng ta luôn phải đưa ra quyết định: <em>"Nếu trời mưa thì mang ô, không thì đi bình thường"</em>. Trong lập trình, câu lệnh <code>if</code> giúp chương trình <strong>ra quyết định</strong> dựa trên một điều kiện.</p>
+<pre><code>// Ví dụ cơ bản về if
+const traSua: boolean = true;
+if (traSua) {
+  console.log("Bạn thích trà sữa!"); // Code chạy khi điều kiện ĐÚNG (true)
+}
+// Kết quả: Bạn thích trà sữa!</code></pre>
+<p>Điều kiện bên trong <code>(...)</code> phải trả về giá trị <code>true</code> hoặc <code>false</code>. Nếu là <code>true</code>, code bên trong <code>{...}</code> sẽ được thực thi. Nếu là <code>false</code>, chương trình bỏ qua khối code đó.</p>
+
+<h3>2. if...else — Hai lựa chọn</h3>
+<p>Khi bạn muốn làm một việc nếu điều kiện đúng, và làm việc khác nếu điều kiện sai, dùng <code>if...else</code>.</p>
+<pre><code>const tuoi: number = 20;
+console.log("Tuổi:", tuoi); // 20
+
+if (tuoi >= 18) {
+  console.log("Bạn đủ tuổi bầu cử"); // Điều kiện đúng nên in ra dòng này
+} else {
+  console.log("Bạn chưa đủ tuổi bầu cử");
+}
+// Kết quả: Bạn đủ tuổi bầu cử</code></pre>
+
+<h3>3. if...else if...else — Nhiều lựa chọn</h3>
+<p>Khi có nhiều hơn 2 trường hợp, dùng <code>else if</code> để kiểm tra thêm các điều kiện khác.</p>
+<pre><code>const diem: number = 7.5;
+console.log("Điểm số:", diem); // 7.5
+
+if (diem >= 9) {
+  console.log("Xuất sắc");
+} else if (diem >= 7) {
+  console.log("Khá"); // diem = 7.5 >= 7 nên in ra "Khá"
+} else if (diem >= 5) {
+  console.log("Trung bình");
+} else {
+  console.log("Yếu");
+}
+// Kết quả: Khá</code></pre>
+<p><strong>Lưu ý quan trọng:</strong> Các điều kiện được kiểm tra <strong>từ trên xuống dưới</strong>. Khi một điều kiện đúng, các <code>else if</code> phía dưới sẽ bị bỏ qua. Vì vậy hãy đặt điều kiện chặt nhất lên trên.</p>
+
+<h3>4. Toán tử so sánh (Comparison Operators)</h3>
+<p>Đây là các toán tử dùng để so sánh hai giá trị, kết quả luôn là <code>true</code> hoặc <code>false</code>:</p>
+<ul>
+<li><code>===</code> — <strong>Bằng</strong> (so sánh cả giá trị và kiểu). Ví dụ: <code>5 === 5</code> là <code>true</code>, <code>5 === "5"</code> là <code>false</code></li>
+<li><code>!==</code> — <strong>Không bằng</strong> (so sánh cả giá trị và kiểu). Ví dụ: <code>5 !== 3</code> là <code>true</code></li>
+<li><code>&gt;</code> — <strong>Lớn hơn</strong>. Ví dụ: <code>10 &gt; 5</code> là <code>true</code></li>
+<li><code>&lt;</code> — <strong>Nhỏ hơn</strong>. Ví dụ: <code>3 &lt; 7</code> là <code>true</code></li>
+<li><code>&gt;=</code> — <strong>Lớn hơn hoặc bằng</strong>. Ví dụ: <code>5 &gt;= 5</code> là <code>true</code></li>
+<li><code>&lt;=</code> — <strong>Nhỏ hơn hoặc bằng</strong>. Ví dụ: <code>4 &lt;= 3</code> là <code>false</code></li>
+</ul>
+<p><strong>Lưu ý:</strong> Luôn dùng <code>===</code> thay vì <code>==</code>. Toán tử <code>==</code> không so sánh kiểu dữ liệu nên dễ gây ra bug. Ví dụ: <code>0 == ""</code> là <code>true</code> (sai logic!), nhưng <code>0 === ""</code> là <code>false</code> (đúng logic!).</p>
+
+<h3>5. Toán tử logic (Logical Operators)</h3>
+<p>Dùng để kết hợp nhiều điều kiện lại với nhau:</p>
+<ul>
+<li><code>&&</code> — <strong>VÀ (AND)</strong>: Cả hai điều kiện phải đúng thì kết quả mới đúng.
+<pre><code>const tuoi = 25;
+const coBangLai = true;
+console.log("Tuổi:", tuoi, "- Có bằng lái:", coBangLai); // 25 - true
+if (tuoi >= 18 && coBangLai) {
+  console.log("Được phép lái xe"); // Cả hai điều kiện đúng nên in ra
+}
+// Kết quả: Được phép lái xe</code></pre></li>
+<li><code>||</code> — <strong>HOẶC (OR)</strong>: Chỉ cần một trong hai điều kiện đúng thì kết quả là đúng.
+<pre><code>const laAdmin = false;
+const laModerator = true;
+console.log("Là admin:", laAdmin, "- Là moderator:", laModerator); // false - true
+if (laAdmin || laModerator) {
+  console.log("Có quyền quản lý"); // Một trong hai đúng nên in ra
+}
+// Kết quả: Có quyền quản lý</code></pre></li>
+<li><code>!</code> — <strong>PHỦ ĐỊNH (NOT)</strong>: Đảo ngược giá trị. <code>true</code> thành <code>false</code>, <code>false</code> thành <code>true</code>.
+<pre><code>const daBiKhoa = false;
+console.log("Đã bị khóa:", daBiKhoa); // false
+if (!daBiKhoa) {
+  console.log("Tài khoản hoạt động bình thường"); // !false = true nên in ra
+}
+// Kết quả: Tài khoản hoạt động bình thường</code></pre></li>
+</ul>
+
+<h3>6. Giá trị Truthy và Falsy</h3>
+<p>Trong TypeScript, mọi giá trị đều có thể được coi là <code>true</code> hoặc <code>false</code> khi đặt trong điều kiện:</p>
+<p><strong>Falsy (coi như false):</strong></p>
+<ul>
+<li><code>false</code> — giá trị false</li>
+<li><code>0</code> — số không</li>
+<li><code>""</code> — chuỗi rỗng</li>
+<li><code>null</code> — không có giá trị</li>
+<li><code>undefined</code> — chưa được gán giá trị</li>
+<li><code>NaN</code> — Not a Number</li>
+</ul>
+<p><strong>Truthy (coi như true):</strong> Tất cả giá trị khác đều là truthy. Ví dụ: <code>"hello"</code>, <code>42</code>, <code>-1</code>, <code>true</code>, <code>[]</code>, <code>{}</code>.</p>
+
+<h3>7. Toán tử 3 ngôi (Ternary Operator)</h3>
+<p>Đây là cách viết tắt gọn cho <code>if...else</code> đơn giản, dùng khi bạn chỉ cần chọn giữa hai giá trị:</p>
+<pre><code>// Cú pháp: điều_kiện ? giá_trị_nếu_đúng : giá_trị_nếu_sai
+
+const tuoi: number = 20;
+console.log("Tuổi:", tuoi); // 20
+
+const loai: string = tuoi >= 18 ? "Người lớn" : "Trẻ em";
+console.log("Phân loại:", loai); // "Người lớn" (vì 20 >= 18)</code></pre>
+<p><strong>Lưu ý:</strong> Chỉ dùng ternary cho các trường hợp đơn giản. Nếu logic phức tạp, hãy dùng <code>if...else</code> cho dễ đọc.</p>
+
+<h3>8. Lỗi thường gặp</h3>
+<ul>
+<li>Dùng <code>=</code> (gán giá trị) thay vì <code>===</code> (so sánh) trong điều kiện</li>
+<li>Quên dấu ngoặc nhọn <code>{}</code> — tuy không bắt buộc với 1 dòng, nhưng nên luôn dùng để tránh bug</li>
+<li>Sắp xếp sai thứ tự điều kiện trong <code>else if</code></li>
+</ul>

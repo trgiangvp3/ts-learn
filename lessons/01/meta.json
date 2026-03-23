@@ -1,0 +1,7 @@
+{
+  "id": 1,
+  "title": "Biến và kiểu dữ liệu cơ bản",
+  "exercise": "Bài tập: Quản lý thông tin nhân viên\n\nHãy tạo các biến để lưu thông tin một nhân viên với các yêu cầu sau:\n1. Tạo const TEN_CONG_TY kiểu string, giá trị \"Tech Vietnam\"\n2. Tạo const MA_NHAN_VIEN kiểu number, giá trị 1001\n3. Tạo let tenNhanVien kiểu string, giá trị \"Lê Văn Cường\"\n4. Tạo let luongCoBan kiểu number, giá trị 15000000\n5. Tạo let dangLamViec kiểu boolean, giá trị true\n6. Tạo const THUE_THU_NHAP kiểu number, giá trị 0.1\n7. Tính luongThucNhan = luongCoBan - (luongCoBan * THUE_THU_NHAP)\n8. In ra tất cả thông tin bằng console.log",
+  "hint": "Gợi ý:\n- const dùng cho giá trị không đổi (tên công ty, mã NV, thuế)\n- let dùng cho giá trị có thể thay đổi (tên, lương, trạng thái)\n- Kiểu string dùng cho chữ, number dùng cho số, boolean dùng cho true/false\n- Lương thực nhận = lương cơ bản - (lương cơ bản * thuế)\n- Nhớ điền đúng tên biến vào chỗ trống trong console.log",
+  "expectedOutput": "Công ty: Tech Vietnam\nMã NV: 1001\nTên NV: Lê Văn Cường\nLương cơ bản: 15000000\nĐang làm việc: true\nThuế thu nhập: 0.1\nLương thực nhận: 13500000"
+}

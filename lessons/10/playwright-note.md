@@ -1,0 +1,1 @@
+ĐÂY LÀ KHÁI NIỆM QUAN TRỌNG NHẤT cho Playwright! Mọi thao tác với trình duyệt đều là async. Ví dụ: await page.goto(), await page.click(), await page.fill(). Nếu quên await, test sẽ chạy sai hoặc lỗi.

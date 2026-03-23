@@ -1,0 +1,7 @@
+{
+  "id": 10,
+  "title": "Lập trình bất đồng bộ — async / await",
+  "exercise": "Bài tập: Mô phỏng quy trình đặt hàng online\n\nSử dụng hàm 'cho' được cung cấp sẵn (mô phỏng tác vụ async), hãy viết:\n\n1. Hàm async 'kiemTraKho' nhận tenSP (string) — đợi 200ms rồi trả về tenSP + ' còn hàng'\n\n2. Hàm async 'datHang' nhận tenSP (string), soLuong (number) — đợi 300ms rồi trả về 'Đã đặt ' + soLuong + ' ' + tenSP\n\n3. Hàm async 'thanhToan' nhận soTien (number) — đợi 200ms rồi trả về 'Thanh toán ' + soTien + 'đ thành công'\n\n4. Hàm async 'quyTrinhMuaHang' gọi lần lượt 3 hàm trên và in kết quả mỗi bước.\n\nGọi quyTrinhMuaHang() ở cuối.",
+  "hint": "Mỗi hàm async cần: await cho(ms) để mô phỏng chờ, rồi return kết quả.\nTrong quyTrinhMuaHang: const kq1 = await kiemTraKho(\"Laptop\"); console.log(kq1);\nNhớ: mỗi bước phải await để đợi bước trước hoàn thành!",
+  "expectedOutput": "=== BẮT ĐẦU MUA HÀNG ===\nLaptop còn hàng\nĐã đặt 2 Laptop\nThanh toán 30000000đ thành công\n=== HOÀN TẤT ==="
+}

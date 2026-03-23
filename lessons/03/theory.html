@@ -1,0 +1,87 @@
+<h3>1. console.log() là gì?</h3>
+<p><code>console.log()</code> là lệnh dùng để <strong>in (hiển thị) thông tin ra màn hình console</strong>. Đây là công cụ quan trọng nhất để debug (gỡ lỗi) chương trình. Hãy tưởng tượng nó giống như việc bạn "nói to" để kiểm tra giá trị trong chương trình.</p>
+<p>Bạn có thể in ra nhiều thứ: chuỗi ký tự, số, biến, kết quả phép tính, v.v.</p>
+<pre><code>console.log("Xin chào!");           // In chuỗi
+console.log(42);                      // In số
+console.log(true);                    // In boolean
+console.log("Tuổi:", 25);            // In nhiều giá trị cùng lúc</code></pre>
+
+<h3>2. In nhiều giá trị cùng lúc</h3>
+<p>Bạn có thể truyền nhiều giá trị vào <code>console.log()</code> bằng cách ngăn cách bởi dấu phẩy <code>,</code>. Các giá trị sẽ được in cách nhau bởi một khoảng trắng.</p>
+<pre><code>const ten: string = "An";
+const tuoi: number = 25;
+console.log("Tên:", ten, "- Tuổi:", tuoi);
+// Kết quả: Tên: An - Tuổi: 25</code></pre>
+
+<h3>3. Nối chuỗi bằng dấu + (String Concatenation)</h3>
+<p>Cách truyền thống để kết hợp chuỗi và biến là dùng dấu <code>+</code>. Tuy nhiên cách này khá rối khi có nhiều biến.</p>
+<pre><code>const ten: string = "An";
+const tuoi: number = 25;
+
+// Nối chuỗi bằng dấu +
+console.log("Tôi tên là " + ten + ", năm nay " + tuoi + " tuổi.");
+// Kết quả: Tôi tên là An, năm nay 25 tuổi.</code></pre>
+<p><strong>Nhược điểm:</strong> Khi có nhiều biến, code trở nên khó đọc vì có quá nhiều dấu <code>+</code> và dấu nháy. Dễ quên khoảng trắng giữa các phần.</p>
+
+<h3>4. Template String (Template Literal) — Cách hiện đại</h3>
+<p>Template string sử dụng dấu <strong>backtick</strong> <code>`...`</code> (nút bên trái số 1 trên bàn phím) thay vì dấu nháy thường. Để chèn biến hoặc biểu thức, bạn dùng cú pháp <code>${...}</code>.</p>
+<pre><code>const ten: string = "An";
+const tuoi: number = 25;
+
+// Template string — gọn gàng và dễ đọc hơn nhiều!
+console.log(`Tôi tên là ${ten}, năm nay ${tuoi} tuổi.`);
+// Kết quả: Tôi tên là An, năm nay 25 tuổi.</code></pre>
+<p><strong>Ưu điểm lớn:</strong></p>
+<ul>
+<li>Code dễ đọc hơn rất nhiều so với nối chuỗi bằng <code>+</code></li>
+<li>Không cần lo về khoảng trắng — viết tự nhiên như viết văn</li>
+<li>Có thể chèn biểu thức tính toán trực tiếp bên trong <code>${}</code></li>
+<li>Hỗ trợ xuống dòng tự nhiên (multi-line)</li>
+</ul>
+
+<h3>5. Biểu thức bên trong ${}</h3>
+<p>Bạn không chỉ chèn biến, mà còn có thể chèn <strong>bất kỳ biểu thức JavaScript nào</strong> vào trong <code>${}</code>.</p>
+<pre><code>const gia: number = 250000;
+const soLuong: number = 3;
+
+// Tính toán trực tiếp trong ${}
+console.log(`Tổng tiền: ${gia * soLuong} VNĐ`);
+// Kết quả: Tổng tiền: 750000 VNĐ
+
+// Gọi method trong ${}
+const ten: string = "nguyễn văn an";
+console.log(`Tên viết hoa: ${ten.toUpperCase()}`);
+// Kết quả: Tên viết hoa: NGUYỄN VĂN AN
+
+// Điều kiện trong ${}
+const diem: number = 8;
+console.log(`Kết quả: ${diem >= 5 ? "Đậu" : "Rớt"}`);
+// Kết quả: Kết quả: Đậu</code></pre>
+
+<h3>6. Chuỗi nhiều dòng (Multi-line String)</h3>
+<p>Với dấu nháy thường, bạn phải dùng <code>\n</code> để xuống dòng. Với template string, bạn chỉ cần nhấn Enter tự nhiên.</p>
+<pre><code>// Cách cũ — dùng \n
+console.log("Dòng 1\nDòng 2\nDòng 3");
+
+// Cách mới — template string xuống dòng tự nhiên
+console.log(`Dòng 1
+Dòng 2
+Dòng 3`);</code></pre>
+
+<h3>7. Các phương thức console khác</h3>
+<p>Ngoài <code>console.log()</code>, còn có một số phương thức hữu ích khác:</p>
+<ul>
+<li><code>console.warn()</code> — In cảnh báo (hiển thị màu vàng)</li>
+<li><code>console.error()</code> — In lỗi (hiển thị màu đỏ)</li>
+<li><code>console.table()</code> — In dữ liệu dưới dạng bảng</li>
+<li><code>console.time()</code> / <code>console.timeEnd()</code> — Đo thời gian thực thi</li>
+</ul>
+
+<h3>8. Ký tự đặc biệt trong chuỗi (Escape Characters)</h3>
+<p>Một số ký tự đặc biệt cần dùng dấu <code>\</code> phía trước:</p>
+<ul>
+<li><code>\n</code> — Xuống dòng mới</li>
+<li><code>\t</code> — Tab (thụt đầu dòng)</li>
+<li><code>\\</code> — In ra dấu \</li>
+<li><code>\"</code> — In ra dấu " trong chuỗi dùng dấu "</li>
+</ul>

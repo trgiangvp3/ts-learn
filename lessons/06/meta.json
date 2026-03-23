@@ -1,0 +1,7 @@
+{
+  "id": 6,
+  "title": "Đối tượng — Object",
+  "exercise": "Bài tập: Quản lý thông tin lớp học\n\nHãy viết chương trình:\n1. Tạo interface HocSinh gồm: ten (string), tuoi (number), diem (number)\n2. Tạo mảng dsHocSinh gồm 3 học sinh:\n   - { ten: \"Mai\", tuoi: 16, diem: 8.5 }\n   - { ten: \"Hùng\", tuoi: 17, diem: 6 }\n   - { ten: \"Lan\", tuoi: 16, diem: 9.2 }\n3. Duyệt mảng và in thông tin từng học sinh\n4. Tìm học sinh có điểm cao nhất\n5. Dùng destructuring để in thông tin học sinh giỏi nhất",
+  "hint": "Gợi ý:\n- Interface dùng các kiểu: string, number, number\n- Điền tuổi và điểm theo đề bài: Mai(16, 8.5), Hùng(17, 6), Lan(16, 9.2)\n- Duyệt mảng bằng for...of, truy cập thuộc tính bằng dấu chấm: hs.ten, hs.tuoi, hs.diem\n- So sánh hs.diem > hsGioiNhat.diem để tìm điểm cao nhất\n- Destructuring: const { ten, tuoi, diem } = hsGioiNhat\n- Lan có điểm cao nhất (9.2)",
+  "expectedOutput": "=== DANH SÁCH LỚP ===\nMai - 16 tuổi - Điểm: 8.5\nHùng - 17 tuổi - Điểm: 6\nLan - 16 tuổi - Điểm: 9.2\n\nHọc sinh giỏi nhất: Lan, 16 tuổi, điểm 9.2"
+}

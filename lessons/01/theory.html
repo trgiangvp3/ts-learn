@@ -1,0 +1,86 @@
+<h3>1. Biến (Variable) là gì?</h3>
+<p>Hãy tưởng tượng biến giống như một <strong>chiếc hộp có dán nhãn</strong>. Bạn có thể đặt một giá trị vào trong hộp, và khi cần dùng giá trị đó, bạn chỉ cần gọi tên nhãn trên hộp. Ví dụ: bạn có một chiếc hộp dán nhãn <code>hoTen</code>, bên trong chứa giá trị <code>"Nguyễn Văn A"</code>. Khi nào cần dùng tên, bạn chỉ cần gọi <code>hoTen</code>.</p>
+<p>Trong TypeScript, chúng ta có hai cách chính để khai báo biến: <code>let</code> và <code>const</code>.</p>
+
+<h3>2. let — Biến có thể thay đổi giá trị</h3>
+<p><code>let</code> dùng để khai báo một biến mà giá trị của nó <strong>có thể thay đổi</strong> sau khi được gán. Giống như một chiếc hộp mà bạn có thể mở ra, lấy đồ cũ ra và bỏ đồ mới vào.</p>
+<pre><code>let tuoi: number = 25;
+console.log("tuổi ban đầu:", tuoi); // 25
+tuoi = 26; // OK - có thể thay đổi giá trị
+console.log("tuổi sau khi đổi:", tuoi); // 26
+
+let ten: string = "An";
+console.log("tên ban đầu:", ten); // "An"
+ten = "Bình"; // OK - có thể gán giá trị mới
+console.log("tên sau khi đổi:", ten); // "Bình"</code></pre>
+<p><strong>Khi nào dùng <code>let</code>?</strong> Khi bạn biết giá trị sẽ thay đổi trong quá trình chạy chương trình. Ví dụ: điểm số trong game, tuổi, số lượng sản phẩm trong giỏ hàng.</p>
+
+<h3>3. const — Hằng số, không thể thay đổi</h3>
+<p><code>const</code> dùng để khai báo một biến mà giá trị <strong>không thể thay đổi</strong> sau khi được gán. Giống như khắc tên lên đá — một khi đã khắc thì không thể sửa được.</p>
+<pre><code>const PI: number = 3.14159;
+console.log("Giá trị PI:", PI); // 3.14159
+// PI = 3.14; // LỖI! Không thể thay đổi giá trị của const
+
+const tenTruong: string = "Đại học Bách Khoa";
+console.log("Tên trường:", tenTruong); // "Đại học Bách Khoa"
+// tenTruong = "Đại học Khoa học"; // LỖI!</code></pre>
+<p><strong>Khi nào dùng <code>const</code>?</strong> Khi giá trị không bao giờ thay đổi. Ví dụ: URL API, tên công ty, giá trị PI, cấu hình cố định. <strong>Quy tắc vàng:</strong> Luôn dùng <code>const</code> trước, chỉ đổi sang <code>let</code> khi thực sự cần thay đổi giá trị.</p>
+
+<h3>4. Kiểu dữ liệu string (Chuỗi ký tự)</h3>
+<p>Kiểu <code>string</code> dùng để lưu trữ văn bản — bất kỳ ký tự nào từ chữ cái, số, ký tự đặc biệt, emoji, v.v. Giá trị string được đặt trong dấu nháy đơn <code>'...'</code>, nháy kép <code>"..."</code>, hoặc backtick <code>`...`</code>.</p>
+<pre><code>const hoTen: string = "Trần Văn B";
+console.log("Họ tên:", hoTen); // "Trần Văn B"
+
+const diaChi: string = 'Hà Nội, Việt Nam';
+console.log("Địa chỉ:", diaChi); // "Hà Nội, Việt Nam"
+
+const loiChao: string = `Xin chào ${hoTen}`; // template string
+console.log("Lời chào:", loiChao); // "Xin chào Trần Văn B"</code></pre>
+
+<h3>5. Kiểu dữ liệu number (Số)</h3>
+<p>Kiểu <code>number</code> dùng cho tất cả các loại số — số nguyên, số thập phân, số âm, số dương. Không giống một số ngôn ngữ khác phân biệt int và float, TypeScript chỉ có một kiểu số duy nhất.</p>
+<pre><code>const tuoi: number = 30;        // số nguyên
+console.log("Tuổi:", tuoi); // 30
+
+const diemTB: number = 8.5;     // số thập phân
+console.log("Điểm TB:", diemTB); // 8.5
+
+const nhieDo: number = -10;     // số âm
+console.log("Nhiệt độ:", nhieDo); // -10
+
+const tongTien: number = 1_000_000; // dùng _ để dễ đọc
+console.log("Tổng tiền:", tongTien); // 1000000</code></pre>
+
+<h3>6. Kiểu dữ liệu boolean (Đúng/Sai)</h3>
+<p>Kiểu <code>boolean</code> chỉ có hai giá trị: <code>true</code> (đúng) hoặc <code>false</code> (sai). Đây là kiểu dữ liệu cực kỳ quan trọng vì nó được dùng trong các điều kiện if/else, vòng lặp, và logic chương trình.</p>
+<pre><code>const daDangNhap: boolean = true;
+console.log("Đã đăng nhập:", daDangNhap); // true
+
+const laAdmin: boolean = false;
+console.log("Là admin:", laAdmin); // false
+
+const daThanhToan: boolean = true;
+console.log("Đã thanh toán:", daThanhToan); // true</code></pre>
+
+<h3>7. Type Inference vs Explicit Typing</h3>
+<p><strong>Explicit Typing (Ghi rõ kiểu):</strong> Bạn tự khai báo kiểu dữ liệu bằng cách thêm <code>: kiểu</code> sau tên biến.</p>
+<pre><code>let ten: string = "An";   // Explicit - ghi rõ kiểu string
+console.log("tên (explicit):", ten); // "An"
+
+let tuoi: number = 25;     // Explicit - ghi rõ kiểu number
+console.log("tuổi (explicit):", tuoi); // 25</code></pre>
+<p><strong>Type Inference (Tự suy luận):</strong> TypeScript đủ thông minh để tự nhận biết kiểu dữ liệu dựa trên giá trị bạn gán. Bạn không cần ghi rõ kiểu.</p>
+<pre><code>let ten = "An";   // TypeScript tự hiểu đây là string
+console.log("tên (inference):", ten); // "An"
+
+let tuoi = 25;     // TypeScript tự hiểu đây là number
+console.log("tuổi (inference):", tuoi); // 25</code></pre>
+<p><strong>Khuyến nghị:</strong> Với người mới bắt đầu, hãy luôn ghi rõ kiểu để hiểu rõ mình đang làm gì. Khi đã quen, có thể để TypeScript tự suy luận cho code ngắn gọn hơn.</p>
+
+<h3>8. Lỗi thường gặp</h3>
+<ul>
+<li><strong>Gán sai kiểu:</strong> <code>let tuoi: number = "hai mươi";</code> — LỖI! Không thể gán string cho biến number.</li>
+<li><strong>Thay đổi const:</strong> <code>const x = 5; x = 10;</code> — LỖI! Không thể gán lại giá trị cho const.</li>
+<li><strong>Quên khởi tạo const:</strong> <code>const y;</code> — LỖI! const phải được gán giá trị ngay khi khai báo.</li>
+<li><strong>Dùng var:</strong> Tránh dùng <code>var</code> — đây là cách khai báo cũ, dễ gây bug. Luôn dùng <code>let</code> hoặc <code>const</code>.</li>
+</ul>

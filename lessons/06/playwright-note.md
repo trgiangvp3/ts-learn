@@ -1,0 +1,1 @@
+Trong Playwright, object được dùng khắp nơi. Config của Playwright là một object. Locator options cũng là object. Ví dụ: page.click({ button: 'right' })

@@ -1,0 +1,1 @@
+Trong Playwright, try/catch dùng để xử lý khi element không tìm thấy, timeout, hoặc network error. Ví dụ: thử click một button, nếu không thấy thì chụp screenshot để debug.

@@ -1,0 +1,7 @@
+{
+  "id": 9,
+  "title": "Trích xuất giá trị — Destructuring",
+  "exercise": "Bài tập: Hoàn thành các TODO sau:\n\n1. Destructure object 'hoSo' để lấy ten, tuoi, email.\n\n2. Destructure array 'toaDo' để lấy x, y, z.\n\n3. Viết function 'inThongTin' nhận object destructured { ten, role } và in ra thông tin.\n\n4. Viết function kiểu Playwright: nhận destructured { page, expect } từ TestFixtures và gọi page.goto() + expect.toBe().\n\n5. Dùng rest operator để tách phần tử đầu và phần còn lại của một array.",
+  "hint": "Bài 1: const { ten, tuoi, email } = hoSo;\nBài 2: const [x, y, z] = toaDo;\nBài 3: function inThongTin({ ten, role }: { ten: string; role: string })\nBài 4: Pattern giống Playwright: ({ page, expect }) => { page.goto(...); expect.toBe(...); }\nBài 5: const [dau, ...conLai] = mangSo;",
+  "expectedOutput": "=== Object Destructuring ===\nTên: Minh, Tuổi: 25, Email: minh@test.com\n=== Array Destructuring ===\nX: 10, Y: 20, Z: 30\n=== Function Destructuring ===\nNhân viên: Minh - Role: Tester\n=== Playwright-style Destructuring ===\nNavigating to: https://example.com\nExpect: Title equals Example Page\n=== Rest Operator ===\nPhần tử đầu: 1\nPhần còn lại: 2,3,4,5"
+}

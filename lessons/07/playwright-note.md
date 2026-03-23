@@ -1,0 +1,1 @@
+Trong Playwright, bạn sẽ viết rất nhiều function. Mỗi test case là một function. Helper functions giúp tái sử dụng code test. Ví dụ: tạo function login(page, username, password) để dùng lại.

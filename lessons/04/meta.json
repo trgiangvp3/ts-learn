@@ -1,0 +1,7 @@
+{
+  "id": 4,
+  "title": "Câu điều kiện và toán tử so sánh",
+  "exercise": "Bài tập: Hệ thống tính phí gửi xe\n\nViết chương trình tính phí gửi xe theo các quy tắc:\n1. Tạo biến loaiXe = \"oto\" (có thể là \"xedap\", \"xemay\", \"oto\")\n2. Tạo biến soGio = 3\n3. Tạo biến laVIP = true\n4. Tính phí theo loại xe:\n   - Xe đạp: 3000 VNĐ/giờ\n   - Xe máy: 5000 VNĐ/giờ\n   - Ô tô: 15000 VNĐ/giờ\n   - Loại khác: in \"Loại xe không hợp lệ\"\n5. Tính tổng phí = phí/giờ * số giờ\n6. Nếu là VIP, giảm 50%\n7. In ra thông tin: loại xe, số giờ, VIP hay không, tổng phí",
+  "hint": "Gợi ý:\n- So sánh chuỗi dùng === : loaiXe === \"xedap\"\n- Tổng phí = phiMoiGio * soGio\n- Kiểm tra VIP: if (laVIP) { tongPhi = tongPhi * 0.5 }\n- Ô tô 15000/giờ x 3 giờ = 45000, VIP giảm 50% = 22500\n- Dùng ternary trong template string: ${laVIP ? \"Có\" : \"Không\"}",
+  "expectedOutput": "Loại xe: oto\nSố giờ: 3\nVIP: Có\nTổng phí: 22500 VNĐ"
+}

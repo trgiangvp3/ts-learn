@@ -1,0 +1,7 @@
+{
+  "id": 12,
+  "title": "Module — import / export",
+  "exercise": "Bài tập: Mô phỏng cấu trúc module\n\nHãy viết code mô phỏng 3 module và sử dụng chúng:\n\n1. Module 'userUtils': Tạo function 'taoUser' nhận ten (string) và tuoi (number), trả về object { ten, tuoi, role: \"user\" }. Tạo function 'formatUser' nhận user object, trả về chuỗi \"[ten] - [tuoi] tuổi - [role]\".\n\n2. Module 'arrayUtils': Tạo function 'timMax' nhận mảng number[], trả về số lớn nhất. Tạo function 'tinhTrungBinh' nhận mảng number[], trả về trung bình cộng.\n\n3. Phần 'main': Sử dụng các function từ 2 module trên. Viết comment cho thấy import sẽ như thế nào trong thực tế.",
+  "hint": "taoUser: return { ten: ten, tuoi: tuoi, role: \"user\" }; (hoặc viết tắt { ten, tuoi, role: \"user\" })\nformatUser: return user.ten + \" - \" + user.tuoi + \" tuổi - \" + user.role;\ntimMax: Dùng Math.max(...mang) hoặc vòng lặp.\ntinhTrungBinh: Tính tổng rồi chia cho mang.length. Dùng reduce hoặc for loop.",
+  "expectedOutput": "=== User Utils ===\nMinh - 25 tuổi - user\nLan - 30 tuổi - user\n\n=== Array Utils ===\nĐiểm cao nhất: 10\nĐiểm trung bình: 7.8"
+}

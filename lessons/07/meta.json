@@ -1,0 +1,7 @@
+{
+  "id": 7,
+  "title": "Hàm — Function",
+  "exercise": "Bài tập: Tạo các function sau:\n\n1. Tạo function 'tinhGiamGia' nhận 2 tham số: gia (number) và phanTramGiam (number, mặc định = 10). Function trả về giá sau khi giảm.\n\n2. Tạo arrow function 'formatTen' nhận ho (string) và ten (string), trả về chuỗi \"ho ten\" viết hoa chữ cái đầu.\n\n3. Tạo function 'inHoaDon' nhận tenSP (string), soLuong (number), donGia (number), ghiChu (optional string). Function in ra thông tin hóa đơn.\n\n4. Gọi tất cả các function trên để tạo output chính xác.",
+  "hint": "Bài 1: return gia - (gia * phanTramGiam / 100);\nBài 2: Dùng charAt(0).toUpperCase() + slice(1) để viết hoa chữ đầu mỗi từ.\nBài 3: Dùng if (ghiChu) để kiểm tra tham số tùy chọn có được truyền không.",
+  "expectedOutput": "Giá gốc 200000, giảm mặc định: 180000\nGiá gốc 500000, giảm 20%: 400000\nTên: Nguyen An\nHÓA ĐƠN: Áo thun x2 = 300000đ\nHÓA ĐƠN: Quần jean x1 = 350000đ\nGhi chú: Giao nhanh"
+}
