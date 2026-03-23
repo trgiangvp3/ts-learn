@@ -1,7 +1,10 @@
 node_modules/
 client/node_modules/
 client/dist/
+client/*.tsbuildinfo
 tmp/
 publish/
+*.zip
 *.log
 .DS_Store
+.claude/
