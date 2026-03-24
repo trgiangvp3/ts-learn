@@ -103,8 +103,8 @@
   top: 0.15rem;
 }
 
-/* Inline code */
-.theory-content code {
+/* Inline code (only for code tags NOT inside code-block) */
+.theory-content code:not(.code-block__code code) {
   background: rgba(59, 130, 246, 0.15);
   color: #fbbf24; /* yellow-400 */
   padding: 0.15rem 0.45rem;
@@ -115,7 +115,153 @@
   border: 1px solid rgba(59, 130, 246, 0.2);
 }
 
-/* Code blocks */
+/* ===== Unified Code Block Wrapper ===== */
+/* Both examples and challenges use .code-block wrapper */
+.code-block {
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  margin: 0.75rem 0;
+  overflow: hidden;
+}
+
+.code-block--example { border-color: #1e40af; }
+.code-block--challenge { border-color: #d97706; }
+.code-block.completed { border-color: #16a34a; }
+.code-block.failed { border-color: #dc2626; }
+
+/* Label bar (top) */
+.code-block__label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.code-block--example .code-block__label {
+  background: #1e40af;
+  color: #93c5fd;
+}
+
+.code-block--challenge .code-block__label {
+  background: #d97706;
+  color: #000;
+}
+
+.code-block.completed .code-block__label {
+  background: #16a34a;
+  color: #fff;
+}
+
+/* Code area */
+.code-block__code {
+  background: #1e1e1e;
+  overflow-x: auto;
+}
+
+.code-block__code pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.code-block__code pre::before {
+  display: none;
+}
+
+.code-block__code pre code {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  display: block;
+  white-space: pre;
+  font-family: Consolas, 'Courier New', monospace;
+  font-variant-ligatures: none;
+}
+
+/* Actions bar (below code) */
+.code-block__actions {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  background: #161b22;
+  border-top: 1px solid #21262d;
+  flex-wrap: wrap;
+}
+
+.code-block__actions button {
+  font-size: 0.7rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.code-block__actions button:active { transform: scale(0.96); }
+
+.code-block__btn-run {
+  background: #16a34a;
+  color: #fff;
+}
+.code-block__btn-run:hover { background: #15803d; }
+.code-block__btn-run:disabled { background: #374151; color: #6b7280; cursor: wait; }
+
+.code-block__btn-reset {
+  background: #374151;
+  color: #d1d5db;
+}
+.code-block__btn-reset:hover { background: #4b5563; }
+
+.code-block__btn-editor {
+  background: #1e3a5f;
+  color: #93c5fd;
+  margin-left: auto;
+}
+.code-block__btn-editor:hover { background: #1e40af; }
+
+.code-block__hint-text {
+  font-size: 0.65rem;
+  color: #6b7280;
+  margin-left: auto;
+  font-style: italic;
+}
+
+/* Output area (bottom) */
+.code-block__output {
+  padding: 0.6rem 1rem;
+  font-family: Consolas, 'Courier New', monospace;
+  font-variant-ligatures: none;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  background: #0d1117;
+  border-top: 1px solid #21262d;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.code-block__output--success { color: #4ade80; }
+.code-block__output--error { color: #f87171; }
+
+.code-block__output .output-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  display: block;
+  color: #6b7280;
+}
+
+/* Legacy: keep .theory-content pre styles for non-wrapped code blocks */
 .theory-content pre {
   background: #0d1117;
   border: 1px solid #30363d;
@@ -141,31 +287,16 @@
   letter-spacing: 0.05em;
 }
 
-/* Run button injected into code blocks */
-.run-code-btn {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: #16a34a;
-  color: #fff;
-  font-size: 0.65rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 0 8px 0 6px;
-  font-weight: 600;
+/* Hide legacy label when inside .code-block */
+.code-block pre::before { display: none; }
+.code-block pre {
   border: none;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.15s, background 0.15s;
-  z-index: 2;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
 }
 
-pre:hover .run-code-btn {
-  opacity: 1;
-}
-
-.run-code-btn:hover {
-  background: #15803d;
-}
 
 .theory-content pre code,
 pre code.hljs {
@@ -256,6 +387,68 @@ pre code.hljs {
 
 .theory-content tr:nth-child(even) td {
   background: rgba(30, 41, 59, 0.5);
+}
+
+/* ===== Challenge prompt (inside .challenge div in HTML) ===== */
+.challenge-prompt {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: #fde68a;
+  line-height: 1.6;
+}
+
+.challenge-prompt code {
+  background: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  font-size: 0.8em;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+}
+
+/* ===== Confetti ===== */
+.confetti-container {
+  position: relative;
+  pointer-events: none;
+}
+
+.confetti-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confettiFall 1.5s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) rotate(720deg) scale(0.3);
+  }
+}
+
+/* Success badge */
+.success-badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4ade80;
+  animation: badgePop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  margin-top: 0.4rem;
+}
+
+@keyframes badgePop {
+  0% { opacity: 0; transform: scale(0.5); }
+  70% { transform: scale(1.15); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 /* ===== Animations ===== */

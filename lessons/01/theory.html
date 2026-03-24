@@ -15,6 +15,14 @@ ten = "Bình"; // OK - có thể gán giá trị mới
 console.log("tên sau khi đổi:", ten); // "Bình"</code></pre>
 <p><strong>Khi nào dùng <code>let</code>?</strong> Khi bạn biết giá trị sẽ thay đổi trong quá trình chạy chương trình. Ví dụ: điểm số trong game, tuổi, số lượng sản phẩm trong giỏ hàng.</p>
 
+<div class="challenge" data-expected-contains="Tên:">
+  <div class="challenge-prompt">Tạo biến <code>hoTen</code> kiểu <code>string</code> bằng <code>let</code>, gán tên bạn, rồi in ra. Sau đó đổi thành tên khác và in lại:</div>
+  <pre><code>let hoTen: string = ___;
+console.log("Tên:", hoTen);
+hoTen = ___;
+console.log("Đổi thành:", hoTen);</code></pre>
+</div>
+
 <h3>3. const — Hằng số, không thể thay đổi</h3>
 <p><code>const</code> dùng để khai báo một biến mà giá trị <strong>không thể thay đổi</strong> sau khi được gán. Giống như khắc tên lên đá — một khi đã khắc thì không thể sửa được.</p>
 <pre><code>const PI: number = 3.14159;
@@ -26,6 +34,14 @@ console.log("Tên trường:", tenTruong); // "Đại học Bách Khoa"
 // tenTruong = "Đại học Khoa học"; // LỖI!</code></pre>
 <p><strong>Khi nào dùng <code>const</code>?</strong> Khi giá trị không bao giờ thay đổi. Ví dụ: URL API, tên công ty, giá trị PI, cấu hình cố định. <strong>Quy tắc vàng:</strong> Luôn dùng <code>const</code> trước, chỉ đổi sang <code>let</code> khi thực sự cần thay đổi giá trị.</p>
 
+<div class="challenge" data-expected="Trường: Đại học Bách Khoa&#10;Năm: 2024">
+  <div class="challenge-prompt">Tạo 2 hằng số bằng <code>const</code>: <code>tenTruong</code> = "Đại học Bách Khoa" và <code>namThanhLap</code> = 2024, rồi in ra:</div>
+  <pre><code>const tenTruong: string = ___;
+const namThanhLap: number = ___;
+console.log("Trường:", tenTruong);
+console.log("Năm:", namThanhLap);</code></pre>
+</div>
+
 <h3>4. Kiểu dữ liệu string (Chuỗi ký tự)</h3>
 <p>Kiểu <code>string</code> dùng để lưu trữ văn bản — bất kỳ ký tự nào từ chữ cái, số, ký tự đặc biệt, emoji, v.v. Giá trị string được đặt trong dấu nháy đơn <code>'...'</code>, nháy kép <code>"..."</code>, hoặc backtick <code>`...`</code>.</p>
 <pre><code>const hoTen: string = "Trần Văn B";
@@ -36,6 +52,12 @@ console.log("Địa chỉ:", diaChi); // "Hà Nội, Việt Nam"
 
 const loiChao: string = `Xin chào ${hoTen}`; // template string
 console.log("Lời chào:", loiChao); // "Xin chào Trần Văn B"</code></pre>
+
+<div class="challenge" data-expected-contains="Email:">
+  <div class="challenge-prompt">Tạo biến <code>email</code> kiểu <code>string</code> chứa email của bạn, rồi in ra:</div>
+  <pre><code>const email: string = ___;
+console.log("Email:", email);</code></pre>
+</div>
 
 <h3>5. Kiểu dữ liệu number (Số)</h3>
 <p>Kiểu <code>number</code> dùng cho tất cả các loại số — số nguyên, số thập phân, số âm, số dương. Không giống một số ngôn ngữ khác phân biệt int và float, TypeScript chỉ có một kiểu số duy nhất.</p>
@@ -51,6 +73,16 @@ console.log("Nhiệt độ:", nhieDo); // -10
 const tongTien: number = 1_000_000; // dùng _ để dễ đọc
 console.log("Tổng tiền:", tongTien); // 1000000</code></pre>
 
+<div class="challenge" data-expected="Giá: 50000&#10;Số lượng: 3&#10;Tổng: 150000">
+  <div class="challenge-prompt">Tạo 2 biến <code>gia</code> = 50000 và <code>soLuong</code> = 3, tính <code>tong</code> = gia * soLuong, in ra cả 3:</div>
+  <pre><code>const gia: number = ___;
+const soLuong: number = ___;
+const tong: number = ___;
+console.log("Giá:", gia);
+console.log("Số lượng:", soLuong);
+console.log("Tổng:", tong);</code></pre>
+</div>
+
 <h3>6. Kiểu dữ liệu boolean (Đúng/Sai)</h3>
 <p>Kiểu <code>boolean</code> chỉ có hai giá trị: <code>true</code> (đúng) hoặc <code>false</code> (sai). Đây là kiểu dữ liệu cực kỳ quan trọng vì nó được dùng trong các điều kiện if/else, vòng lặp, và logic chương trình.</p>
 <pre><code>const daDangNhap: boolean = true;
@@ -61,6 +93,14 @@ console.log("Là admin:", laAdmin); // false
 
 const daThanhToan: boolean = true;
 console.log("Đã thanh toán:", daThanhToan); // true</code></pre>
+
+<div class="challenge" data-expected="Đã đăng nhập: true&#10;Là VIP: false">
+  <div class="challenge-prompt">Tạo 2 biến boolean: <code>daDangNhap</code> = true và <code>laVip</code> = false, in ra:</div>
+  <pre><code>const daDangNhap: boolean = ___;
+const laVip: boolean = ___;
+console.log("Đã đăng nhập:", daDangNhap);
+console.log("Là VIP:", laVip);</code></pre>
+</div>
 
 <h3>7. Type Inference vs Explicit Typing</h3>
 <p><strong>Explicit Typing (Ghi rõ kiểu):</strong> Bạn tự khai báo kiểu dữ liệu bằng cách thêm <code>: kiểu</code> sau tên biến.</p>

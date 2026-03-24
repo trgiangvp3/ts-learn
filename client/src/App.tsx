@@ -8,17 +8,8 @@ import ResizeHandle from './components/ResizeHandle'
 import ChallengeDialog from './components/ChallengeDialog'
 import type { Lesson, RunResult } from './types'
 
-const THEORY_MIN_WIDTH = 280
-const THEORY_MAX_WIDTH = 800
-const SIDEBAR_STRIP_WIDTH = 40
-const RESIZE_HANDLE_WIDTH = 6
 const OUTPUT_MIN_HEIGHT = 80
 const HEADER_HEIGHT = 44
-
-function calcDefaultTheoryWidth(): number {
-  const available = window.innerWidth - SIDEBAR_STRIP_WIDTH - RESIZE_HANDLE_WIDTH
-  return Math.min(THEORY_MAX_WIDTH, Math.max(THEORY_MIN_WIDTH, Math.round(available * 2 / 5)))
-}
 
 function calcOutputDefaultHeight(): number {
   return Math.round((window.innerHeight - HEADER_HEIGHT) * 2 / 5)
@@ -39,7 +30,6 @@ function App() {
   const [showAnswer, setShowAnswer] = useState(false)
   const [isValidated, setIsValidated] = useState(false)
   const [challengeFor, setChallengeFor] = useState<'hint' | 'answer' | null>(null)
-  const [theoryWidth, setTheoryWidth] = useState(() => calcDefaultTheoryWidth())
   const [outputHeight, setOutputHeight] = useState(() => calcOutputDefaultHeight())
   const theoryRef = useRef<TheoryPanelHandle>(null)
 
@@ -62,7 +52,6 @@ function App() {
         const layout = localStorage.getItem('ts-layout')
         if (layout) {
           const l = JSON.parse(layout)
-          if (l.theoryWidth) setTheoryWidth(l.theoryWidth)
           if (l.outputHeight) setOutputHeight(l.outputHeight)
         }
       })
@@ -82,6 +71,7 @@ function App() {
     setShowHint(false)
     setShowAnswer(false)
     setIsValidated(false)
+
   }, [currentLessonId, currentLesson])
 
   // Save progress
@@ -101,15 +91,8 @@ function App() {
 
   // Save layout
   useEffect(() => {
-    localStorage.setItem('ts-layout', JSON.stringify({
-      theoryWidth,
-      outputHeight,
-    }))
-  }, [theoryWidth, outputHeight])
-
-  const handleTheoryResize = useCallback((delta: number) => {
-    setTheoryWidth(prev => Math.min(THEORY_MAX_WIDTH, Math.max(THEORY_MIN_WIDTH, prev + delta)))
-  }, [])
+    localStorage.setItem('ts-layout', JSON.stringify({ outputHeight }))
+  }, [outputHeight])
 
   const handleOutputResize = useCallback((delta: number) => {
     // delta negative = drag up = output taller
@@ -154,9 +137,25 @@ function App() {
 
   const handleRunExample = useCallback((exampleCode: string) => {
     setCode(exampleCode)
-    // Small delay to let editor update before running
-    setTimeout(() => runCode(exampleCode, false), 100)
-  }, [runCode])
+  }, [])
+
+  // Run code inline (in theory panel) without touching editor
+  const handleRunInline = useCallback(async (codeToRun: string): Promise<RunResult> => {
+    try {
+      const res = await fetch('/api/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: codeToRun }),
+      })
+      return await res.json()
+    } catch {
+      return {
+        output: '',
+        error: '❌ Không thể kết nối đến server.',
+        success: false,
+      }
+    }
+  }, [])
 
   const handleReset = useCallback(() => {
     setCode('')
@@ -233,7 +232,7 @@ function App() {
         </div>
       </header>
 
-      {/* Main content */}
+      {/* Main content — 2 column layout */}
       <div className="flex flex-1 overflow-hidden">
         <Sidebar
           lessons={lessons}
@@ -243,6 +242,7 @@ function App() {
           onScrollToSection={handleScrollToSection}
         />
 
+        {/* Left: Theory (50%) */}
         <TheoryPanel
           ref={theoryRef}
           lesson={currentLesson!}
@@ -250,13 +250,12 @@ function App() {
           showAnswer={showAnswer}
           onToggleHint={handleRequestHint}
           onRunExample={handleRunExample}
-          width={theoryWidth}
+          onRunInline={handleRunInline}
+          onGoToExercise={handleLoadExercise}
         />
 
-        <ResizeHandle onResize={handleTheoryResize} />
-
-        {/* Right side: Editor + resizable Output */}
-        <div className="flex flex-col flex-1" style={{ minWidth: '300px' }}>
+        {/* Right: Editor + Output (50%) */}
+        <div className="flex flex-col min-w-0" style={{ width: '50%' }}>
           <CodeEditor
             code={code}
             onChange={setCode}
