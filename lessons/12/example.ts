@@ -1,58 +1,88 @@
-// === IMPORT / EXPORT — MODULE TRONG TYPESCRIPT ===
-// (Mô phỏng trong một file — trong thực tế mỗi phần là một file riêng)
+// === GIẢ LẬP PLAYWRIGHT TEST ===
 
-// ============================================
-// FILE: mathUtils.ts (giả lập)
-// ============================================
-function cong(a: number, b: number): number { return a + b; }
-function tru(a: number, b: number): number { return a - b; }
-function nhan(a: number, b: number): number { return a * b; }
-function chia(a: number, b: number): number { return a / b; }
-const PI = 3.14159;
-// Thực tế sẽ viết: export { cong, tru, nhan, chia, PI };
-
-// ============================================
-// FILE: stringUtils.ts (giả lập)
-// ============================================
-function vietHoa(str: string): string { return str.toUpperCase(); }
-function vietThuong(str: string): string { return str.toLowerCase(); }
-function demKyTu(str: string): number { return str.length; }
-// Thực tế sẽ viết: export { vietHoa, vietThuong, demKyTu };
-
-// ============================================
-// FILE: validator.ts (giả lập)
-// ============================================
-function kiemTraEmail(email: string): boolean {
-  return email.includes("@") && email.includes(".");
+// Giả lập các hàm Playwright
+async function goto(url: string): Promise<void> {
+  console.log(`🌐 Truy cập: ${url}`);
+  await new Promise(r => setTimeout(r, 100));
 }
-function kiemTraDoTuoi(tuoi: number): boolean {
-  return tuoi >= 0 && tuoi <= 150;
+
+async function fill(selector: string, value: string): Promise<void> {
+  console.log(`✏️ Nhập "${value}" vào ${selector}`);
+  await new Promise(r => setTimeout(r, 50));
 }
-// Thực tế sẽ viết: export { kiemTraEmail, kiemTraDoTuoi };
 
-// ============================================
-// FILE: main.ts (giả lập)
-// ============================================
-// Thực tế sẽ viết:
-// import { cong, tru, PI } from './mathUtils';
-// import { vietHoa, demKyTu } from './stringUtils';
-// import { kiemTraEmail } from './validator';
+async function click(selector: string): Promise<void> {
+  console.log(`🖱️ Click: ${selector}`);
+  await new Promise(r => setTimeout(r, 50));
+}
 
-console.log("=== Sử dụng mathUtils ===");
-console.log("2 + 3 = " + cong(2, 3));
-console.log("10 - 4 = " + tru(10, 4));
-console.log("PI = " + PI);
+function expect(actual: string, expected: string): void {
+  if (actual === expected) {
+    console.log(`✅ PASS: "${actual}" === "${expected}"`);
+  } else {
+    console.log(`❌ FAIL: "${actual}" !== "${expected}"`);
+  }
+}
 
-console.log("\n=== Sử dụng stringUtils ===");
-console.log(vietHoa("hello world"));
-console.log("Độ dài: " + demKyTu("TypeScript"));
+// Test: Đăng nhập thành công
+async function testDangNhap(): Promise<void> {
+  console.log('\n📋 Test: Đăng nhập thành công');
+  console.log('─'.repeat(40));
 
-console.log("\n=== Sử dụng validator ===");
-console.log("test@gmail.com hợp lệ? " + kiemTraEmail("test@gmail.com"));
-console.log("testgmail hợp lệ? " + kiemTraEmail("testgmail"));
+  try {
+    await goto('https://myapp.com/login');
+    await fill('#username', 'admin');
+    await fill('#password', 'secret123');
+    await click('#btn-login');
 
-// === Cú pháp Playwright thực tế (để tham khảo) ===
-console.log("\n=== Cú pháp import trong Playwright ===");
-console.log("import { test, expect } from '@playwright/test';");
-console.log("import { LoginPage } from '../pages/login.page';");
-console.log("import { testData } from '../data/test.data';");
+    // Giả lập kết quả
+    const welcomeText = 'Xin chào, admin!';
+    expect(welcomeText, 'Xin chào, admin!');
+
+    console.log('🎉 Test PASSED!');
+  } catch (error) {
+    console.log(`💥 Test FAILED: ${error}`);
+  }
+}
+
+// Test: Đăng nhập thất bại
+async function testDangNhapThatBai(): Promise<void> {
+  console.log('\n📋 Test: Đăng nhập thất bại');
+  console.log('─'.repeat(40));
+
+  try {
+    await goto('https://myapp.com/login');
+    await fill('#username', 'wrong');
+    await fill('#password', 'wrong');
+    await click('#btn-login');
+
+    const errorMsg = 'Sai tên đăng nhập hoặc mật khẩu';
+    expect(errorMsg, 'Sai tên đăng nhập hoặc mật khẩu');
+
+    console.log('🎉 Test PASSED!');
+  } catch (error) {
+    console.log(`💥 Test FAILED: ${error}`);
+  }
+}
+
+// Chạy tất cả tests
+async function runAllTests(): Promise<void> {
+  console.log('🎭 BẮT ĐẦU CHẠY PLAYWRIGHT TESTS');
+  console.log('='.repeat(40));
+
+  const tests = [
+    { name: 'Đăng nhập thành công', fn: testDangNhap },
+    { name: 'Đăng nhập thất bại', fn: testDangNhapThatBai },
+  ];
+
+  let passed = 0;
+  for (const test of tests) {
+    await test.fn();
+    passed++;
+  }
+
+  console.log('\n' + '='.repeat(40));
+  console.log(`📊 Kết quả: ${passed}/${tests.length} tests passed`);
+}
+
+runAllTests();

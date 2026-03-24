@@ -1,64 +1,136 @@
-// === ARROW FUNCTION TRONG TYPESCRIPT ===
+// ============================================
+// BÀI 8: DESTRUCTURING — VÍ DỤ HOÀN CHỈNH
+// ============================================
 
-// 1. So sánh function thường và arrow function
-function congThuong(a: number, b: number): number {
-  return a + b;
+// --- 1. Object Destructuring cơ bản ---
+console.log("=== Object Destructuring ===");
+const sinhVien = { ten: "Lan", tuoi: 22, nganh: "CNTT", diem: 8.5 };
+
+// Destructure: lấy ten, tuoi, nganh từ object
+const { ten, tuoi, nganh } = sinhVien;
+console.log(`Sinh viên: ${ten}, ${tuoi} tuổi, ngành ${nganh}`);
+
+// Rename: đổi tên biến khi destructure
+const { ten: hoTen, diem: diemTB } = sinhVien;
+console.log(`${hoTen} có điểm TB: ${diemTB}`);
+
+// Default value: giá trị mặc định
+const { ten: name, quocTich = "Việt Nam" } = sinhVien;
+console.log(`${name} đến từ ${quocTich}`);
+
+// --- 2. Array Destructuring ---
+console.log("\n=== Array Destructuring ===");
+const diemSo = [9, 7.5, 8, 6.5, 10];
+
+// Lấy 3 phần tử đầu
+const [diem1, diem2, diem3] = diemSo;
+console.log(`3 điểm đầu: ${diem1}, ${diem2}, ${diem3}`);
+
+// Skip phần tử: bỏ qua phần tử thứ 2, 3
+const [cao, , , , caonhat] = diemSo;
+console.log(`Điểm đầu: ${cao}, Điểm cuối: ${caonhat}`);
+
+// Swap values: hoán đổi giá trị
+let a = "Hello";
+let b = "World";
+[a, b] = [b, a];
+console.log(`Sau swap: a = ${a}, b = ${b}`);
+
+// --- 3. Function Parameter Destructuring ---
+console.log("\n=== Function Parameter Destructuring ===");
+
+interface NhanVien {
+  ten: string;
+  phongBan: string;
+  luong: number;
 }
-const congArrow = (a: number, b: number): number => a + b;
-console.log("Function thường: " + congThuong(3, 5));
-console.log("Arrow function: " + congArrow(3, 5));
 
-// 2. Implicit return — không cần dấu {} và return
-const nhanDoi = (n: number): number => n * 2;
-const chao = (ten: string): string => `Xin chào ${ten}!`;
-console.log("Nhân đôi 7: " + nhanDoi(7));
-console.log(chao("Playwright"));
+// Destructure ngay trong tham số hàm
+function inNhanVien({ ten, phongBan, luong }: NhanVien): void {
+  console.log(`${ten} - ${phongBan} - Lương: ${luong.toLocaleString()}đ`);
+}
 
-// 3. Arrow function làm callback với mảng
-const diem = [4, 8, 3, 9, 5, 7, 2, 6];
-const diemDau = diem.filter(d => d >= 5);
-const diemFormat = diemDau.map(d => `[${d}]`);
-console.log("Điểm đậu: " + diemFormat.join(", "));
+inNhanVien({ ten: "Hùng", phongBan: "QA", luong: 15000000 });
+inNhanVien({ ten: "Mai", phongBan: "Dev", luong: 20000000 });
 
-// Sắp xếp tăng dần
-const sapXep = [...diem].sort((a, b) => a - b);
-console.log("Sắp xếp: " + sapXep.join(", "));
-
-// 4. Arrow function nhiều dòng
-const tinhThue = (thuNhap: number, thueSuat: number = 10): string => {
-  const tienThue = thuNhap * thueSuat / 100;
-  return `Thu nhập ${thuNhap}, thuế ${thueSuat}%: nộp ${tienThue}`;
-};
-console.log(tinhThue(20000000));
-console.log(tinhThue(50000000, 15));
-
-// 5. Async arrow function
-const cho = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
-
-const layThongTin = async (ten: string): Promise<string> => {
-  await cho(100);
-  return `Đã tải thông tin của ${ten}`;
+// --- 4. Nested Destructuring ---
+console.log("\n=== Nested Destructuring ===");
+const congTy = {
+  tenCongTy: "TestPro",
+  diaChi: {
+    thanhPho: "Hồ Chí Minh",
+    quan: "Quận 1",
+    duong: "Nguyễn Huệ"
+  },
+  soNhanVien: 50
 };
 
-// 6. Mô phỏng Playwright-style test
-const test = (tenTest: string, callback: () => Promise<void>): void => {
-  console.log(`--- Test: ${tenTest} ---`);
-  callback().then(() => {
-    console.log(`--- PASSED ---`);
-  });
+const { tenCongTy, diaChi: { thanhPho, quan } } = congTy;
+console.log(`${tenCongTy} tại ${quan}, ${thanhPho}`);
+
+// --- 5. Playwright-style Destructuring ---
+console.log("\n=== Playwright-style Destructuring ===");
+
+// Giả lập kiểu TestFixtures giống Playwright
+interface TestFixtures {
+  page: {
+    goto: (url: string) => void;
+    click: (selector: string) => void;
+    title: () => string;
+  };
+  expect: {
+    toBe: (actual: string, expected: string) => void;
+  };
+  request: {
+    get: (url: string) => void;
+  };
+}
+
+// Tạo object giả lập fixtures
+const fixtures: TestFixtures = {
+  page: {
+    goto: (url: string) => console.log(`  page.goto("${url}")`),
+    click: (selector: string) => console.log(`  page.click("${selector}")`),
+    title: () => "Example Page"
+  },
+  expect: {
+    toBe: (actual: string, expected: string) =>
+      console.log(`  expect "${actual}" toBe "${expected}" → ${actual === expected ? "PASS ✓" : "FAIL ✗"}`)
+  },
+  request: {
+    get: (url: string) => console.log(`  request.get("${url}")`)
+  }
 };
 
-// Đây chính là cách viết test trong Playwright!
-const main = async () => {
-  const kq = await layThongTin("An");
-  console.log(kq);
-
-  // Pattern giống Playwright
-  test('kiểm tra arrow function', async () => {
-    await cho(50);
-    const items = [1, 2, 3].map(n => n * 10);
-    console.log("Items: " + items.join(", "));
-  });
+// Pattern giống Playwright: destructure { page, expect } từ fixtures
+const runTest = ({ page, expect }: TestFixtures) => {
+  page.goto("https://example.com");
+  page.click("#login-button");
+  const title = page.title();
+  expect.toBe(title, "Example Page");
 };
 
-main();
+console.log("Chạy test với destructured fixtures:");
+runTest(fixtures);
+
+// Chỉ lấy request — giống khi viết test API trong Playwright
+const runAPITest = ({ request }: TestFixtures) => {
+  request.get("https://api.example.com/users");
+};
+
+console.log("Chạy API test:");
+runAPITest(fixtures);
+
+// --- 6. Rest Operator ---
+console.log("\n=== Rest Operator ===");
+
+// Rest với array
+const danhSach = [1, 2, 3, 4, 5];
+const [phanTuDau, ...conLai] = danhSach;
+console.log(`Phần tử đầu: ${phanTuDau}`);
+console.log(`Phần còn lại: [${conLai}]`);
+
+// Rest với object
+const { tenCongTy: tenCT, ...thongTinKhac } = congTy;
+console.log(`Công ty: ${tenCT}`);
+console.log(`Thông tin khác:`, thongTinKhac);

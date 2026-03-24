@@ -1,177 +1,307 @@
-<h2>Destructuring — Lý thuyết chi tiết</h2>
-
-<h3>1. Destructuring là gì?</h3>
-<p>
-  Hãy tưởng tượng bạn nhận được một <strong>hộp quà</strong> chứa nhiều món đồ bên trong. Thay vì phải mở hộp rồi lấy từng món ra bằng tay (<code>box.item1</code>, <code>box.item2</code>), destructuring cho phép bạn <strong>"mở hộp"</strong> và đặt tên cho từng món ngay lập tức.
-</p>
-<pre><code>// Ví dụ minh họa:
-const person = { name: "An", age: 25, city: "HCM" };
-
-// Cách cũ — phải truy cập từng thuộc tính
-const ten1 = person.name;
-const tuoi1 = person.age;
-console.log("Cách cũ - ten1:", ten1);   // "An"
-console.log("Cách cũ - tuoi1:", tuoi1); // 25
-
-// Destructuring — "mở hộp" một lần, lấy hết
-const { name: ten2, age: tuoi2 } = person;
-console.log("Destructuring - ten2:", ten2);   // "An"
-console.log("Destructuring - tuoi2:", tuoi2); // 25</code></pre>
-<p>
-  Destructuring hoạt động với cả <strong>object</strong> và <strong>array</strong>, giúp code ngắn gọn và dễ đọc hơn rất nhiều.
-</p>
-
-<h3>2. Object Destructuring</h3>
-<p>
-  Cú pháp cơ bản: dùng <code>{ }</code> bên trái dấu <code>=</code> để lấy các thuộc tính từ object.
-</p>
-<pre><code>const person2 = { name: "An", age: 25, city: "HCM" };
-console.log("person2:", person2);
-
-// Lấy name và age từ person2
-const { name, age } = person2;
-console.log("name:", name); // "An"
-console.log("age:", age);   // 25</code></pre>
-
-<p><strong>Đổi tên biến (Rename):</strong> Dùng dấu <code>:</code> để đặt tên mới cho biến.</p>
-<pre><code>const person3 = { name: "An", age: 25, city: "HCM" };
-const { name: hoTen, age: tuoi } = person3;
-console.log("hoTen:", hoTen); // "An"
-console.log("tuoi:", tuoi);   // 25</code></pre>
-
-<p><strong>Giá trị mặc định (Default values):</strong> Dùng <code>=</code> để gán giá trị mặc định khi thuộc tính không tồn tại.</p>
-<pre><code>const person4 = { name: "An", age: 25, city: "HCM" };
-const { name: ten4, country = "Vietnam" } = person4 as any;
-console.log("ten4:", ten4);       // "An"
-console.log("country:", country); // "Vietnam" (vì person4 không có thuộc tính country)</code></pre>
-
-<h3>3. Array Destructuring</h3>
-<p>
-  Với array, dùng <code>[ ]</code> bên trái dấu <code>=</code>. Thứ tự biến tương ứng với thứ tự phần tử trong array.
-</p>
-<pre><code>const colors = ["đỏ", "xanh", "vàng"];
-console.log("colors:", colors);
-
-const [first, second, third] = colors;
-console.log("first:", first);   // "đỏ"
-console.log("second:", second); // "xanh"
-console.log("third:", third);   // "vàng"</code></pre>
-
-<p><strong>Bỏ qua phần tử (Skip values):</strong> Dùng dấu <code>,</code> để bỏ qua phần tử không cần.</p>
-<pre><code>const colors2 = ["đỏ", "xanh", "vàng"];
-const [, , mauThu3] = colors2;
-console.log("Bỏ qua 2 phần tử đầu, lấy phần tử thứ 3:", mauThu3); // "vàng"</code></pre>
-
-<p><strong>Rest operator với array:</strong></p>
-<pre><code>const colors3 = ["đỏ", "xanh", "vàng"];
-const [dau, ...conLai] = colors3;
-console.log("dau:", dau);       // "đỏ"
-console.log("conLai:", conLai); // ["xanh", "vàng"]</code></pre>
-
-<h3>4. Destructuring trong tham số hàm</h3>
-<p>
-  Đây là phần <strong>quan trọng nhất</strong> vì Playwright sử dụng pattern này ở mọi nơi! Bạn có thể destructure ngay trong tham số của function.
-</p>
-<pre><code>// Thay vì viết:
-function greet1(person: { name: string; age: number }) {
-  console.log("greet1 - name:", person.name);
-  console.log("greet1 - age:", person.age);
-}
-greet1({ name: "An", age: 25 });
-
-// Destructure ngay trong tham số:
-function greet2({ name, age }: { name: string; age: number }) {
-  console.log("greet2 - name:", name); // Dùng trực tiếp, không cần person.name
-  console.log("greet2 - age:", age);
-}
-greet2({ name: "Bình", age: 30 });</code></pre>
-
-<p><strong>Đây chính là pattern Playwright dùng:</strong></p>
-<pre><code>// Playwright destructure 'page' từ object fixtures
-// test('example', async ({ page }) => {
-//   await page.goto('https://example.com');
-// });
-
-// Minh họa tương tự với function thường:
-function xuLyFixtures({ page, browser }: { page: string; browser: string }) {
-  console.log("page:", page);
-  console.log("browser:", browser);
-}
-xuLyFixtures({ page: "trang chủ", browser: "Chrome" });
-
-// Tương đương cách không dùng destructuring:
-function xuLyFixtures2(fixtures: { page: string; browser: string }) {
-  const page = fixtures.page;
-  const browser = fixtures.browser;
-  console.log("page:", page);
-  console.log("browser:", browser);
-}
-xuLyFixtures2({ page: "trang đăng nhập", browser: "Firefox" });</code></pre>
-<p>
-  Khi bạn viết <code>({ page })</code>, bạn đang nói: "Hãy lấy thuộc tính <code>page</code> ra từ object được truyền vào và gán vào biến <code>page</code>."
-</p>
-
-<h3>5. Nested Destructuring</h3>
-<p>
-  Khi object có object lồng bên trong, bạn có thể destructure sâu nhiều cấp.
-</p>
-<pre><code>const company = {
-  name: "TechCorp",
-  address: {
-    city: "HCM",
-    district: "Q1"
-  }
-};
-console.log("company:", company);
-
-// Destructure nested object
-const { name: companyName, address: { city, district } } = company;
-console.log("companyName:", companyName); // "TechCorp"
-console.log("city:", city);               // "HCM"
-console.log("district:", district);       // "Q1"</code></pre>
-
-<h3>6. Rest operator (<code>...rest</code>)</h3>
-<p>
-  Rest operator <code>...</code> cho phép bạn lấy <strong>phần còn lại</strong> sau khi đã destructure một số giá trị.
-</p>
-<pre><code>// Với object
-const personRest = { name: "An", age: 25, city: "HCM" };
-const { name: tenRest, ...otherInfo } = personRest;
-console.log("tenRest:", tenRest);       // "An"
-console.log("otherInfo:", otherInfo);   // { age: 25, city: "HCM" }
-
-// Với array
-const [firstNum, ...remaining] = [1, 2, 3, 4, 5];
-console.log("firstNum:", firstNum);     // 1
-console.log("remaining:", remaining);   // [2, 3, 4, 5]</code></pre>
-
-<h3>7. Destructuring thực tế — Các pattern hay dùng</h3>
-<p><strong>Swap values (Hoán đổi giá trị):</strong></p>
-<pre><code>let a = 1, b = 2;
-console.log("Trước swap - a:", a, "b:", b); // a: 1, b: 2
-[a, b] = [b, a];
-console.log("Sau swap - a:", a, "b:", b);   // a: 2, b: 1</code></pre>
-
-<p><strong>Extract API response:</strong></p>
-<pre><code>const response = { data: ["item1", "item2"], status: 200, message: "OK" };
-const { data, status } = response;
-console.log("data:", data);     // ["item1", "item2"]
-console.log("status:", status); // 200
-// Chỉ lấy những gì cần, bỏ qua phần còn lại</code></pre>
-
-<p><strong>Config objects:</strong></p>
-<pre><code>function setupTest({ baseURL = "http://localhost", timeout = 30000 }) {
-  console.log(`URL: ${baseURL}, Timeout: ${timeout}`);
-}
-setupTest({ baseURL: "https://example.com" });
-// timeout sẽ dùng giá trị mặc định 30000
-setupTest({ baseURL: "https://api.test.com", timeout: 5000 });
-// Cả hai đều được truyền giá trị riêng
-setupTest({});
-// Cả hai dùng giá trị mặc định</code></pre>
-
+<h3>1. Đồng bộ vs Bất đồng bộ</h3>
+<p>Bạn đang xây tính năng <strong>đặt hàng online</strong>. Quy trình gồm: đặt hàng, kiểm kho, thanh toán, xác nhận. Mỗi bước mất vài giây.</p>
+<p>Hãy tưởng tượng bạn vào nhà hàng. <strong>Code đồng bộ (synchronous)</strong> giống như chỉ có 1 bồi bàn phục vụ tất cả — khách A gọi món, bồi bàn đứng đợi bếp nấu xong mới quay sang phục vụ khách B. Tất cả phải chờ nhau:</p>
+<pre><code>// Code đồng bộ — chạy tuần tự từng dòng
+console.log("Bước 1: Khách gọi món");
+console.log("Bước 2: Bếp nấu xong");
+console.log("Bước 3: Mang ra cho khách");
+// Kết quả:
+// Bước 1: Khách gọi món
+// Bước 2: Bếp nấu xong
+// Bước 3: Mang ra cho khách</code></pre>
+<p><strong>Code bất đồng bộ (asynchronous)</strong> giống như bồi bàn ghi order rồi đi phục vụ bàn khác trong khi bếp đang nấu. Không ai phải đứng chờ:</p>
 <ul>
-  <li><strong>Nhớ:</strong> Object destructuring dùng <code>{ }</code>, array destructuring dùng <code>[ ]</code></li>
-  <li><strong>Nhớ:</strong> Tên biến trong object destructuring phải trùng với tên thuộc tính (hoặc dùng <code>:</code> để đổi tên)</li>
-  <li><strong>Nhớ:</strong> Pattern <code>({ page }) =&gt; { }</code> của Playwright chính là function parameter destructuring</li>
+<li>Gọi API từ server (mất vài giây chờ phản hồi)</li>
+<li>Thao tác trình duyệt trong Playwright (click, load trang...)</li>
+<li>Đọc file, truy vấn database</li>
 </ul>
+<p>Vấn đề: nếu code chạy <strong>không đợi</strong> kết quả, bạn sẽ cố dùng dữ liệu khi nó chưa sẵn sàng — giống như cố ăn phở khi bếp chưa nấu xong!</p>
+
+<div class="challenge" data-expected="Đồng bộ&#10;Bất đồng bộ&#10;Đồng bộ">
+  <div class="challenge-prompt">Xác định mỗi tác vụ sau là "Đồng bộ" hay "Bất đồng bộ": tính 2 + 3, gọi API lấy dữ liệu, gán biến <code>x = 10</code>:</div>
+  <pre><code>// Tính 2 + 3 → kết quả có ngay
+console.log("___");
+// Gọi API lấy dữ liệu → phải chờ server
+console.log("___");
+// Gán biến x = 10 → kết quả có ngay
+console.log("___");</code></pre>
+</div>
+
+<h3>2. Promise là gì?</h3>
+<p>Khi bạn đặt hàng online, shop nói: "Chúng tôi sẽ giao hàng trong 30 phút." Đó chính là một <strong>Promise</strong> — lời hứa rằng kết quả sẽ có trong tương lai.</p>
+<p>Promise có 3 trạng thái:</p>
+<ul>
+<li><strong>Pending</strong> (đang chờ): đơn hàng đang xử lý</li>
+<li><strong>Fulfilled</strong> (thành công): hàng đã giao</li>
+<li><strong>Rejected</strong> (thất bại): hết hàng, không giao được</li>
+</ul>
+<pre><code>// Tạo một Promise — giả lập kiểm tra kho hàng
+const kiemKho = new Promise&lt;string&gt;((resolve, reject) => {
+  setTimeout(() => {
+    resolve("Laptop còn 5 chiếc");
+  }, 500);
+});
+
+// Dùng .then() để nhận kết quả khi Promise hoàn thành
+kiemKho.then(ketQua => console.log("Kết quả:", ketQua));
+console.log("Đang kiểm tra kho...");
+// Kết quả (theo thứ tự xuất hiện):
+// Đang kiểm tra kho...
+// Kết quả: Laptop còn 5 chiếc</code></pre>
+<p>Lưu ý thứ tự: <code>"Đang kiểm tra kho..."</code> in ra <strong>trước</strong> kết quả Promise! Vì Promise chạy bất đồng bộ — chương trình không đứng chờ mà tiếp tục dòng tiếp theo.</p>
+
+<div class="challenge" data-expected="Đang đặt hàng...&#10;Kết quả: Đặt hàng thành công">
+  <div class="challenge-prompt">Tạo Promise <code>datHang</code> resolve sau 300ms với giá trị "Đặt hàng thành công". Dùng <code>.then()</code> để in kết quả. Dòng "Đang đặt hàng..." in ra trước:</div>
+  <pre><code>const datHang = new Promise&lt;string&gt;((resolve) => {
+  setTimeout(() => {
+    ___("Đặt hàng thành công");
+  }, 300);
+});
+
+datHang.___(ketQua => console.log("Kết quả:", ketQua));
+console.log("Đang đặt hàng...");</code></pre>
+</div>
+
+<h3>3. async keyword — Đánh dấu hàm có chờ đợi</h3>
+<p>Viết <code>.then()</code> nhiều lần rất rối. TypeScript cho phép bạn viết code bất đồng bộ trông giống code đồng bộ bằng từ khóa <code>async</code>:</p>
+<pre><code>// Đặt async trước function → hàm này có thể "chờ đợi"
+async function layThongTinDonHang(): Promise&lt;string&gt; {
+  return "Đơn hàng #001 — Laptop";
+}
+
+// Arrow function async
+const layTrangThai = async (): Promise&lt;string&gt; => {
+  return "Đang vận chuyển";
+};
+
+// Hàm async luôn trả về Promise
+layThongTinDonHang().then(kq => console.log("Đơn hàng:", kq));
+layTrangThai().then(kq => console.log("Trạng thái:", kq));
+// Kết quả:
+// Đơn hàng: Đơn hàng #001 — Laptop
+// Trạng thái: Đang vận chuyển</code></pre>
+<p><strong>Quy tắc quan trọng:</strong> Hàm <code>async</code> luôn trả về một Promise, kể cả khi bạn <code>return</code> một giá trị thường. Và bạn chỉ có thể dùng <code>await</code> bên trong hàm <code>async</code>.</p>
+
+<div class="challenge" data-expected="Kho: Còn 10 sản phẩm">
+  <div class="challenge-prompt">Viết hàm async <code>kiemTraKho</code> trả về chuỗi "Còn 10 sản phẩm". Gọi hàm và in kết quả bằng <code>.then()</code>:</div>
+  <pre><code>const kiemTraKho = async (): Promise&lt;string&gt; => {
+  return ___;
+};
+
+kiemTraKho().___(kq => console.log("Kho:", kq));</code></pre>
+</div>
+
+<h3>4. await keyword — Chờ từng bước hoàn thành</h3>
+<p>Giờ đến phần hay nhất: <code>await</code> giúp bạn <strong>đợi</strong> Promise hoàn thành rồi mới tiếp tục — code đọc như đồng bộ nhưng chạy bất đồng bộ:</p>
+<pre><code>// Giả lập kiểm tra kho — mất 200ms
+async function kiemKho(tenSP: string): Promise&lt;string&gt; {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(tenSP + " còn hàng"), 200);
+  });
+}
+
+// Giả lập thanh toán — mất 300ms
+async function thanhToan(soTien: number): Promise&lt;string&gt; {
+  return new Promise(resolve => {
+    setTimeout(() => resolve("Thanh toán " + soTien + "đ thành công"), 300);
+  });
+}
+
+async function datHangDonGian() {
+  console.log("Bắt đầu đặt hàng...");
+
+  const khoKQ = await kiemKho("Laptop");   // Đợi kiểm kho xong
+  console.log("Bước 1:", khoKQ);
+
+  const ttKQ = await thanhToan(25_000_000); // Rồi mới thanh toán
+  console.log("Bước 2:", ttKQ);
+
+  console.log("Hoàn tất!");
+}
+
+datHangDonGian();
+// Kết quả (theo thứ tự):
+// Bắt đầu đặt hàng...
+// Bước 1: Laptop còn hàng
+// Bước 2: Thanh toán 25000000đ thành công
+// Hoàn tất!</code></pre>
+<p>Không có <code>await</code>, biến <code>khoKQ</code> sẽ là một <strong>Promise object</strong> chứ không phải chuỗi kết quả. Đây là lỗi phổ biến nhất — đặc biệt trong Playwright!</p>
+
+<div class="challenge" data-expected="Sản phẩm: Điện thoại còn hàng&#10;Thanh toán: Thanh toán 15000000đ thành công">
+  <div class="challenge-prompt">Dùng <code>await</code> để gọi <code>kiemKho("Điện thoại")</code> và <code>thanhToan(15000000)</code> theo thứ tự. In kết quả mỗi bước:</div>
+  <pre><code>async function kiemKho(tenSP: string): Promise&lt;string&gt; {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(tenSP + " còn hàng"), 200);
+  });
+}
+async function thanhToan(soTien: number): Promise&lt;string&gt; {
+  return new Promise(resolve => {
+    setTimeout(() => resolve("Thanh toán " + soTien + "đ thành công"), 300);
+  });
+}
+
+async function main() {
+  const sp = ___ kiemKho("Điện thoại");
+  console.log("Sản phẩm:", sp);
+  const tt = ___ thanhToan(15_000_000);
+  console.log("Thanh toán:", tt);
+}
+main();</code></pre>
+</div>
+
+<h3>5. Nhiều await liên tiếp — Quy trình đặt hàng hoàn chỉnh</h3>
+<p>Giờ ta xây quy trình đặt hàng đầy đủ. Mỗi bước phải <strong>đợi bước trước hoàn thành</strong> — bạn không thể thanh toán khi chưa kiểm kho, không thể xác nhận khi chưa thanh toán:</p>
+<pre><code>// Giả lập 4 bước đặt hàng
+function datHangAPI(tenSP: string): Promise&lt;string&gt; {
+  return new Promise(resolve =>
+    setTimeout(() => resolve("Đã nhận đơn: " + tenSP), 100)
+  );
+}
+
+function kiemTraKhoAPI(maDon: string): Promise&lt;string&gt; {
+  return new Promise(resolve =>
+    setTimeout(() => resolve(maDon + " — còn hàng"), 150)
+  );
+}
+
+function thanhToanAPI(soTien: number): Promise&lt;string&gt; {
+  return new Promise(resolve =>
+    setTimeout(() => resolve("Đã thanh toán " + soTien + "đ"), 200)
+  );
+}
+
+function xacNhanAPI(maDon: string): Promise&lt;string&gt; {
+  return new Promise(resolve =>
+    setTimeout(() => resolve("Xác nhận thành công: " + maDon), 100)
+  );
+}
+
+async function quyTrinhDatHang() {
+  console.log("=== BẮT ĐẦU ĐẶT HÀNG ===");
+
+  const buoc1 = await datHangAPI("Laptop Gaming");
+  console.log("1.", buoc1);
+
+  const buoc2 = await kiemTraKhoAPI("Đơn hàng #001");
+  console.log("2.", buoc2);
+
+  const buoc3 = await thanhToanAPI(30_000_000);
+  console.log("3.", buoc3);
+
+  const buoc4 = await xacNhanAPI("Đơn hàng #001");
+  console.log("4.", buoc4);
+
+  console.log("=== HOÀN TẤT ===");
+}
+
+quyTrinhDatHang();
+// Kết quả (theo thứ tự):
+// === BẮT ĐẦU ĐẶT HÀNG ===
+// 1. Đã nhận đơn: Laptop Gaming
+// 2. Đơn hàng #001 — còn hàng
+// 3. Đã thanh toán 30000000đ
+// 4. Xác nhận thành công: Đơn hàng #001
+// === HOÀN TẤT ===</code></pre>
+<p>Thứ tự <code>await</code> rất quan trọng! Giống như bạn không thể ăn phở trước khi phở được nấu xong — mỗi bước phụ thuộc vào bước trước.</p>
+<p><strong>Liên hệ Playwright:</strong> Mọi thao tác trình duyệt đều là async. Bạn sẽ viết <code>await</code> cho mọi dòng:</p>
+<pre><code>// Playwright test (minh họa — không chạy được ở đây)
+// test('đặt hàng', async ({ page }) => {
+//   await page.goto('https://shop.example.com');        // Đợi trang load
+//   await page.fill('#product', 'Laptop');              // Đợi nhập xong
+//   await page.click('#order-btn');                     // Đợi click xong
+//   await expect(page.locator('.success')).toBeVisible(); // Đợi kiểm tra
+// });
+console.log("Mỗi dòng Playwright đều cần await!");</code></pre>
+
+<div class="challenge" data-expected="Bước 1: Đã nhận đơn: Tai nghe&#10;Bước 2: Đã thanh toán 500000đ&#10;Bước 3: Xác nhận thành công: Đơn tai nghe">
+  <div class="challenge-prompt">Viết hàm async <code>muaHang</code> gọi lần lượt 3 hàm: <code>datHangAPI("Tai nghe")</code>, <code>thanhToanAPI(500000)</code>, <code>xacNhanAPI("Đơn tai nghe")</code>. In kết quả mỗi bước:</div>
+  <pre><code>function datHangAPI(tenSP: string): Promise&lt;string&gt; {
+  return new Promise(resolve =>
+    setTimeout(() => resolve("Đã nhận đơn: " + tenSP), 100)
+  );
+}
+function thanhToanAPI(soTien: number): Promise&lt;string&gt; {
+  return new Promise(resolve =>
+    setTimeout(() => resolve("Đã thanh toán " + soTien + "đ"), 200)
+  );
+}
+function xacNhanAPI(maDon: string): Promise&lt;string&gt; {
+  return new Promise(resolve =>
+    setTimeout(() => resolve("Xác nhận thành công: " + maDon), 100)
+  );
+}
+
+async function muaHang() {
+  const b1 = ___ datHangAPI("Tai nghe");
+  console.log("Bước 1:", b1);
+  const b2 = ___ ___(500_000);
+  console.log("Bước 2:", b2);
+  const b3 = ___ xacNhanAPI(___);
+  console.log("Bước 3:", b3);
+}
+muaHang();</code></pre>
+</div>
+
+<h3>6. Mô phỏng async với setTimeout + Promise</h3>
+<p>Để luyện tập, bạn cần biết cách <strong>tạo hàm giả lập async</strong>. Đây là kỹ thuật rất hữu ích khi viết test hoặc prototype:</p>
+<pre><code>// Hàm "chờ" — giả lập độ trễ
+function doi(ms: number): Promise&lt;void&gt; {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// Hàm giả lập gọi API
+function giaLapAPI(tenAPI: string, ms: number): Promise&lt;string&gt; {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve("Phản hồi từ " + tenAPI);
+    }, ms);
+  });
+}
+
+async function demo() {
+  console.log("Bắt đầu...");
+
+  await doi(500);  // Đợi 0.5 giây
+  console.log("Đã đợi 0.5 giây");
+
+  const kq = await giaLapAPI("User Service", 300);
+  console.log(kq);
+
+  console.log("Xong!");
+}
+
+demo();
+// Kết quả (có độ trễ giữa các dòng):
+// Bắt đầu...
+// Đã đợi 0.5 giây
+// Phản hồi từ User Service
+// Xong!</code></pre>
+<p>Hàm <code>doi(ms)</code> trả về Promise resolve sau <code>ms</code> mili giây. Khi <code>await doi(500)</code>, chương trình tạm dừng 0.5 giây rồi mới tiếp tục.</p>
+<p>Pattern <code>new Promise(resolve => setTimeout(resolve, ms))</code> rất phổ biến — bạn sẽ dùng nó khi cần mô phỏng tác vụ bất đồng bộ trong bài tập và test.</p>
+
+<div class="challenge" data-expected="Đang giao hàng...&#10;Giao hàng hoàn tất sau 1 giây">
+  <div class="challenge-prompt">Viết hàm <code>giaoHang</code> dùng <code>doi()</code> để đợi 1 giây (1000ms), rồi in ra "Giao hàng hoàn tất sau 1 giây":</div>
+  <pre><code>function doi(ms: number): Promise&lt;void&gt; {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function giaoHang() {
+  console.log("Đang giao hàng...");
+  await doi(___);
+  console.log("Giao hàng hoàn tất sau 1 giây");
+}
+___();</code></pre>
+</div>
+
+<h3>Tổng hợp kiến thức</h3>
+<table>
+  <tr><th>Khái niệm</th><th>Cú pháp</th><th>Ví dụ</th></tr>
+  <tr><td>Đồng bộ</td><td>Code chạy tuần tự, dòng sau đợi dòng trước</td><td><code>console.log("A"); console.log("B");</code></td></tr>
+  <tr><td>Bất đồng bộ</td><td>Code không đợi tác vụ lâu, tiếp tục chạy</td><td>Gọi API, thao tác trình duyệt</td></tr>
+  <tr><td>Promise</td><td><code>new Promise&lt;T&gt;((resolve, reject) => { })</code></td><td>Đại diện giá trị có trong tương lai</td></tr>
+  <tr><td>3 trạng thái Promise</td><td>Pending, Fulfilled, Rejected</td><td>Đang chờ, Thành công, Thất bại</td></tr>
+  <tr><td>async function</td><td><code>async function tên(): Promise&lt;T&gt; { }</code></td><td>Đánh dấu hàm có thể dùng await</td></tr>
+  <tr><td>async arrow</td><td><code>const tên = async (): Promise&lt;T&gt; => { }</code></td><td>Arrow function bất đồng bộ</td></tr>
+  <tr><td>await</td><td><code>const kq = await promise;</code></td><td>Đợi Promise hoàn thành, lấy giá trị</td></tr>
+  <tr><td>Giả lập async</td><td><code>new Promise(resolve => setTimeout(resolve, ms))</code></td><td>Tạo độ trễ để mô phỏng</td></tr>
+</table>

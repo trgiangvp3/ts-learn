@@ -1,87 +1,222 @@
-<h3>1. console.log() là gì?</h3>
-<p><code>console.log()</code> là lệnh dùng để <strong>in (hiển thị) thông tin ra màn hình console</strong>. Đây là công cụ quan trọng nhất để debug (gỡ lỗi) chương trình. Hãy tưởng tượng nó giống như việc bạn "nói to" để kiểm tra giá trị trong chương trình.</p>
-<p>Bạn có thể in ra nhiều thứ: chuỗi ký tự, số, biến, kết quả phép tính, v.v.</p>
-<pre><code>console.log("Xin chào!");           // In chuỗi
-console.log(42);                      // In số
-console.log(true);                    // In boolean
-console.log("Tuổi:", 25);            // In nhiều giá trị cùng lúc</code></pre>
+<h3>1. console.log — In thông tin đơn hàng</h3>
+<p>Sau khi đã biết tính toán hóa đơn (bài 02), giờ bạn cần <strong>in hóa đơn ra cho khách</strong>. Công cụ đầu tiên chính là <code>console.log()</code> — lệnh dùng để <strong>hiển thị thông tin ra màn hình</strong>.</p>
+<p>Hãy bắt đầu bằng việc in thông tin cơ bản của một đơn hàng:</p>
+<pre><code>// In từng thông tin của đơn hàng
+console.log("=== HÓA ĐƠN ===");
+console.log("Quán Cà Phê Sài Gòn");
+console.log("Mã đơn: 1024");
+console.log("================");
+// Kết quả:
+// === HÓA ĐƠN ===
+// Quán Cà Phê Sài Gòn
+// Mã đơn: 1024
+// ================</code></pre>
+<p>Mỗi lệnh <code>console.log()</code> tự động xuống dòng sau khi in. Bạn có thể in chuỗi, số, boolean — bất cứ thứ gì.</p>
 
-<h3>2. In nhiều giá trị cùng lúc</h3>
-<p>Bạn có thể truyền nhiều giá trị vào <code>console.log()</code> bằng cách ngăn cách bởi dấu phẩy <code>,</code>. Các giá trị sẽ được in cách nhau bởi một khoảng trắng.</p>
-<pre><code>const ten: string = "An";
-const tuoi: number = 25;
-console.log("Tên:", ten, "- Tuổi:", tuoi);
-// Kết quả: Tên: An - Tuổi: 25</code></pre>
+<div class="challenge" data-expected="=== HÓA ĐƠN ===&#10;Quán Trà Sữa Ngon&#10;Mã đơn: 2048&#10;================">
+  <div class="challenge-prompt">In ra 4 dòng: tiêu đề "=== HÓA ĐƠN ===", tên quán "Quán Trà Sữa Ngon", mã đơn "Mã đơn: 2048", và đường kẻ "================":</div>
+  <pre><code>console.log(___);
+console.log(___);
+console.log(___);
+console.log("================");</code></pre>
+</div>
 
-<h3>3. Nối chuỗi bằng dấu + (String Concatenation)</h3>
-<p>Cách truyền thống để kết hợp chuỗi và biến là dùng dấu <code>+</code>. Tuy nhiên cách này khá rối khi có nhiều biến.</p>
-<pre><code>const ten: string = "An";
-const tuoi: number = 25;
+<h3>2. In nhiều giá trị — Tên + giá + số lượng cùng dòng</h3>
+<p>Tiếp theo, bạn cần in chi tiết từng món trong đơn hàng: tên món, giá, và số lượng — tất cả trên <strong>cùng một dòng</strong>. Bạn có thể truyền nhiều giá trị vào <code>console.log()</code> bằng cách ngăn cách bởi <strong>dấu phẩy</strong>.</p>
+<pre><code>// Chi tiết món trong đơn hàng
+const tenMon: string = "Cà phê sữa";
+const giaMon: number = 35000;
+const soLuong: number = 2;
+
+// In nhiều giá trị trên cùng 1 dòng (cách nhau bởi khoảng trắng)
+console.log("Món:", tenMon, "| Giá:", giaMon, "| SL:", soLuong);
+// Kết quả: Món: Cà phê sữa | Giá: 35000 | SL: 2
+
+// Có thể in biến và kết quả tính toán cùng lúc
+console.log("Thành tiền:", giaMon * soLuong);
+// Kết quả: Thành tiền: 70000</code></pre>
+
+<div class="challenge" data-expected="Món: Trà đào | Giá: 40000 | SL: 3&#10;Thành tiền: 120000">
+  <div class="challenge-prompt">Tạo biến cho món "Trà đào" giá 40.000đ, số lượng 3. In ra thông tin món và thành tiền:</div>
+  <pre><code>const tenMon: string = ___;
+const giaMon: number = ___;
+const soLuong: number = ___;
+console.log("Món:", tenMon, "| Giá:", giaMon, "| SL:", soLuong);
+console.log("Thành tiền:", ___);</code></pre>
+</div>
+
+<h3>3. Nối chuỗi (+) — Ghép thông tin thành câu</h3>
+<p>Giờ sếp bảo: "In hóa đơn phải ra thành <strong>câu hoàn chỉnh</strong>, không phải từng mảnh rời rạc." Bạn có thể dùng toán tử <code>+</code> để <strong>nối các chuỗi lại với nhau</strong>.</p>
+<pre><code>// Ghép thông tin đơn hàng thành câu hoàn chỉnh
+const tenMon: string = "Cà phê sữa";
+const giaMon: number = 35000;
+const soLuong: number = 2;
 
 // Nối chuỗi bằng dấu +
-console.log("Tôi tên là " + ten + ", năm nay " + tuoi + " tuổi.");
-// Kết quả: Tôi tên là An, năm nay 25 tuổi.</code></pre>
-<p><strong>Nhược điểm:</strong> Khi có nhiều biến, code trở nên khó đọc vì có quá nhiều dấu <code>+</code> và dấu nháy. Dễ quên khoảng trắng giữa các phần.</p>
+const dongHoaDon: string = tenMon + " x" + soLuong + " = " + giaMon * soLuong + "đ";
+console.log(dongHoaDon);
+// Kết quả: Cà phê sữa x2 = 70000đ
 
-<h3>4. Template String (Template Literal) — Cách hiện đại</h3>
-<p>Template string sử dụng dấu <strong>backtick</strong> <code>`...`</code> (nút bên trái số 1 trên bàn phím) thay vì dấu nháy thường. Để chèn biến hoặc biểu thức, bạn dùng cú pháp <code>${...}</code>.</p>
-<pre><code>const ten: string = "An";
-const tuoi: number = 25;
+// Ghép tên khách vào lời cảm ơn
+const tenKhach: string = "Anh Minh";
+const loiCamOn: string = "Cảm ơn " + tenKhach + " đã ghé quán!";
+console.log(loiCamOn);
+// Kết quả: Cảm ơn Anh Minh đã ghé quán!
+
+// Cẩn thận: cộng số hay nối chuỗi?
+console.log("Tổng: " + 35000 + 40000);
+// Kết quả: Tổng: 3500040000 (nối chuỗi, KHÔNG phải cộng!)
+
+console.log("Tổng: " + (35000 + 40000));
+// Kết quả: Tổng: 75000 (dùng ngoặc để cộng trước, rồi nối)</code></pre>
+<p><strong>Nhược điểm:</strong> Khi có nhiều biến, code trở nên rối với quá nhiều dấu <code>+</code> và dấu nháy. Dễ quên khoảng trắng.</p>
+
+<div class="challenge" data-expected="Bánh mì x1 = 25000đ&#10;Cảm ơn Chị Lan đã ghé quán!">
+  <div class="challenge-prompt">Nối chuỗi để in: "Bánh mì x1 = 25000đ" và "Cảm ơn Chị Lan đã ghé quán!":</div>
+  <pre><code>const tenMon: string = "Bánh mì";
+const soLuong: number = 1;
+const giaMon: number = 25000;
+const dongHoaDon: string = tenMon + " x" + ___ + " = " + ___ + "đ";
+console.log(dongHoaDon);
+
+const tenKhach: string = "Chị Lan";
+const loiCamOn: string = "Cảm ơn " + ___ + " đã ghé quán!";
+console.log(loiCamOn);</code></pre>
+</div>
+
+<h3>4. Template string — Cách hiện đại hơn để tạo hóa đơn</h3>
+<p>Bạn thấy nối chuỗi bằng <code>+</code> khá rối phải không? TypeScript có cách hiện đại hơn gọi là <strong>Template String</strong> (hay Template Literal). Thay vì dùng dấu nháy <code>"..."</code>, bạn dùng dấu <strong>backtick</strong> <code>`...`</code> (nút bên trái số 1 trên bàn phím), và chèn biến bằng <code>${biến}</code>.</p>
+<pre><code>// Cùng thông tin đơn hàng, nhưng dùng template string
+const tenMon: string = "Cà phê sữa";
+const giaMon: number = 35000;
+const soLuong: number = 2;
 
 // Template string — gọn gàng và dễ đọc hơn nhiều!
-console.log(`Tôi tên là ${ten}, năm nay ${tuoi} tuổi.`);
-// Kết quả: Tôi tên là An, năm nay 25 tuổi.</code></pre>
-<p><strong>Ưu điểm lớn:</strong></p>
-<ul>
-<li>Code dễ đọc hơn rất nhiều so với nối chuỗi bằng <code>+</code></li>
-<li>Không cần lo về khoảng trắng — viết tự nhiên như viết văn</li>
-<li>Có thể chèn biểu thức tính toán trực tiếp bên trong <code>${}</code></li>
-<li>Hỗ trợ xuống dòng tự nhiên (multi-line)</li>
-</ul>
+const dongHoaDon: string = `${tenMon} x${soLuong} = ${giaMon * soLuong}đ`;
+console.log(dongHoaDon);
+// Kết quả: Cà phê sữa x2 = 70000đ
 
-<h3>5. Biểu thức bên trong ${}</h3>
-<p>Bạn không chỉ chèn biến, mà còn có thể chèn <strong>bất kỳ biểu thức JavaScript nào</strong> vào trong <code>${}</code>.</p>
-<pre><code>const gia: number = 250000;
+// So sánh 2 cách viết:
+// Cách cũ: tenMon + " x" + soLuong + " = " + giaMon * soLuong + "đ"
+// Cách mới: `${tenMon} x${soLuong} = ${giaMon * soLuong}đ`
+
+// Lời cảm ơn — viết tự nhiên như viết văn
+const tenKhach: string = "Anh Minh";
+console.log(`Cảm ơn ${tenKhach} đã ghé quán!`);
+// Kết quả: Cảm ơn Anh Minh đã ghé quán!</code></pre>
+
+<div class="challenge" data-expected="Trà đào x3 = 120000đ&#10;Cảm ơn Chị Hương đã ghé quán!">
+  <div class="challenge-prompt">Dùng template string để in: "Trà đào x3 = 120000đ" và "Cảm ơn Chị Hương đã ghé quán!":</div>
+  <pre><code>const tenMon: string = "Trà đào";
 const soLuong: number = 3;
+const giaMon: number = 40000;
+console.log(`${tenMon} x${soLuong} = ${___}đ`);
+
+const tenKhach: string = "Chị Hương";
+console.log(`Cảm ơn ${___} đã ghé quán!`);</code></pre>
+</div>
+
+<h3>5. Biểu thức trong ${} — Tính toán ngay trong chuỗi</h3>
+<p>Tiếp theo, bạn cần in hóa đơn chi tiết hơn: hiển thị giá sau giảm, thuế, tổng — tất cả tính toán <strong>ngay bên trong template string</strong>. Bạn có thể chèn <strong>bất kỳ biểu thức nào</strong> vào <code>${}</code>, không chỉ biến.</p>
+<pre><code>// Hóa đơn chi tiết với tính toán trong ${}
+const tenMon: string = "Cà phê sữa";
+const giaMon: number = 35000;
+const soLuong: number = 2;
+const giamGia: number = 0.1; // giảm 10%
 
 // Tính toán trực tiếp trong ${}
-console.log(`Tổng tiền: ${gia * soLuong} VNĐ`);
-// Kết quả: Tổng tiền: 750000 VNĐ
+const thanhTien: number = giaMon * soLuong;
+console.log(`Thành tiền: ${thanhTien}đ`);
+// Kết quả: Thành tiền: 70000đ
+
+console.log(`Giảm giá 10%: -${thanhTien * giamGia}đ`);
+// Kết quả: Giảm giá 10%: -7000đ
+
+console.log(`Thanh toán: ${thanhTien - thanhTien * giamGia}đ`);
+// Kết quả: Thanh toán: 63000đ
+
+// Dùng toán tử 3 ngôi trong ${} để hiển thị trạng thái
+const daDongTien: boolean = true;
+console.log(`Trạng thái: ${daDongTien ? "Đã thanh toán" : "Chưa thanh toán"}`);
+// Kết quả: Trạng thái: Đã thanh toán
 
 // Gọi method trong ${}
-const ten: string = "nguyễn văn an";
-console.log(`Tên viết hoa: ${ten.toUpperCase()}`);
-// Kết quả: Tên viết hoa: NGUYỄN VĂN AN
+const tenQuanVietThuong: string = "quán cà phê sài gòn";
+console.log(`Tên quán: ${tenQuanVietThuong.toUpperCase()}`);
+// Kết quả: Tên quán: QUÁN CÀ PHÊ SÀI GÒN</code></pre>
 
-// Điều kiện trong ${}
-const diem: number = 8;
-console.log(`Kết quả: ${diem >= 5 ? "Đậu" : "Rớt"}`);
-// Kết quả: Kết quả: Đậu</code></pre>
+<div class="challenge" data-expected="Thành tiền: 90000đ&#10;Giảm giá 20%: -18000đ&#10;Thanh toán: 72000đ">
+  <div class="challenge-prompt">Món "Sinh tố bơ" giá 45.000đ, mua 2, giảm 20%. Dùng biểu thức trong <code>${}</code> để in thành tiền, tiền giảm, và tiền thanh toán:</div>
+  <pre><code>const giaMon: number = 45000;
+const soLuong: number = 2;
+const giamGia: number = 0.2;
+const thanhTien: number = giaMon * soLuong;
+console.log(`Thành tiền: ${___}đ`);
+console.log(`Giảm giá 20%: -${___}đ`);
+console.log(`Thanh toán: ${___}đ`);</code></pre>
+</div>
 
-<h3>6. Chuỗi nhiều dòng (Multi-line String)</h3>
-<p>Với dấu nháy thường, bạn phải dùng <code>\n</code> để xuống dòng. Với template string, bạn chỉ cần nhấn Enter tự nhiên.</p>
-<pre><code>// Cách cũ — dùng \n
-console.log("Dòng 1\nDòng 2\nDòng 3");
+<h3>6. Chuỗi nhiều dòng — In hóa đơn đẹp</h3>
+<p>Giờ sếp bảo: "In hóa đơn phải đẹp, nhiều dòng, có đường kẻ." Với dấu nháy thường, bạn phải dùng <code>\n</code> để xuống dòng — rất khó đọc. Nhưng với <strong>template string</strong>, bạn chỉ cần nhấn Enter tự nhiên!</p>
+<pre><code>// Hóa đơn hoàn chỉnh bằng template string nhiều dòng
+const tenQuán: string = "Quán Cà Phê Sài Gòn";
+const maDon: number = 1024;
+const tenMon: string = "Cà phê sữa";
+const giaMon: number = 35000;
+const soLuong: number = 2;
+const thanhTien: number = giaMon * soLuong;
 
-// Cách mới — template string xuống dòng tự nhiên
-console.log(`Dòng 1
-Dòng 2
-Dòng 3`);</code></pre>
+const hoaDon: string = `========================
+  ${tenQuán}
+========================
+Mã đơn: ${maDon}
+${tenMon} x${soLuong}    ${thanhTien}đ
+------------------------
+Tổng cộng:       ${thanhTien}đ
+========================
+  Cảm ơn quý khách!`;
 
-<h3>7. Các phương thức console khác</h3>
-<p>Ngoài <code>console.log()</code>, còn có một số phương thức hữu ích khác:</p>
-<ul>
-<li><code>console.warn()</code> — In cảnh báo (hiển thị màu vàng)</li>
-<li><code>console.error()</code> — In lỗi (hiển thị màu đỏ)</li>
-<li><code>console.table()</code> — In dữ liệu dưới dạng bảng</li>
-<li><code>console.time()</code> / <code>console.timeEnd()</code> — Đo thời gian thực thi</li>
-</ul>
+console.log(hoaDon);
+// Kết quả:
+// ========================
+//   Quán Cà Phê Sài Gòn
+// ========================
+// Mã đơn: 1024
+// Cà phê sữa x2    70000đ
+// ------------------------
+// Tổng cộng:       70000đ
+// ========================
+//   Cảm ơn quý khách!</code></pre>
 
-<h3>8. Ký tự đặc biệt trong chuỗi (Escape Characters)</h3>
-<p>Một số ký tự đặc biệt cần dùng dấu <code>\</code> phía trước:</p>
-<ul>
-<li><code>\n</code> — Xuống dòng mới</li>
-<li><code>\t</code> — Tab (thụt đầu dòng)</li>
-<li><code>\\</code> — In ra dấu \</li>
-<li><code>\"</code> — In ra dấu " trong chuỗi dùng dấu "</li>
-</ul>
+<div class="challenge" data-expected-contains="Quán Trà Sữa Ngon">
+  <div class="challenge-prompt">Tạo hóa đơn nhiều dòng cho "Quán Trà Sữa Ngon", mã đơn 2048, món "Trà sữa trân châu" giá 45.000đ x3 = 135.000đ:</div>
+  <pre><code>const tenQuan: string = "Quán Trà Sữa Ngon";
+const maDon: number = 2048;
+const tenMon: string = "Trà sữa trân châu";
+const giaMon: number = 45000;
+const soLuong: number = 3;
+const thanhTien: number = giaMon * soLuong;
+
+const hoaDon: string = `========================
+  ${___}
+========================
+Mã đơn: ${___}
+${___} x${___}    ${___}đ
+------------------------
+Tổng cộng:       ${___}đ
+========================
+  Cảm ơn quý khách!`;
+
+console.log(hoaDon);</code></pre>
+</div>
+
+<h3>Tổng hợp kiến thức</h3>
+<table>
+  <tr><th>Khái niệm</th><th>Cú pháp</th><th>Ví dụ</th></tr>
+  <tr><td>In ra màn hình</td><td><code>console.log()</code></td><td><code>console.log("Xin chào!");</code></td></tr>
+  <tr><td>In nhiều giá trị</td><td><code>console.log(a, b, c)</code></td><td><code>console.log("Tên:", ten, "Tuổi:", tuoi);</code></td></tr>
+  <tr><td>Nối chuỗi</td><td><code>"a" + biến + "b"</code></td><td><code>"Giá: " + gia + "đ"</code></td></tr>
+  <tr><td>Template string</td><td><code>`...${biến}...`</code></td><td><code>`Giá: ${gia}đ`</code></td></tr>
+  <tr><td>Biểu thức trong ${}</td><td><code>${biểu_thức}</code></td><td><code>`Tổng: ${gia * soLuong}đ`</code></td></tr>
+  <tr><td>Chuỗi nhiều dòng</td><td>Dùng backtick <code>`</code> và nhấn Enter</td><td><code>`Dòng 1</code><br><code>Dòng 2`</code></td></tr>
+</table>

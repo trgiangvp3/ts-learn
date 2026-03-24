@@ -1,197 +1,261 @@
-<h3>1. Phép tính cơ bản</h3>
-<p>TypeScript hỗ trợ 4 phép tính cơ bản giống như toán học: <strong>cộng (+)</strong>, <strong>trừ (-)</strong>, <strong>nhân (*)</strong>, <strong>chia (/)</strong>. Bạn có thể dùng chúng với số trực tiếp hoặc với biến.</p>
-<pre><code>// Phép cộng
-let tong: number = 10 + 5;
-console.log("10 + 5 =", tong); // 15
-
-// Phép trừ
-let hieu: number = 20 - 8;
-console.log("20 - 8 =", hieu); // 12
-
-// Phép nhân
-let tich: number = 6 * 7;
-console.log("6 * 7 =", tich); // 42
-
-// Phép chia
-let thuong: number = 100 / 4;
-console.log("100 / 4 =", thuong); // 25
-
-// Tính toán với biến
-const giaSanPham: number = 250000;
+<h3>1. Phép tính cơ bản — Tính tiền cà phê</h3>
+<p>Bạn đang xây tính năng <strong>tính hóa đơn cho quán cà phê</strong>. Khách gọi một ly cà phê sữa giá 35.000đ, mua 3 ly. Tổng tiền bao nhiêu?</p>
+<p>TypeScript hỗ trợ 4 phép tính cơ bản: <strong>cộng (+)</strong>, <strong>trừ (-)</strong>, <strong>nhân (*)</strong>, <strong>chia (/)</strong>.</p>
+<pre><code>// Khách gọi cà phê sữa
+const giaCaPhe: number = 35000;
 const soLuong: number = 3;
-const tongTien: number = giaSanPham * soLuong;
-console.log("Tổng tiền:", tongTien); // 750000</code></pre>
 
-<h3>2. Phép chia lấy dư (%)</h3>
-<p>Toán tử <code>%</code> (modulo) trả về <strong>phần dư</strong> của phép chia. Đây là toán tử rất hữu ích trong thực tế, đặc biệt khi cần kiểm tra số chẵn/lẻ hoặc chia nhóm.</p>
-<pre><code>// Phép chia lấy dư cơ bản
-console.log("10 % 3 =", 10 % 3); // 1 (vì 10 ÷ 3 = 3 dư 1)
-console.log("15 % 5 =", 15 % 5); // 0 (vì 15 ÷ 5 = 3 dư 0)
-console.log("7 % 2 =", 7 % 2);   // 1 (vì 7 ÷ 2 = 3 dư 1)
+// Tính tổng tiền
+const tongTien: number = giaCaPhe * soLuong;
+console.log("Giá 1 ly:", giaCaPhe);
+// Kết quả: Giá 1 ly: 35000
 
-// Ứng dụng: Kiểm tra số chẵn hay lẻ
-let soA: number = 8;
-console.log(soA, "chia 2 dư", soA % 2); // 0 → số chẵn
+console.log("Số lượng:", soLuong);
+// Kết quả: Số lượng: 3
 
-let soB: number = 11;
-console.log(soB, "chia 2 dư", soB % 2); // 1 → số lẻ
+console.log("Tổng tiền:", tongTien);
+// Kết quả: Tổng tiền: 105000
 
-// Ứng dụng: Chia nhóm (ví dụ 3 người/nhóm)
-let tongSoNguoi: number = 17;
-let soNhom: number = Math.floor(tongSoNguoi / 3);
-let nguoiThua: number = tongSoNguoi % 3;
-console.log("Số nhóm:", soNhom);     // 5
-console.log("Người thừa:", nguoiThua); // 2</code></pre>
+// Khách đưa 200.000đ, tính tiền thừa
+const tienKhachDua: number = 200000;
+const tienThua: number = tienKhachDua - tongTien;
+console.log("Tiền thừa:", tienThua);
+// Kết quả: Tiền thừa: 95000</code></pre>
 
-<h3>3. Tăng giảm giá trị</h3>
-<p>TypeScript cung cấp các cách viết tắt để tăng hoặc giảm giá trị của biến. Thay vì viết dài dòng, bạn có thể dùng các toán tử gán tắt.</p>
-<pre><code>// Toán tử ++ (tăng 1) và -- (giảm 1)
-let dem: number = 0;
-console.log("Ban đầu:", dem); // 0
+<div class="challenge" data-expected="Giá 1 ly: 45000&#10;Số lượng: 2&#10;Tổng tiền: 90000&#10;Tiền thừa: 10000">
+  <div class="challenge-prompt">Khách gọi 2 ly trà sữa giá 45.000đ/ly và đưa 100.000đ. Tính tổng tiền và tiền thừa:</div>
+  <pre><code>const giaTraSua: number = ___;
+const soLuong: number = ___;
+const tongTien: number = ___;
+const tienKhachDua: number = 100000;
+const tienThua: number = ___;
+console.log("Giá 1 ly:", giaTraSua);
+console.log("Số lượng:", soLuong);
+console.log("Tổng tiền:", tongTien);
+console.log("Tiền thừa:", tienThua);</code></pre>
+</div>
 
-dem++;
-console.log("Sau dem++:", dem); // 1
+<h3>2. Phép chia dư (%) — Kiểm tra mã đơn hàng</h3>
+<p>Tiếp theo, bạn cần đánh số cho mỗi đơn hàng. Sếp muốn phân biệt: đơn hàng số <strong>chẵn</strong> giao cho nhân viên A, số <strong>lẻ</strong> giao cho nhân viên B. Làm sao biết số chẵn hay lẻ?</p>
+<p>Toán tử <code>%</code> (modulo) trả về <strong>phần dư</strong> của phép chia. Nếu một số chia 2 dư 0 thì là số chẵn, dư 1 thì là số lẻ.</p>
+<pre><code>// Kiểm tra mã đơn hàng chẵn hay lẻ
+const maDon1: number = 1024;
+const duCuaDon1: number = maDon1 % 2;
+console.log("Mã đơn:", maDon1, "- Chia 2 dư:", duCuaDon1);
+// Kết quả: Mã đơn: 1024 - Chia 2 dư: 0
+// → Số chẵn → giao cho nhân viên A
 
-dem++;
-console.log("Sau dem++ lần 2:", dem); // 2
+const maDon2: number = 1025;
+const duCuaDon2: number = maDon2 % 2;
+console.log("Mã đơn:", maDon2, "- Chia 2 dư:", duCuaDon2);
+// Kết quả: Mã đơn: 1025 - Chia 2 dư: 1
+// → Số lẻ → giao cho nhân viên B
 
-dem--;
-console.log("Sau dem--:", dem); // 1
+// Ứng dụng khác: Chia đơn hàng theo 3 quầy
+const maDon3: number = 1027;
+const quaySo: number = maDon3 % 3;
+console.log("Mã đơn:", maDon3, "- Quầy số:", quaySo);
+// Kết quả: Mã đơn: 1027 - Quầy số: 1</code></pre>
 
-// Toán tử += (cộng thêm)
-let diemSo: number = 50;
-console.log("Điểm ban đầu:", diemSo); // 50
+<div class="challenge" data-expected="Mã đơn: 2048 - Chia 2 dư: 0&#10;Mã đơn: 2049 - Chia 2 dư: 1">
+  <div class="challenge-prompt">Kiểm tra 2 mã đơn hàng: 2048 và 2049 là chẵn hay lẻ (chia 2 lấy dư):</div>
+  <pre><code>const donA: number = 2048;
+const duA: number = ___;
+console.log("Mã đơn:", donA, "- Chia 2 dư:", duA);
 
-diemSo += 10; // tương đương: diemSo = diemSo + 10
-console.log("Sau += 10:", diemSo); // 60
+const donB: number = 2049;
+const duB: number = ___;
+console.log("Mã đơn:", donB, "- Chia 2 dư:", duB);</code></pre>
+</div>
 
-// Toán tử -= (trừ bớt)
-diemSo -= 5; // tương đương: diemSo = diemSo - 5
-console.log("Sau -= 5:", diemSo); // 55
+<h3>3. Toán tử gán (+=, -=) — Cập nhật tổng tiền</h3>
+<p>Giờ sếp bảo: "Khách hay gọi thêm món. Cần cập nhật tổng tiền liên tục." Thay vì tính lại từ đầu, bạn có thể dùng <strong>toán tử gán tắt</strong> để cộng thêm hoặc trừ bớt.</p>
+<pre><code>// Khách bắt đầu gọi món
+let tongHoaDon: number = 0;
+console.log("Ban đầu:", tongHoaDon);
+// Kết quả: Ban đầu: 0
 
-// Toán tử *= (nhân với)
-let giaTri: number = 100;
-giaTri *= 2; // tương đương: giaTri = giaTri * 2
-console.log("Sau *= 2:", giaTri); // 200
+// Gọi 1 cà phê sữa 35.000đ
+tongHoaDon += 35000; // tương đương: tongHoaDon = tongHoaDon + 35000
+console.log("Thêm cà phê sữa:", tongHoaDon);
+// Kết quả: Thêm cà phê sữa: 35000
 
-// Toán tử /= (chia cho)
-giaTri /= 4; // tương đương: giaTri = giaTri / 4
-console.log("Sau /= 4:", giaTri); // 50</code></pre>
+// Gọi thêm 1 bánh mì 25.000đ
+tongHoaDon += 25000;
+console.log("Thêm bánh mì:", tongHoaDon);
+// Kết quả: Thêm bánh mì: 60000
 
-<h3>4. Thứ tự thực hiện phép tính</h3>
-<p>Giống như toán học, TypeScript cũng có quy tắc <strong>thứ tự ưu tiên</strong>: nhân và chia được thực hiện trước cộng và trừ. Muốn thay đổi thứ tự, dùng <strong>dấu ngoặc đơn <code>()</code></strong>.</p>
-<pre><code>// Không có ngoặc: nhân thực hiện trước
-let ketQua1: number = 2 + 3 * 4;
-console.log("2 + 3 * 4 =", ketQua1); // 14 (không phải 20!)
+// Khách đổi ý, bỏ bánh mì
+tongHoaDon -= 25000; // tương đương: tongHoaDon = tongHoaDon - 25000
+console.log("Bỏ bánh mì:", tongHoaDon);
+// Kết quả: Bỏ bánh mì: 35000
 
-// Có ngoặc: phần trong ngoặc thực hiện trước
-let ketQua2: number = (2 + 3) * 4;
-console.log("(2 + 3) * 4 =", ketQua2); // 20
+// Gọi thêm 2 nước cam (mỗi ly 30.000đ)
+tongHoaDon += 30000 * 2;
+console.log("Thêm 2 nước cam:", tongHoaDon);
+// Kết quả: Thêm 2 nước cam: 95000</code></pre>
 
-// Ví dụ thực tế: Tính giá sau giảm giá rồi cộng thuế
-const giaGoc: number = 1000000;
-const phanTramGiam: number = 0.2;  // giảm 20%
-const thueVAT: number = 0.1;       // thuế 10%
+<div class="challenge" data-expected="Ban đầu: 0&#10;Thêm trà đào: 40000&#10;Thêm sinh tố: 85000&#10;Bỏ sinh tố: 40000&#10;Tổng cuối: 40000">
+  <div class="challenge-prompt">Tạo <code>tongTien</code> = 0. Thêm trà đào 40.000đ (+=), thêm sinh tố 45.000đ (+=), rồi bỏ sinh tố (-=). In tổng sau mỗi bước:</div>
+  <pre><code>let tongTien: number = 0;
+console.log("Ban đầu:", tongTien);
+tongTien += ___;
+console.log("Thêm trà đào:", tongTien);
+tongTien += ___;
+console.log("Thêm sinh tố:", tongTien);
+tongTien -= ___;
+console.log("Bỏ sinh tố:", tongTien);
+console.log("Tổng cuối:", tongTien);</code></pre>
+</div>
 
-// Sai: không có ngoặc
-let giaSai: number = giaGoc - giaGoc * phanTramGiam * thueVAT;
-console.log("Tính sai (không ngoặc):", giaSai); // 980000
+<h3>4. Thứ tự phép tính — Tính giá sau giảm giá + thuế</h3>
+<p>Vấn đề mới xuất hiện: quán có chương trình <strong>giảm giá 20%</strong> cho đơn từ 100.000đ, và phải <strong>cộng thuế VAT 10%</strong> sau khi giảm. Nếu viết sai thứ tự phép tính, tiền sẽ tính sai!</p>
+<p>Quy tắc: <strong>nhân/chia</strong> thực hiện trước <strong>cộng/trừ</strong>. Muốn thay đổi thứ tự, dùng <strong>dấu ngoặc <code>()</code></strong>.</p>
+<pre><code>// Đơn hàng gốc: 150.000đ
+const giaGoc: number = 150000;
+const giamGia: number = 0.2;  // giảm 20%
+const thueVAT: number = 0.1;  // thuế 10%
 
-// Đúng: dùng ngoặc để tính từng bước
-let giaSauGiam: number = giaGoc - (giaGoc * phanTramGiam);
-let giaDung: number = giaSauGiam + (giaSauGiam * thueVAT);
-console.log("Giá sau giảm:", giaSauGiam); // 800000
-console.log("Giá cuối cùng:", giaDung);   // 880000</code></pre>
+// Bước 1: Tính giá sau giảm
+const giaSauGiam: number = giaGoc - (giaGoc * giamGia);
+console.log("Giá gốc:", giaGoc);
+// Kết quả: Giá gốc: 150000
+
+console.log("Giá sau giảm 20%:", giaSauGiam);
+// Kết quả: Giá sau giảm 20%: 120000
+
+// Bước 2: Cộng thuế VAT trên giá đã giảm
+const giaCuoiCung: number = giaSauGiam + (giaSauGiam * thueVAT);
+console.log("Giá sau thuế 10%:", giaCuoiCung);
+// Kết quả: Giá sau thuế 10%: 132000
+
+// So sánh: nếu KHÔNG dùng ngoặc, kết quả sai!
+const giaSai: number = giaGoc - giaGoc * giamGia * thueVAT;
+console.log("Tính sai (không ngoặc):", giaSai);
+// Kết quả: Tính sai (không ngoặc): 147000</code></pre>
 <p><strong>Mẹo:</strong> Khi không chắc thứ tự, cứ dùng ngoặc đơn <code>()</code> cho rõ ràng. Code dễ đọc hơn là code ngắn nhưng khó hiểu.</p>
 
-<h3>5. Phép tính với chuỗi</h3>
-<p>Toán tử <code>+</code> khi dùng với chuỗi (string) sẽ <strong>nối các chuỗi lại với nhau</strong>, không phải cộng số. Đây gọi là <strong>string concatenation</strong> (nối chuỗi).</p>
-<pre><code>// Nối chuỗi cơ bản
-let ho: string = "Nguyễn";
-let ten: string = "An";
-let hoTen: string = ho + " " + ten;
-console.log("Họ tên:", hoTen); // Nguyễn An
+<div class="challenge" data-expected="Giá gốc: 200000&#10;Giá sau giảm 15%: 170000&#10;Giá sau thuế 8%: 183600">
+  <div class="challenge-prompt">Đơn hàng 200.000đ, giảm 15%, rồi cộng thuế 8%. Tính từng bước và in ra:</div>
+  <pre><code>const giaGoc: number = 200000;
+const giamGia: number = 0.15;
+const thue: number = 0.08;
+const giaSauGiam: number = giaGoc - (___);
+const giaCuoiCung: number = giaSauGiam + (___);
+console.log("Giá gốc:", giaGoc);
+console.log("Giá sau giảm 15%:", giaSauGiam);
+console.log("Giá sau thuế 8%:", giaCuoiCung);</code></pre>
+</div>
 
-// Nối chuỗi với số — số tự động chuyển thành chuỗi
-let tuoi: number = 25;
-let thongBao: string = "Tuổi: " + tuoi;
-console.log(thongBao); // Tuổi: 25
+<h3>5. Chuyển đổi kiểu — Đọc input giá từ string</h3>
+<p>Tiếp theo, bạn cần xử lý dữ liệu đầu vào. Khi nhân viên nhập giá trên bàn phím, dữ liệu luôn ở dạng <strong>chuỗi</strong> (string). Muốn tính toán, bạn phải <strong>chuyển sang số</strong> (number).</p>
+<pre><code>// Nhân viên nhập giá từ bàn phím (dạng string)
+const giaInput: string = "45000";
+console.log("Input (string):", giaInput);
+// Kết quả: Input (string): 45000
 
-// Cẩn thận: cộng hay nối?
-console.log("5" + 3);   // "53" — nối chuỗi (vì có chuỗi "5")
-console.log(5 + 3);     // 8 — cộng số (vì cả hai là number)
-console.log("5" + "3"); // "53" — nối chuỗi
+// Chuyển sang number bằng Number()
+const giaNumber: number = Number(giaInput);
+console.log("Sau chuyển đổi (number):", giaNumber);
+// Kết quả: Sau chuyển đổi (number): 45000
 
-// Dùng += để nối thêm vào chuỗi
-let danhSach: string = "Danh sách: ";
-danhSach += "Táo, ";
-danhSach += "Cam, ";
-danhSach += "Xoài";
-console.log(danhSach); // Danh sách: Táo, Cam, Xoài</code></pre>
-<p><em>Lưu ý: Ở bài sau bạn sẽ học template string — cách nối chuỗi hiện đại và tiện hơn nhiều.</em></p>
+// Giờ có thể tính toán
+const soLy: number = 3;
+const tong: number = giaNumber * soLy;
+console.log("Tổng", soLy, "ly:", tong);
+// Kết quả: Tổng 3 ly: 135000
 
-<h3>6. Chuyển đổi kiểu dữ liệu</h3>
-<p>Đôi khi bạn cần chuyển từ kiểu dữ liệu này sang kiểu khác. TypeScript cung cấp các hàm chuyển đổi sẵn.</p>
-<pre><code>// Number() — chuyển sang số
-let chuoiSo: string = "42";
-let so: number = Number(chuoiSo);
-console.log("Number('42') =", so);       // 42
-console.log("Kiểu:", typeof so);          // number
+// Trường hợp input có chữ → dùng parseInt()
+const giaCoChữ: string = "35000đ";
+const giaSach: number = parseInt(giaCoChữ);
+console.log("parseInt('35000đ'):", giaSach);
+// Kết quả: parseInt('35000đ'): 35000
 
-// String() — chuyển sang chuỗi
-let soNguyen: number = 100;
-let chuoi: string = String(soNguyen);
-console.log("String(100) =", chuoi);      // "100"
-console.log("Kiểu:", typeof chuoi);       // string
+// Trường hợp không chuyển được → NaN
+const khongHopLe: number = Number("abc");
+console.log("Number('abc'):", khongHopLe);
+// Kết quả: Number('abc'): NaN
 
-// parseInt() — chuyển chuỗi thành số nguyên
-let gia1: string = "150000đ";
-let giaNumber1: number = parseInt(gia1);
-console.log("parseInt('150000đ') =", giaNumber1); // 150000
+console.log("Là NaN không?", isNaN(khongHopLe));
+// Kết quả: Là NaN không? true</code></pre>
 
-// parseFloat() — chuyển chuỗi thành số thập phân
-let gia2: string = "99.99 USD";
-let giaNumber2: number = parseFloat(gia2);
-console.log("parseFloat('99.99 USD') =", giaNumber2); // 99.99
+<div class="challenge" data-expected="Input: 55000&#10;Giá (number): 55000&#10;Tổng 4 ly: 220000">
+  <div class="challenge-prompt">Chuyển chuỗi <code>"55000"</code> sang number, rồi tính tổng tiền cho 4 ly:</div>
+  <pre><code>const giaInput: string = "55000";
+console.log("Input:", giaInput);
+const gia: number = ___;
+console.log("Giá (number):", gia);
+const soLy: number = 4;
+const tongTien: number = ___;
+console.log("Tổng", soLy, "ly:", tongTien);</code></pre>
+</div>
 
-// Trường hợp không chuyển được
-let khongPhaiSo: number = Number("abc");
-console.log("Number('abc') =", khongPhaiSo); // NaN (Not a Number)
+<h3>6. Math functions — Làm tròn tiền, random mã đơn</h3>
+<p>Giờ sếp bảo: "Tiền phải làm tròn đến hàng nghìn, không lẻ đồng. Và mỗi đơn cần có mã ngẫu nhiên." TypeScript có sẵn đối tượng <code>Math</code> với nhiều hàm hữu ích.</p>
+<pre><code>// Tình huống: Giá sau giảm bị lẻ
+const giaGoc: number = 79000;
+const giaSauGiam: number = giaGoc * 0.85; // giảm 15%
+console.log("Giá sau giảm (lẻ):", giaSauGiam);
+// Kết quả: Giá sau giảm (lẻ): 67150
 
-// Kiểm tra NaN
-console.log("Là NaN không?", isNaN(khongPhaiSo)); // true</code></pre>
-
-<h3>7. Các hàm toán học hay dùng</h3>
-<p>TypeScript có sẵn đối tượng <code>Math</code> với nhiều hàm toán học hữu ích. Dưới đây là những hàm bạn sẽ dùng thường xuyên nhất.</p>
-<pre><code>// Math.round() — làm tròn đến số nguyên gần nhất
-console.log("Math.round(4.5) =", Math.round(4.5));   // 5
-console.log("Math.round(4.4) =", Math.round(4.4));   // 4
-console.log("Math.round(4.6) =", Math.round(4.6));   // 5
+// Math.round() — làm tròn đến số nguyên gần nhất
+console.log("Math.round:", Math.round(giaSauGiam));
+// Kết quả: Math.round: 67150
 
 // Math.floor() — làm tròn xuống (bỏ phần thập phân)
-console.log("Math.floor(4.9) =", Math.floor(4.9));   // 4
-console.log("Math.floor(4.1) =", Math.floor(4.1));   // 4
+const giaBiLe: number = 67150 / 1000;
+console.log("67150 / 1000 =", giaBiLe);
+// Kết quả: 67150 / 1000 = 67.15
+
+console.log("Math.floor(67.15):", Math.floor(giaBiLe));
+// Kết quả: Math.floor(67.15): 67
 
 // Math.ceil() — làm tròn lên
-console.log("Math.ceil(4.1) =", Math.ceil(4.1));     // 5
-console.log("Math.ceil(4.9) =", Math.ceil(4.9));     // 5
+console.log("Math.ceil(67.15):", Math.ceil(giaBiLe));
+// Kết quả: Math.ceil(67.15): 68
 
-// Math.random() — số ngẫu nhiên từ 0 đến 1
-console.log("Số ngẫu nhiên:", Math.random()); // ví dụ: 0.7234...
+// Làm tròn đến hàng nghìn: chia 1000, floor, nhân 1000 lại
+const giaLamTron: number = Math.floor(giaSauGiam / 1000) * 1000;
+console.log("Giá làm tròn:", giaLamTron);
+// Kết quả: Giá làm tròn: 67000
 
-// Tạo số ngẫu nhiên từ 1 đến 10
-let soNgauNhien: number = Math.floor(Math.random() * 10) + 1;
-console.log("Ngẫu nhiên 1-10:", soNgauNhien); // ví dụ: 7
+// Tạo mã đơn hàng ngẫu nhiên (1000 - 9999)
+const maDon: number = Math.floor(Math.random() * 9000) + 1000;
+console.log("Mã đơn ngẫu nhiên:", maDon);
+// Kết quả: Mã đơn ngẫu nhiên: (một số từ 1000 đến 9999)
 
-// Math.max() — tìm số lớn nhất
-console.log("Math.max(3, 7, 2, 9) =", Math.max(3, 7, 2, 9)); // 9
+// Math.max() và Math.min() — tìm đơn cao nhất, thấp nhất
+const don1: number = 85000;
+const don2: number = 120000;
+const don3: number = 45000;
+console.log("Đơn cao nhất:", Math.max(don1, don2, don3));
+// Kết quả: Đơn cao nhất: 120000
 
-// Math.min() — tìm số nhỏ nhất
-console.log("Math.min(3, 7, 2, 9) =", Math.min(3, 7, 2, 9)); // 2
+console.log("Đơn thấp nhất:", Math.min(don1, don2, don3));
+// Kết quả: Đơn thấp nhất: 45000</code></pre>
 
-// Ví dụ thực tế: Tính giá trung bình và làm tròn
-const gia1vd: number = 125000;
-const gia2vd: number = 89000;
-const gia3vd: number = 210000;
-const trungBinh: number = Math.round((gia1vd + gia2vd + gia3vd) / 3);
-console.log("Giá trung bình:", trungBinh); // 141333</code></pre>
+<div class="challenge" data-expected="Giá lẻ: 53550&#10;Làm tròn xuống: 53000&#10;Đơn cao nhất: 95000&#10;Đơn thấp nhất: 32000">
+  <div class="challenge-prompt">Giá 63.000đ giảm 15% = 53.550đ. Làm tròn xuống đến hàng nghìn. Rồi tìm đơn cao nhất và thấp nhất trong 3 đơn: 72000, 95000, 32000:</div>
+  <pre><code>const giaGoc: number = 63000;
+const giaLe: number = giaGoc * 0.85;
+console.log("Giá lẻ:", giaLe);
+const giaLamTron: number = Math.floor(___) * 1000;
+console.log("Làm tròn xuống:", giaLamTron);
+console.log("Đơn cao nhất:", Math.max(72000, ___, ___));
+console.log("Đơn thấp nhất:", Math.min(72000, ___, ___));</code></pre>
+</div>
+
+<h3>Tổng hợp kiến thức</h3>
+<table>
+  <tr><th>Khái niệm</th><th>Cú pháp</th><th>Ví dụ</th></tr>
+  <tr><td>Cộng, trừ, nhân, chia</td><td><code>+  -  *  /</code></td><td><code>35000 * 3</code> → <code>105000</code></td></tr>
+  <tr><td>Chia lấy dư</td><td><code>%</code></td><td><code>7 % 2</code> → <code>1</code></td></tr>
+  <tr><td>Cộng thêm vào biến</td><td><code>+=</code></td><td><code>tong += 35000;</code></td></tr>
+  <tr><td>Trừ bớt từ biến</td><td><code>-=</code></td><td><code>tong -= 25000;</code></td></tr>
+  <tr><td>Nhân / chia biến</td><td><code>*=  /=</code></td><td><code>gia *= 2;</code></td></tr>
+  <tr><td>Thứ tự ưu tiên</td><td><code>()</code> trước, rồi <code>* /</code>, rồi <code>+ -</code></td><td><code>(giaGoc - giaGoc * 0.2)</code></td></tr>
+  <tr><td>Chuyển string → number</td><td><code>Number()</code>, <code>parseInt()</code></td><td><code>Number("45000")</code> → <code>45000</code></td></tr>
+  <tr><td>Làm tròn</td><td><code>Math.round()</code>, <code>Math.floor()</code>, <code>Math.ceil()</code></td><td><code>Math.floor(67.15)</code> → <code>67</code></td></tr>
+  <tr><td>Số ngẫu nhiên</td><td><code>Math.random()</code></td><td><code>Math.floor(Math.random() * 10) + 1</code></td></tr>
+  <tr><td>Tìm max / min</td><td><code>Math.max()</code>, <code>Math.min()</code></td><td><code>Math.max(3, 7, 2)</code> → <code>7</code></td></tr>
+</table>

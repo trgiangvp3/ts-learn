@@ -1,7 +1,0 @@
-{
-  "id": 13,
-  "title": "Tổng hợp — Mini Project Playwright",
-  "exercise": "Viết một script giả lập Playwright test hoàn chỉnh:\n\n1. Tạo các hàm giả lập: goto(), fill(), click(), expect()\n2. Viết ít nhất 2 test cases:\n   - Test tìm kiếm sản phẩm (search)\n   - Test thêm sản phẩm vào giỏ hàng (add to cart)\n3. Tạo hàm runAllTests() để chạy tất cả tests\n4. In ra kết quả tổng hợp cuối cùng\n\nOutput phải khớp chính xác với expectedOutput.",
-  "hint": "1. Hàm fill và click tương tự hàm goto — nhận tham số string, dùng await Promise, và console.log action\n2. Trong mỗi test, dùng try/catch để bắt lỗi\n3. Dùng mảng tests chứa các object { name, fn } rồi dùng for...of để chạy\n4. Đếm số test passed bằng biến let passed = 0",
-  "expectedOutput": "🎭 BẮT ĐẦU CHẠY PLAYWRIGHT TESTS\n========================================\n\n📋 Test: Tìm kiếm sản phẩm\n────────────────────────────────────────\n🌐 Truy cập: https://shop.com/search\n✏️ Nhập \"laptop\" vào #search-input\n🖱️ Click: #btn-search\n✅ PASS: \"Tìm thấy 5 sản phẩm\" === \"Tìm thấy 5 sản phẩm\"\n🎉 Test PASSED!\n\n📋 Test: Thêm vào giỏ hàng\n────────────────────────────────────────\n🌐 Truy cập: https://shop.com/product/1\n🖱️ Click: #btn-add-cart\n✅ PASS: \"Đã thêm vào giỏ hàng\" === \"Đã thêm vào giỏ hàng\"\n🎉 Test PASSED!\n\n========================================\n📊 Kết quả: 2/2 tests passed"
-}

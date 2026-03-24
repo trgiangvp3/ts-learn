@@ -1,37 +1,44 @@
-// Hàm hỗ trợ - mô phỏng chờ đợi
-function cho(ms: number): Promise<void> {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-// Bài 1: Kiểm tra kho
-async function kiemTraKho(tenSP: string): Promise<string> {
-  // await cho(200) rồi return tenSP + " còn hàng"
+// Bài 1: Kiểm tra email
+function kiemTraEmail(email: string): string {
+  // Nếu email không chứa '@' → throw Error
+  // Nếu email không chứa '.' → throw Error
+  // Nếu hợp lệ → return "Email hợp lệ: " + email
 
 }
 
-// Bài 2: Đặt hàng
-async function datHang(tenSP: string, soLuong: number): Promise<string> {
-  // await cho(300) rồi return "Đã đặt " + soLuong + " " + tenSP
+// Bài 2: Kiểm tra điểm số
+function kiemTraDiemSo(diem: number): string {
+  // Nếu diem < 0 → throw Error
+  // Nếu diem > 10 → throw Error
+  // >= 8: "Giỏi", >= 6.5: "Khá", >= 5: "Trung bình", < 5: "Yếu"
 
 }
 
-// Bài 3: Thanh toán
-async function thanhToan(soTien: number): Promise<string> {
-  // await cho(200) rồi return "Thanh toán " + soTien + "đ thành công"
-
+// Bài 3: Test với try/catch
+// Test email hợp lệ
+try {
+  console.log(kiemTraEmail("test@gmail.com"));
+} catch (error) {
+  if (error instanceof Error) console.log("Lỗi: " + error.message);
 }
 
-// Bài 4: Quy trình mua hàng
-async function quyTrinhMuaHang(): Promise<void> {
-  console.log("=== BẮT ĐẦU MUA HÀNG ===");
-
-  // Gọi kiemTraKho("Laptop") và in kết quả
-
-  // Gọi datHang("Laptop", 2) và in kết quả
-
-  // Gọi thanhToan(30000000) và in kết quả
-
-  console.log("=== HOÀN TẤT ===");
+// Test email thiếu @
+try {
+  console.log(kiemTraEmail("testgmail.com"));
+} catch (error) {
+  if (error instanceof Error) console.log("Lỗi: " + error.message);
 }
 
-quyTrinhMuaHang();
+// Test điểm hợp lệ
+try {
+  console.log("Điểm 8.5: " + kiemTraDiemSo(8.5));
+} catch (error) {
+  if (error instanceof Error) console.log("Lỗi: " + error.message);
+}
+
+// Test điểm âm
+try {
+  console.log("Điểm -3: " + kiemTraDiemSo(-3));
+} catch (error) {
+  if (error instanceof Error) console.log("Lỗi: " + error.message);
+}

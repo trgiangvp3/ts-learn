@@ -1,211 +1,688 @@
-<h3>1. Tại sao cần chia code thành nhiều file?</h3>
-<p>Khi chương trình lớn lên, viết tất cả code trong một file sẽ trở nên hỗn loạn và khó quản lý. Hãy tưởng tượng một cuốn sách 500 trang mà không chia chương — bạn sẽ không bao giờ tìm được thông tin cần thiết!</p>
-<p><strong>Module</strong> là cách TypeScript cho phép bạn chia code thành nhiều file riêng biệt, mỗi file đảm nhận một nhiệm vụ cụ thể. Lợi ích:</p>
-<ul>
-<li><strong>Dễ quản lý</strong>: Mỗi file nhỏ, dễ đọc, dễ sửa</li>
-<li><strong>Tái sử dụng</strong>: Viết một lần, dùng nhiều nơi (import vào bất kỳ file nào cần)</li>
-<li><strong>Tránh xung đột tên</strong>: Mỗi module có phạm vi riêng, biến trong file này không ảnh hưởng file khác</li>
-<li><strong>Làm việc nhóm</strong>: Nhiều người có thể làm việc trên các file khác nhau mà không conflict</li>
-<li><strong>Test dễ dàng</strong>: Test từng module độc lập</li>
-</ul>
+<h3>1. Nhìn lại hành trình — Mọi thứ kết nối với nhau</h3>
+<p>Chúc mừng bạn đã đến bài cuối cùng! Bạn sẽ đóng vai <strong>QA Engineer</strong> viết test automation cho website thương mại điện tử bằng Playwright. Mọi kiến thức từ 11 bài trước sẽ được sử dụng ở đây.</p>
+<p>Trước tiên, hãy nhìn lại cách mỗi khái niệm TypeScript được dùng trong Playwright:</p>
+<pre><code>// Bảng mapping: TypeScript concept → Playwright usage
+const mapping: { concept: string; playwright: string }[] = [
+  { concept: "string",          playwright: "Selector: '#username', URL: 'https://...'" },
+  { concept: "number",          playwright: "Timeout: 5000, viewport: { width: 1280 }" },
+  { concept: "boolean",         playwright: "isVisible(), isEnabled(), isChecked()" },
+  { concept: "array",           playwright: "Danh sách test cases, locator.all()" },
+  { concept: "object",          playwright: "Page object, config, test data" },
+  { concept: "function",        playwright: "test(), expect(), page actions" },
+  { concept: "class",           playwright: "Page Object Model: LoginPage, HomePage" },
+  { concept: "if/else",         playwright: "Kiểm tra điều kiện trong test logic" },
+  { concept: "for loop",        playwright: "Chạy test với nhiều bộ dữ liệu" },
+  { concept: "async/await",     playwright: "MỌI thao tác browser đều async" },
+  { concept: "try/catch",       playwright: "Xử lý timeout, element not found" },
+  { concept: "import/export",   playwright: "import { test } from '@playwright/test'" },
+];
 
-<h3>2. export — Xuất ra để file khác dùng</h3>
-<p>Để một biến, function, hoặc class có thể được dùng ở file khác, bạn phải <code>export</code> nó:</p>
+console.log("=== TypeScript → Playwright ===");
+mapping.forEach(m => {
+  console.log(`  ${m.concept.padEnd(15)} → ${m.playwright}`);
+});</code></pre>
 
-<p><strong>Named Export (Xuất có tên)</strong> — Xuất nhiều thứ từ một file:</p>
-<pre><code>// file: utils.ts
-// Trong thực tế, các hàm này sẽ được export ra file khác
-// export function cong(...)
-// export function tru(...)
-// export const PI = 3.14159;
+<div class="challenge" data-expected-contains="async/await">
+  <div class="challenge-prompt">Tạo mảng <code>kienThuc</code> chứa 3 object với <code>concept</code> và <code>dung</code>: "async/await" dùng "Mọi action đều async", "try/catch" dùng "Xử lý lỗi test", "class" dùng "Page Object Model". Dùng forEach in ra:</div>
+  <pre><code>const kienThuc: { concept: string; dung: string }[] = [
+  { concept: "async/await", dung: "Mọi action đều async" },
+  { concept: ___, dung: ___ },
+  { concept: ___, dung: ___ },
+];
 
-function cong(a: number, b: number): number {
-  return a + b;
+kienThuc.forEach(k => {
+  console.log(k.concept + " → " + k.___);
+});</code></pre>
+</div>
+
+<h3>2. Cấu trúc một Playwright test</h3>
+<p>Một Playwright test thật có cấu trúc rõ ràng: <code>test()</code> định nghĩa test, <code>expect()</code> kiểm tra kết quả, các <code>page</code> action thao tác với trình duyệt. Vì playground không có trình duyệt thật, chúng ta sẽ giả lập các hàm này.</p>
+<pre><code>// Cấu trúc Playwright test THẬT:
+// import { test, expect } from '@playwright/test';
+//
+// test('đăng nhập thành công', async ({ page }) => {
+//   await page.goto('https://shop.com/login');
+//   await page.fill('#username', 'admin');
+//   await page.fill('#password', 'P@ss123');
+//   await page.click('#btn-login');
+//   await expect(page.locator('.welcome')).toContainText('Xin chào');
+// });
+
+// ===== GIẢ LẬP Playwright functions =====
+function doi(ms: number): Promise&lt;void&gt; {
+  return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-function tru(a: number, b: number): number {
-  return a - b;
-}
-
-const PI = 3.14159;
-
-// Kiểm tra các hàm hoạt động
-console.log("cong(2, 3) =", cong(2, 3));
-console.log("tru(10, 4) =", tru(10, 4));
-console.log("PI =", PI);</code></pre>
-<p>Bạn có thể export ngay khi khai báo (thêm <code>export</code> trước) hoặc export ở cuối file:</p>
-<pre><code>// Cách 2: export ở cuối file
-function nhan(a: number, b: number): number {
-  return a * b;
-}
-function chia(a: number, b: number): number {
-  return a / b;
-}
-// Trong thực tế: export { nhan, chia };
-
-console.log("nhan(3, 4) =", nhan(3, 4));
-console.log("chia(15, 3) =", chia(15, 3));</code></pre>
-
-<p><strong>Default Export (Xuất mặc định)</strong> — Mỗi file chỉ có MỘT default export:</p>
-<pre><code>// file: Calculator.ts
-// Trong thực tế: export default class Calculator { ... }
-class Calculator {
-  add(a: number, b: number): number {
-    return a + b;
+// Giả lập page object
+const page = {
+  goto: async (url: string): Promise&lt;void&gt; => {
+    await doi(50);
+    console.log("  goto:", url);
+  },
+  fill: async (selector: string, value: string): Promise&lt;void&gt; => {
+    await doi(50);
+    console.log(`  fill: "${value}" vào ${selector}`);
+  },
+  click: async (selector: string): Promise&lt;void&gt; => {
+    await doi(50);
+    console.log("  click:", selector);
+  },
+  textContent: async (selector: string): Promise&lt;string&gt; => {
+    await doi(50);
+    return "Xin chào, admin!";
   }
-  subtract(a: number, b: number): number {
-    return a - b;
-  }
-}
-
-const calc = new Calculator();
-console.log("calc.add(5, 3) =", calc.add(5, 3));
-console.log("calc.subtract(10, 4) =", calc.subtract(10, 4));</code></pre>
-<p>Default export thường dùng khi file chỉ xuất một thứ chính (một class, một function chính).</p>
-
-<h3>3. import — Nhập vào để sử dụng</h3>
-<p><strong>Import named export</strong> — dùng dấu ngoặc nhọn <code>{ }</code>:</p>
-<pre><code>// Trong thực tế, đây sẽ là import từ file khác:
-// import { cong, tru, PI } from './utils';
-
-// Mô phỏng: giả sử đã import các hàm từ utils.ts
-function cong(a: number, b: number): number { return a + b; }
-function tru(a: number, b: number): number { return a - b; }
-const PI = 3.14159;
-
-console.log("cong(2, 3) =", cong(2, 3));   // 5
-console.log("PI =", PI);                    // 3.14159</code></pre>
-
-<p><strong>Import default export</strong> — không cần dấu ngoặc nhọn, có thể đặt tên tùy ý:</p>
-<pre><code>// Trong thực tế, đây sẽ là import từ file khác:
-// import Calculator from './Calculator';
-// hoặc đặt tên khác:
-// import MayTinh from './Calculator';
-
-// Mô phỏng: giả sử đã import class Calculator
-class Calculator {
-  add(a: number, b: number): number { return a + b; }
-}
-
-// Có thể đặt tên bất kỳ khi import default
-const MayTinh = Calculator;
-const mt = new MayTinh();
-console.log("Import default — mt.add(10, 20) =", mt.add(10, 20));</code></pre>
-
-<p><strong>Import tất cả</strong> — dùng <code>* as</code>:</p>
-<pre><code>// Trong thực tế, đây sẽ là import từ file khác:
-// import * as MathUtils from './utils';
-
-// Mô phỏng: gom tất cả vào một object giống import * as
-const MathUtils = {
-  cong: (a: number, b: number): number => a + b,
-  tru: (a: number, b: number): number => a - b,
-  PI: 3.14159
 };
 
-console.log("MathUtils.cong(2, 3) =", MathUtils.cong(2, 3));
-console.log("MathUtils.PI =", MathUtils.PI);</code></pre>
-
-<p><strong>Import kết hợp</strong> — vừa default vừa named:</p>
-<pre><code>// Trong thực tế, đây sẽ là import từ file khác:
-// import Calculator, { cong, tru } from './math';
-
-// Mô phỏng: import kết hợp default và named
-class Calculator {
-  multiply(a: number, b: number): number { return a * b; }
+// Giả lập hàm expect
+function expect(actual: string) {
+  return {
+    toBe: (expected: string): void => {
+      if (actual === expected) {
+        console.log(`  PASS: "${actual}" === "${expected}"`);
+      } else {
+        throw new Error(`FAIL: "${actual}" !== "${expected}"`);
+      }
+    },
+    toContain: (substring: string): void => {
+      if (actual.includes(substring)) {
+        console.log(`  PASS: "${actual}" chứa "${substring}"`);
+      } else {
+        throw new Error(`FAIL: "${actual}" không chứa "${substring}"`);
+      }
+    }
+  };
 }
-function cong(a: number, b: number): number { return a + b; }
-function tru(a: number, b: number): number { return a - b; }
 
-const calc = new Calculator();
-console.log("Import kết hợp:");
-console.log("  cong(1, 2) =", cong(1, 2));
-console.log("  tru(5, 3) =", tru(5, 3));
-console.log("  calc.multiply(4, 5) =", calc.multiply(4, 5));</code></pre>
+// ===== Test giống Playwright thật =====
+async function testDangNhap(): Promise&lt;void&gt; {
+  console.log("TEST: Đăng nhập thành công");
+  await page.goto("https://shop.com/login");
+  await page.fill("#username", "admin");
+  await page.fill("#password", "P@ss123");
+  await page.click("#btn-login");
 
-<h3>4. Đổi tên khi import/export (alias)</h3>
-<p>Dùng <code>as</code> để đổi tên khi import hoặc export:</p>
-<pre><code>// Trong thực tế, đây sẽ là import từ file khác:
-// import { cong as add, tru as subtract } from './utils';
+  const text: string = await page.textContent(".welcome");
+  expect(text).toContain("Xin chào");
+  console.log("  => TEST PASSED!");
+}
 
-// Mô phỏng: đổi tên (alias) khi import
-function cong(a: number, b: number): number { return a + b; }
-function tru(a: number, b: number): number { return a - b; }
+testDangNhap();</code></pre>
 
-// Dùng alias — đổi tên thành tiếng Anh
-const add = cong;
-const subtract = tru;
+<div class="challenge" data-expected-contains="TEST PASSED">
+  <div class="challenge-prompt">Viết test giả lập: goto trang "/search", fill "laptop" vào "#search-input", click "#btn-search". Dùng expect kiểm tra kết quả "Tìm thấy 5 sản phẩm" toBe đúng:</div>
+  <pre><code>function doi(ms: number): Promise&lt;void&gt; {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
 
-console.log("Alias: add(2, 3) =", add(2, 3));       // 5
-console.log("Alias: subtract(10, 4) =", subtract(10, 4)); // 6
+const page = {
+  goto: async (url: string) => { await doi(10); console.log("  goto:", url); },
+  fill: async (sel: string, val: string) => { await doi(10); console.log(`  fill: "${val}" vào ${sel}`); },
+  click: async (sel: string) => { await doi(10); console.log("  click:", sel); },
+  getResult: async (): Promise&lt;string&gt; => { await doi(10); return "Tìm thấy 5 sản phẩm"; }
+};
 
-// Trong thực tế khi export, có thể đổi tên:
-// export { nhan as multiply, chia as divide };</code></pre>
-<p>Alias hữu ích khi tên bị trùng hoặc bạn muốn tên ngắn gọn hơn.</p>
+function expect(actual: string) {
+  return {
+    toBe: (expected: string) => {
+      if (actual === expected) console.log(`  PASS: "${actual}"`);
+      else throw new Error("FAIL");
+    }
+  };
+}
 
-<h3>5. Re-export — Xuất lại từ file khác</h3>
-<p>Bạn có thể tạo một file "index" để gom các export từ nhiều file lại:</p>
-<pre><code>// file: index.ts — Re-export gom các module lại
-// Trong thực tế:
-// export { cong, tru } from './utils';
-// export { default as Calculator } from './Calculator';
-// export { loginHelper } from './helpers';
+async function testTimKiem(): Promise&lt;void&gt; {
+  console.log("TEST: Tìm kiếm sản phẩm");
+  await page.goto(___);
+  await page.fill(___, ___);
+  await page.click(___);
+  const result = await page.getResult();
+  expect(result).toBe(___);
+  console.log("  => TEST PASSED!");
+}
 
-// Mô phỏng: tạo các hàm rồi gom vào một object "index"
-function cong(a: number, b: number): number { return a + b; }
-function tru(a: number, b: number): number { return a - b; }
-function loginHelper(user: string): string { return `Đăng nhập: ${user}`; }
+testTimKiem();</code></pre>
+</div>
 
-// Gom tất cả lại (giống re-export từ index.ts)
-const index = { cong, tru, loginHelper };
+<h3>3. Page Object Model — Tổ chức code test chuyên nghiệp</h3>
+<p>Trong Playwright thực tế, bạn không viết selector trực tiếp trong test. Thay vào đó, bạn tạo <strong>Page Object</strong> — một class đại diện cho mỗi trang, chứa locator và method thao tác.</p>
+<pre><code>// ===== Giả lập cơ bản =====
+function doi(ms: number): Promise&lt;void&gt; {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
 
-console.log("Re-export qua index:");
-console.log("  index.cong(5, 5) =", index.cong(5, 5));
-console.log("  index.loginHelper('admin') =", index.loginHelper("admin"));</code></pre>
-<p>Điều này giúp người dùng chỉ cần import từ một nơi thay vì nhiều file khác nhau.</p>
+// ===== Page Object: LoginPage =====
+// Trong Playwright thật:
+// export class LoginPage {
+//   constructor(private page: Page) {}
+//   async login(username: string, password: string) {
+//     await this.page.fill('#username', username);
+//     await this.page.fill('#password', password);
+//     await this.page.click('#btn-login');
+//   }
+// }
 
-<h3>6. Cấu trúc project Playwright thực tế</h3>
-<p>Trong một dự án Playwright, code thường được tổ chức như sau:</p>
-<pre><code>// Cấu trúc project Playwright thực tế:
-// project/
-// ├── tests/
-// │   ├── login.spec.ts      → import { test, expect } from '@playwright/test'
-// │   ├── checkout.spec.ts   → import { LoginPage } from '../pages/login'
-// │   └── search.spec.ts
-// ├── pages/
-// │   ├── login.page.ts      → export class LoginPage { ... }
-// │   ├── home.page.ts       → export class HomePage { ... }
-// │   └── index.ts           → re-export tất cả pages
-// ├── helpers/
-// │   ├── auth.helper.ts     → export function login() { ... }
-// │   └── data.helper.ts     → export function generateUser() { ... }
-// └── playwright.config.ts
-
-// Mô phỏng cấu trúc trên trong một file:
 class LoginPage {
-  url = "/login";
-  login(user: string, pass: string): string {
-    return `Đăng nhập ${user} tại ${this.url}`;
+  // Locators — tập trung ở 1 chỗ, dễ bảo trì
+  private selectors = {
+    username: "#username",
+    password: "#password",
+    btnLogin: "#btn-login",
+    errorMsg: ".error-message",
+    welcome: ".welcome-text"
+  };
+
+  async goto(): Promise&lt;void&gt; {
+    await doi(50);
+    console.log("  Mở trang /login");
+  }
+
+  async login(username: string, password: string): Promise&lt;string&gt; {
+    await doi(50);
+    console.log(`  Nhập username: ${username}`);
+    console.log(`  Nhập password: ${"*".repeat(password.length)}`);
+    console.log("  Click đăng nhập");
+
+    // Giả lập logic đăng nhập
+    if (username === "admin" && password === "P@ss123") {
+      return "Xin chào, admin!";
+    } else {
+      throw new Error("Sai tên đăng nhập hoặc mật khẩu");
+    }
   }
 }
 
-class HomePage {
-  getTitle(): string { return "Trang chủ"; }
+// ===== Page Object: SearchPage =====
+class SearchPage {
+  async goto(): Promise&lt;void&gt; {
+    await doi(50);
+    console.log("  Mở trang /search");
+  }
+
+  async timKiem(tuKhoa: string): Promise&lt;string[]&gt; {
+    await doi(50);
+    console.log(`  Tìm kiếm: "${tuKhoa}"`);
+    const sanPham: string[] = ["Laptop Dell", "Laptop HP", "Laptop Lenovo"];
+    return sanPham.filter(sp => sp.toLowerCase().includes(tuKhoa.toLowerCase()));
+  }
 }
 
-function generateUser(): { name: string; email: string } {
-  return { name: "TestUser", email: "test@example.com" };
+// ===== Sử dụng Page Objects trong test =====
+async function chayTest(): Promise&lt;void&gt; {
+  const loginPage = new LoginPage();
+  const searchPage = new SearchPage();
+
+  // Test 1: Đăng nhập thành công
+  console.log("TEST 1: Đăng nhập thành công");
+  await loginPage.goto();
+  try {
+    const msg: string = await loginPage.login("admin", "P@ss123");
+    console.log("  Kết quả:", msg);
+    console.log("  => PASSED!\n");
+  } catch (error) {
+    console.log("  => FAILED:", (error as Error).message, "\n");
+  }
+
+  // Test 2: Đăng nhập thất bại
+  console.log("TEST 2: Đăng nhập thất bại");
+  await loginPage.goto();
+  try {
+    const msg: string = await loginPage.login("user", "sai-mat-khau");
+    console.log("  Kết quả:", msg);
+    console.log("  => PASSED!\n");
+  } catch (error) {
+    console.log("  Lỗi đúng như mong đợi:", (error as Error).message);
+    console.log("  => PASSED! (test lỗi đúng)\n");
+  }
+
+  // Test 3: Tìm kiếm sản phẩm
+  console.log("TEST 3: Tìm kiếm sản phẩm");
+  await searchPage.goto();
+  const ketQua: string[] = await searchPage.timKiem("Laptop");
+  console.log("  Tìm thấy:", ketQua.length, "sản phẩm");
+  ketQua.forEach(sp => console.log("    -", sp));
+  console.log("  => PASSED!");
 }
 
-// Sử dụng — giống như import từ các file khác nhau
+chayTest();</code></pre>
+
+<div class="challenge" data-expected-contains="Mở trang /cart">
+  <div class="challenge-prompt">Tạo class <code>CartPage</code> với method <code>goto()</code> in "Mở trang /cart" và method <code>themSanPham(ten)</code> return "Đã thêm: " + ten. Tạo instance, gọi goto(), rồi thêm "Laptop Dell":</div>
+  <pre><code>function doi(ms: number): Promise&lt;void&gt; {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+class CartPage {
+  async goto(): Promise&lt;void&gt; {
+    await doi(10);
+    console.log("Mở trang ___");
+  }
+
+  async themSanPham(ten: string): Promise&lt;string&gt; {
+    await doi(10);
+    return "Đã thêm: " + ___;
+  }
+}
+
+async function test(): Promise&lt;void&gt; {
+  const cart = new ___();
+  await cart.goto();
+  const msg = await cart.themSanPham(___);
+  console.log(msg);
+}
+
+test();</code></pre>
+</div>
+
+<h3>4. Viết test đăng nhập — Kết hợp nhiều khái niệm</h3>
+<p>Bây giờ hãy viết test đăng nhập hoàn chỉnh, kết hợp: <strong>class</strong> (Page Object), <strong>async/await</strong> (tác vụ bất đồng bộ), <strong>destructuring</strong> (lấy dữ liệu từ object), <strong>try/catch</strong> (xử lý lỗi), và <strong>object type</strong> (định nghĩa cấu trúc dữ liệu).</p>
+<pre><code>function doi(ms: number): Promise&lt;void&gt; {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// Test data — dùng object + destructuring
+const testUsers: { username: string; password: string; shouldPass: boolean }[] = [
+  { username: "admin", password: "P@ss123", shouldPass: true },
+  { username: "admin", password: "sai", shouldPass: false },
+  { username: "", password: "P@ss123", shouldPass: false },
+];
+
+// Page Object đơn giản
+class LoginPage {
+  async login(user: string, pass: string): Promise&lt;string&gt; {
+    await doi(50);
+    if (!user) throw new Error("Username không được để trống");
+    if (user === "admin" && pass === "P@ss123") {
+      return "Đăng nhập thành công! Chào " + user;
+    }
+    throw new Error("Sai thông tin đăng nhập");
+  }
+}
+
+// Giả lập expect
+function expect(actual: string) {
+  return {
+    toContain: (sub: string): boolean => {
+      const ok: boolean = actual.includes(sub);
+      console.log(ok ? `    PASS: chứa "${sub}"` : `    FAIL: không chứa "${sub}"`);
+      return ok;
+    }
+  };
+}
+
+// Chạy test với destructuring
+async function chayTestDangNhap(): Promise&lt;void&gt; {
+  const loginPage = new LoginPage();
+  let passed: number = 0;
+  let failed: number = 0;
+
+  for (const { username, password, shouldPass } of testUsers) {
+    console.log(`\nTest: user="${username}", pass="${password}", mong đợi: ${shouldPass ? "PASS" : "FAIL"}`);
+
+    try {
+      const result: string = await loginPage.login(username, password);
+      console.log("  Kết quả:", result);
+
+      if (shouldPass) {
+        expect(result).toContain("thành công");
+        passed++;
+      } else {
+        console.log("    UNEXPECTED: Đáng lẽ phải lỗi!");
+        failed++;
+      }
+    } catch (error) {
+      console.log("  Lỗi:", (error as Error).message);
+
+      if (!shouldPass) {
+        console.log("    PASS: Lỗi đúng như mong đợi");
+        passed++;
+      } else {
+        console.log("    FAIL: Đáng lẽ phải thành công!");
+        failed++;
+      }
+    }
+  }
+
+  console.log(`\n=== Kết quả: ${passed} passed, ${failed} failed ===`);
+}
+
+chayTestDangNhap();</code></pre>
+
+<div class="challenge" data-expected-contains="Kết quả: 2 passed">
+  <div class="challenge-prompt">Tạo mảng 2 test cases: admin/P@ss123 (shouldPass: true) và hacker/123 (shouldPass: false). Chạy loop test, đếm passed/failed:</div>
+  <pre><code>function doi(ms: number): Promise&lt;void&gt; {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+class LoginPage {
+  async login(user: string, pass: string): Promise&lt;string&gt; {
+    await doi(10);
+    if (user === "admin" && pass === "P@ss123") return "OK: " + user;
+    throw new Error("Sai thông tin");
+  }
+}
+
+const tests = [
+  { username: "admin", password: "P@ss123", shouldPass: ___ },
+  { username: "hacker", password: "123", shouldPass: ___ },
+];
+
+async function chay(): Promise&lt;void&gt; {
+  const lp = new LoginPage();
+  let passed = 0;
+  let failed = 0;
+
+  for (const { username, password, shouldPass } of tests) {
+    try {
+      const r = await lp.login(username, password);
+      console.log("OK:", r);
+      if (shouldPass) passed++; else failed++;
+    } catch (error) {
+      console.log("Lỗi:", (error as Error).message);
+      if (!shouldPass) ___++; else ___++;
+    }
+  }
+  console.log(`Kết quả: ${passed} passed, ${failed} failed`);
+}
+
+chay();</code></pre>
+</div>
+
+<h3>5. Viết test tìm kiếm sản phẩm — filter, map, expect</h3>
+<p>Test tiếp theo: tìm kiếm sản phẩm trên trang shop. Bạn sẽ dùng <strong>array methods</strong> (filter, map, reduce), <strong>string methods</strong>, và <strong>expect</strong> để kiểm tra kết quả.</p>
+<pre><code>function doi(ms: number): Promise&lt;void&gt; {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// Database sản phẩm giả lập
+const sanPhamDB: { ten: string; gia: number; danhMuc: string }[] = [
+  { ten: "Laptop Dell XPS 15", gia: 35_000_000, danhMuc: "laptop" },
+  { ten: "Laptop HP Pavilion", gia: 20_000_000, danhMuc: "laptop" },
+  { ten: "iPhone 15 Pro", gia: 28_000_000, danhMuc: "phone" },
+  { ten: "Samsung Galaxy S24", gia: 22_000_000, danhMuc: "phone" },
+  { ten: "Laptop Lenovo ThinkPad", gia: 25_000_000, danhMuc: "laptop" },
+  { ten: "iPad Air", gia: 18_000_000, danhMuc: "tablet" },
+];
+
+// Page Object cho trang tìm kiếm
+class SearchPage {
+  async timKiem(tuKhoa: string): Promise&lt;{ ten: string; gia: number; danhMuc: string }[]&gt; {
+    await doi(50);
+    console.log(`  Tìm kiếm: "${tuKhoa}"`);
+    return sanPhamDB.filter(sp =>
+      sp.ten.toLowerCase().includes(tuKhoa.toLowerCase())
+    );
+  }
+
+  async locTheoDanhMuc(danhMuc: string): Promise&lt;{ ten: string; gia: number; danhMuc: string }[]&gt; {
+    await doi(50);
+    console.log(`  Lọc danh mục: "${danhMuc}"`);
+    return sanPhamDB.filter(sp => sp.danhMuc === danhMuc);
+  }
+}
+
+// Giả lập expect cho number
+function expectNum(actual: number) {
+  return {
+    toBe: (expected: number): void => {
+      if (actual === expected) {
+        console.log(`  PASS: ${actual} === ${expected}`);
+      } else {
+        throw new Error(`FAIL: ${actual} !== ${expected}`);
+      }
+    },
+    toBeGreaterThan: (min: number): void => {
+      if (actual > min) {
+        console.log(`  PASS: ${actual} > ${min}`);
+      } else {
+        throw new Error(`FAIL: ${actual} không > ${min}`);
+      }
+    }
+  };
+}
+
+async function testTimKiem(): Promise&lt;void&gt; {
+  const searchPage = new SearchPage();
+
+  // Test 1: Tìm "laptop" → phải có 3 kết quả
+  console.log("TEST 1: Tìm laptop");
+  const laptops = await searchPage.timKiem("laptop");
+  expectNum(laptops.length).toBe(3);
+  const tenLaptops: string[] = laptops.map(sp => sp.ten);
+  console.log("  Danh sách:", tenLaptops.join(", "));
+
+  // Test 2: Lọc phone → phải có 2 kết quả
+  console.log("\nTEST 2: Lọc danh mục phone");
+  const phones = await searchPage.locTheoDanhMuc("phone");
+  expectNum(phones.length).toBe(2);
+  const thongTin: string[] = phones.map(sp => `${sp.ten} (${sp.gia.toLocaleString()}đ)`);
+  thongTin.forEach(tt => console.log("    -", tt));
+
+  // Test 3: Tìm "xyz" → không có kết quả
+  console.log("\nTEST 3: Tìm sản phẩm không tồn tại");
+  const khongCo = await searchPage.timKiem("xyz");
+  expectNum(khongCo.length).toBe(0);
+  console.log("  Không tìm thấy sản phẩm nào — đúng!");
+
+  // Test 4: Tính giá trung bình laptop — dùng reduce
+  console.log("\nTEST 4: Giá trung bình laptop");
+  const tongGia: number = laptops.reduce((tong, sp) => tong + sp.gia, 0);
+  const giaTB: number = Math.round(tongGia / laptops.length);
+  console.log("  Tổng giá:", tongGia.toLocaleString());
+  console.log("  Giá TB:", giaTB.toLocaleString());
+  expectNum(giaTB).toBeGreaterThan(20_000_000);
+}
+
+testTimKiem();</code></pre>
+
+<div class="challenge" data-expected-contains="Tìm thấy: 2">
+  <div class="challenge-prompt">Cho mảng sản phẩm, dùng <code>filter</code> tìm sản phẩm có giá dưới 25 triệu, dùng <code>map</code> lấy tên, in số lượng và danh sách:</div>
+  <pre><code>const sanPham: { ten: string; gia: number }[] = [
+  { ten: "Laptop Dell", gia: 35000000 },
+  { ten: "Laptop HP", gia: 20000000 },
+  { ten: "iPhone 15", gia: 28000000 },
+  { ten: "iPad Air", gia: 18000000 },
+];
+
+const giRe = sanPham.filter(sp => sp.gia < ___);
+const tenSP: string[] = giRe.map(sp => sp.___);
+
+console.log("Tìm thấy:", giRe.___);
+tenSP.forEach(ten => console.log("  -", ten));</code></pre>
+</div>
+
+<h3>6. Chạy nhiều test — Mảng test cases, đếm pass/fail</h3>
+<p>Trong dự án Playwright thật, bạn có hàng chục test. Hãy tổ chức chúng trong mảng và chạy tự động, đếm kết quả pass/fail — giống một test runner thật.</p>
+<pre><code>function doi(ms: number): Promise&lt;void&gt; {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// ===== Page Objects =====
+class LoginPage {
+  async login(user: string, pass: string): Promise&lt;string&gt; {
+    await doi(30);
+    if (user === "admin" && pass === "P@ss123") return "Chào admin!";
+    throw new Error("Sai thông tin đăng nhập");
+  }
+}
+
+class SearchPage {
+  async timKiem(tuKhoa: string): Promise&lt;number&gt; {
+    await doi(30);
+    const db: string[] = ["Laptop Dell", "Laptop HP", "iPhone 15", "Samsung S24"];
+    const ketQua: number = db.filter(sp => sp.toLowerCase().includes(tuKhoa.toLowerCase())).length;
+    if (ketQua === 0) throw new Error(`Không tìm thấy: "${tuKhoa}"`);
+    return ketQua;
+  }
+}
+
+class CartPage {
+  private items: string[] = [];
+
+  async themVaoGio(tenSP: string): Promise&lt;string&gt; {
+    await doi(30);
+    this.items.push(tenSP);
+    return `Đã thêm "${tenSP}" vào giỏ (${this.items.length} sản phẩm)`;
+  }
+
+  laySoLuong(): number {
+    return this.items.length;
+  }
+}
+
+// ===== Định nghĩa test cases =====
 const loginPage = new LoginPage();
-const homePage = new HomePage();
-const user = generateUser();
+const searchPage = new SearchPage();
+const cartPage = new CartPage();
 
-console.log(loginPage.login(user.name, "pass123"));
-console.log("Tiêu đề:", homePage.getTitle());
-console.log("User tạo ra:", user);</code></pre>
-<p>Mỗi file có trách nhiệm riêng, và import/export kết nối chúng lại với nhau.</p>
+const testCases: { ten: string; fn: () => Promise&lt;void&gt; }[] = [
+  {
+    ten: "Đăng nhập thành công",
+    fn: async () => {
+      const msg: string = await loginPage.login("admin", "P@ss123");
+      if (!msg.includes("Chào")) throw new Error("Không thấy lời chào");
+      console.log("    Kết quả:", msg);
+    }
+  },
+  {
+    ten: "Đăng nhập sai mật khẩu",
+    fn: async () => {
+      try {
+        await loginPage.login("admin", "sai");
+        throw new Error("Đáng lẽ phải lỗi!");
+      } catch (error) {
+        if (!(error as Error).message.includes("Sai thông tin")) throw error;
+        console.log("    Lỗi đúng:", (error as Error).message);
+      }
+    }
+  },
+  {
+    ten: "Tìm kiếm laptop",
+    fn: async () => {
+      const soKQ: number = await searchPage.timKiem("Laptop");
+      if (soKQ !== 2) throw new Error(`Mong đợi 2, nhận ${soKQ}`);
+      console.log("    Tìm thấy:", soKQ, "sản phẩm");
+    }
+  },
+  {
+    ten: "Tìm kiếm không có kết quả",
+    fn: async () => {
+      try {
+        await searchPage.timKiem("xyz");
+        throw new Error("Đáng lẽ phải lỗi!");
+      } catch (error) {
+        if (!(error as Error).message.includes("Không tìm thấy")) throw error;
+        console.log("    Lỗi đúng:", (error as Error).message);
+      }
+    }
+  },
+  {
+    ten: "Thêm sản phẩm vào giỏ",
+    fn: async () => {
+      const msg: string = await cartPage.themVaoGio("Laptop Dell");
+      console.log("    Kết quả:", msg);
+      if (cartPage.laySoLuong() !== 1) throw new Error("Giỏ hàng sai");
+    }
+  },
+];
 
-<h3>7. Lưu ý quan trọng cho bài tập</h3>
-<p>Vì playground của chúng ta chạy từng file đơn lẻ, chúng ta không thể thực sự import/export giữa các file. Trong bài tập, chúng ta sẽ <strong>mô phỏng</strong> bằng cách viết code trong cùng một file nhưng đánh dấu rõ phần nào sẽ export, phần nào sẽ import. Mục tiêu là bạn hiểu cú pháp và cách tổ chức.</p>
+// ===== Test Runner =====
+async function chayTatCaTest(): Promise&lt;void&gt; {
+  console.log("=== BẮT ĐẦU CHẠY TEST ===\n");
+  let passed: number = 0;
+  let failed: number = 0;
+
+  for (const testCase of testCases) {
+    console.log(`  Test: ${testCase.ten}`);
+    try {
+      await testCase.fn();
+      console.log("    => PASSED!\n");
+      passed++;
+    } catch (error) {
+      console.log("    => FAILED:", (error as Error).message, "\n");
+      failed++;
+    }
+  }
+
+  console.log("=== KẾT QUẢ ===");
+  console.log(`Passed: ${passed}/${testCases.length}`);
+  console.log(`Failed: ${failed}/${testCases.length}`);
+  console.log(failed === 0 ? "Tất cả test PASSED!" : "Có test FAILED!");
+}
+
+chayTatCaTest();</code></pre>
+
+<div class="challenge" data-expected-contains="Passed:">
+  <div class="challenge-prompt">Tạo mảng 2 test đơn giản. Test 1: "1 + 1 = 2" (pass). Test 2: "1 + 1 = 3" (fail). Chạy loop đếm passed/failed:</div>
+  <pre><code>const tests: { ten: string; fn: () => void }[] = [
+  {
+    ten: "1 + 1 = 2",
+    fn: () => {
+      if (1 + 1 !== ___) throw new Error("Sai!");
+      console.log("  OK: 1 + 1 =", 1 + 1);
+    }
+  },
+  {
+    ten: "1 + 1 = 3",
+    fn: () => {
+      if (1 + 1 !== ___) throw new Error("Sai! 1+1 không bằng 3");
+      console.log("  OK");
+    }
+  },
+];
+
+let passed = 0;
+let failed = 0;
+
+for (const t of tests) {
+  console.log("Test:", t.ten);
+  try {
+    t.fn();
+    ___++;
+  } catch (error) {
+    console.log(" ", (error as Error).message);
+    ___++;
+  }
+}
+
+console.log(`Passed: ${passed}, Failed: ${failed}`);</code></pre>
+</div>
+
+<h3>7. Tổng hợp — Bảng mapping TypeScript → Playwright</h3>
+<p>Đây là bảng tổng kết cách mỗi khái niệm TypeScript được áp dụng trong Playwright test automation:</p>
+<pre><code>// In bảng tổng hợp cuối cùng
+const tongHop: { bai: string; concept: string; playwright: string }[] = [
+  { bai: "Bài 1-2", concept: "Biến, Kiểu dữ liệu",  playwright: "Lưu selector, URL, timeout, config" },
+  { bai: "Bài 3",   concept: "Template literal",      playwright: 'page.fill(`#user-${id}`, value)' },
+  { bai: "Bài 4",   concept: "If/else, Switch",       playwright: "Logic điều kiện trong test" },
+  { bai: "Bài 5",   concept: "Function",              playwright: "Helper functions, test utilities" },
+  { bai: "Bài 6",   concept: "Array, Object",         playwright: "Test data, danh sách locator" },
+  { bai: "Bài 7",   concept: "Array methods",         playwright: "filter/map kết quả, reduce đếm" },
+  { bai: "Bài 8",   concept: "Class, OOP",            playwright: "Page Object Model" },
+  { bai: "Bài 9",   concept: "Async/Await",           playwright: "MỌI page action đều async" },
+  { bai: "Bài 10",  concept: "Try/Catch",             playwright: "Xử lý timeout, element not found" },
+  { bai: "Bài 11",  concept: "Import/Export",          playwright: "import { test } from playwright" },
+  { bai: "Bài 12",  concept: "Tổng hợp",              playwright: "Viết test suite hoàn chỉnh" },
+];
+
+console.log("=== TỔNG HỢP: TypeScript → Playwright ===\n");
+tongHop.forEach(row => {
+  console.log(`${row.bai.padEnd(10)} | ${row.concept.padEnd(22)} | ${row.playwright}`);
+});
+
+console.log("\nBạn đã hoàn thành khóa học TypeScript cơ bản!");
+console.log("Bước tiếp theo: Cài Playwright và viết test thật!");</code></pre>
+
+<table>
+  <tr><th>Bài</th><th>TypeScript Concept</th><th>Playwright Usage</th></tr>
+  <tr><td>1-2</td><td>Biến, Kiểu dữ liệu</td><td>Lưu selector, URL, timeout, config</td></tr>
+  <tr><td>3</td><td>Template literal, String</td><td><code>page.fill(`#user-${id}`, value)</code></td></tr>
+  <tr><td>4</td><td>If/else, Switch</td><td>Logic điều kiện trong test</td></tr>
+  <tr><td>5</td><td>Function</td><td>Helper functions, test utilities</td></tr>
+  <tr><td>6</td><td>Array, Object</td><td>Test data, danh sách locator</td></tr>
+  <tr><td>7</td><td>Array methods</td><td>filter/map kết quả, reduce đếm</td></tr>
+  <tr><td>8</td><td>Class, OOP</td><td>Page Object Model (POM)</td></tr>
+  <tr><td>9</td><td>Async/Await</td><td>Mọi page action đều là async</td></tr>
+  <tr><td>10</td><td>Try/Catch</td><td>Xử lý timeout, element not found</td></tr>
+  <tr><td>11</td><td>Import/Export</td><td><code>import { test } from '@playwright/test'</code></td></tr>
+  <tr><td>12</td><td>Tổng hợp</td><td>Viết test suite hoàn chỉnh</td></tr>
+</table>

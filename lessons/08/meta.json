@@ -1,7 +1,7 @@
 {
   "id": 8,
-  "title": "Hàm mũi tên — Arrow Function",
-  "exercise": "Bài tập: Làm quen Arrow Function\n\n1. Chuyển function 'tinhThueSuat' (nhận thu nhập number, thuế suất number mặc định 10) thành arrow function. Trả về số tiền thuế phải nộp (thu nhập * thuế suất / 100).\n\n2. Cho mảng điểm số [3, 7, 5, 9, 2, 8, 6]. Dùng arrow function với filter để lọc điểm >= 5 (đậu), rồi dùng map để tạo mảng chuỗi dạng 'Điểm: X'.\n\n3. Viết async arrow function 'layDuLieu' nhận tên (string), đợi 100ms (dùng hàm cho() có sẵn), rồi trả về 'Dữ liệu của ' + tên + ' đã tải xong'. Gọi hàm và in kết quả.\n\n4. Gọi tất cả để tạo output chính xác.",
-  "hint": "Bài 1: const tinhThueSuat = (thuNhap: number, thueSuat: number = 10): number => thuNhap * thueSuat / 100;\nBài 2: Dùng .filter(d => d >= 5) rồi .map(d => `Điểm: ${d}`).\nBài 3: const layDuLieu = async (ten: string): Promise<string> => { await cho(100); return 'Dữ liệu của ' + ten + ' đã tải xong'; };",
-  "expectedOutput": "Thuế 10% của 15000000: 1500000\nThuế 20% của 30000000: 6000000\nĐiểm đậu: Điểm: 7, Điểm: 5, Điểm: 9, Điểm: 8, Điểm: 6\nDữ liệu của Playwright đã tải xong"
+  "title": "Trích xuất giá trị — Destructuring",
+  "exercise": "Bài tập: Hoàn thành các TODO sau:\n\n1. Destructure object 'hoSo' để lấy ten, tuoi, email.\n\n2. Destructure array 'toaDo' để lấy x, y, z.\n\n3. Viết function 'inThongTin' nhận object destructured { ten, role } và in ra thông tin.\n\n4. Viết function kiểu Playwright: nhận destructured { page, expect } từ TestFixtures và gọi page.goto() + expect.toBe().\n\n5. Dùng rest operator để tách phần tử đầu và phần còn lại của một array.",
+  "hint": "Bài 1: const { ten, tuoi, email } = hoSo;\nBài 2: const [x, y, z] = toaDo;\nBài 3: function inThongTin({ ten, role }: { ten: string; role: string })\nBài 4: Pattern giống Playwright: ({ page, expect }) => { page.goto(...); expect.toBe(...); }\nBài 5: const [dau, ...conLai] = mangSo;",
+  "expectedOutput": "=== Object Destructuring ===\nTên: Minh, Tuổi: 25, Email: minh@test.com\n=== Array Destructuring ===\nX: 10, Y: 20, Z: 30\n=== Function Destructuring ===\nNhân viên: Minh - Role: Tester\n=== Playwright-style Destructuring ===\nNavigating to: https://example.com\nExpect: Title equals Example Page\n=== Rest Operator ===\nPhần tử đầu: 1\nPhần còn lại: 2,3,4,5"
 }

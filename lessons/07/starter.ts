@@ -1,27 +1,35 @@
-// Bài 1: Function tính giảm giá (default parameter)
-function tinhGiamGia(gia: number, phanTramGiam: number = 10): number {
-  // Tính giá sau khi giảm
-  // Công thức: gia - (gia * phanTramGiam / 100)
+// Hàm hỗ trợ cho async (có sẵn, không cần sửa)
+const cho = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
 
+// === Bài 1: Chuyển function thường thành arrow function ===
+// Chuyển function dưới đây thành arrow function (gán cho const)
+// Giữ nguyên default parameter thueSuat = 10
+
+// TODO: Chuyển thành arrow function
+function tinhThueSuat(thuNhap: number, thueSuat: number = 10): number {
+  return thuNhap * thueSuat / 100;
 }
 
-console.log("Giá gốc 200000, giảm mặc định: " + tinhGiamGia(200000));
-console.log("Giá gốc 500000, giảm 20%: " + tinhGiamGia(500000, 20));
+console.log("Thuế 10% của 15000000: " + tinhThueSuat(15000000));
+console.log("Thuế 20% của 30000000: " + tinhThueSuat(30000000, 20));
 
-// Bài 2: Arrow function format tên
-const formatTen = (ho: string, ten: string): string => {
-  // Trả về "Họ Tên" (viết hoa chữ đầu)
+// === Bài 2: Arrow function với filter và map ===
+const diemSo = [3, 7, 5, 9, 2, 8, 6];
 
+// TODO: Dùng .filter() với arrow function để lọc điểm >= 5
+// TODO: Dùng .map() với arrow function để tạo mảng chuỗi "Điểm: X"
+// Kết hợp thành 1 chuỗi cách nhau bởi ", "
+
+console.log("Điểm đậu: " + /* TODO: điền kết quả filter + map + join */);
+
+// === Bài 3: Async arrow function ===
+// TODO: Viết async arrow function 'layDuLieu'
+// - Nhận tham số: ten (string)
+// - await cho(100) để mô phỏng tải dữ liệu
+// - Trả về: "Dữ liệu của " + ten + " đã tải xong"
+
+const main = async () => {
+  // TODO: Gọi layDuLieu("Playwright") và in kết quả
 };
 
-console.log("Tên: " + formatTen("nguyen", "an"));
-
-// Bài 3: Function in hóa đơn (optional parameter)
-function inHoaDon(tenSP: string, soLuong: number, donGia: number, ghiChu?: string): void {
-  // In ra: "HÓA ĐƠN: [tenSP] x[soLuong] = [thanhTien]đ"
-  // Nếu có ghiChu, in thêm: "Ghi chú: [ghiChu]"
-
-}
-
-inHoaDon("Áo thun", 2, 150000);
-inHoaDon("Quần jean", 1, 350000, "Giao nhanh");
+main();

@@ -1,44 +1,44 @@
-// Bài 1: Kiểm tra email
-function kiemTraEmail(email: string): string {
-  // Nếu email không chứa '@' → throw Error
-  // Nếu email không chứa '.' → throw Error
-  // Nếu hợp lệ → return "Email hợp lệ: " + email
+// ============================================
+// MODULE: userUtils.ts
+// export { taoUser, formatUser };
+// ============================================
+function taoUser(ten: string, tuoi: number): { ten: string; tuoi: number; role: string } {
+  // return object { ten, tuoi, role: "user" }
 
 }
 
-// Bài 2: Kiểm tra điểm số
-function kiemTraDiemSo(diem: number): string {
-  // Nếu diem < 0 → throw Error
-  // Nếu diem > 10 → throw Error
-  // >= 8: "Giỏi", >= 6.5: "Khá", >= 5: "Trung bình", < 5: "Yếu"
+function formatUser(user: { ten: string; tuoi: number; role: string }): string {
+  // return "[ten] - [tuoi] tuổi - [role]"
 
 }
 
-// Bài 3: Test với try/catch
-// Test email hợp lệ
-try {
-  console.log(kiemTraEmail("test@gmail.com"));
-} catch (error) {
-  if (error instanceof Error) console.log("Lỗi: " + error.message);
+// ============================================
+// MODULE: arrayUtils.ts
+// export { timMax, tinhTrungBinh };
+// ============================================
+function timMax(mang: number[]): number {
+  // Tìm số lớn nhất trong mảng
+
 }
 
-// Test email thiếu @
-try {
-  console.log(kiemTraEmail("testgmail.com"));
-} catch (error) {
-  if (error instanceof Error) console.log("Lỗi: " + error.message);
+function tinhTrungBinh(mang: number[]): number {
+  // Tính trung bình cộng
+
 }
 
-// Test điểm hợp lệ
-try {
-  console.log("Điểm 8.5: " + kiemTraDiemSo(8.5));
-} catch (error) {
-  if (error instanceof Error) console.log("Lỗi: " + error.message);
-}
+// ============================================
+// MAIN: app.ts
+// import { taoUser, formatUser } from './userUtils';
+// import { timMax, tinhTrungBinh } from './arrayUtils';
+// ============================================
+console.log("=== User Utils ===");
+const user1 = taoUser("Minh", 25);
+console.log(formatUser(user1));
 
-// Test điểm âm
-try {
-  console.log("Điểm -3: " + kiemTraDiemSo(-3));
-} catch (error) {
-  if (error instanceof Error) console.log("Lỗi: " + error.message);
-}
+const user2 = taoUser("Lan", 30);
+console.log(formatUser(user2));
+
+console.log("\n=== Array Utils ===");
+const diemSo: number[] = [7, 9, 5, 8, 10];
+console.log("Điểm cao nhất: " + timMax(diemSo));
+console.log("Điểm trung bình: " + tinhTrungBinh(diemSo));

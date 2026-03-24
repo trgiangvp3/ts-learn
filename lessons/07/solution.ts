@@ -1,29 +1,30 @@
-// Bài 1: Function tính giảm giá (default parameter)
-// Tính giá sau giảm bằng công thức: giá - (giá * phần trăm giảm / 100)
-function tinhGiamGia(gia: number, phanTramGiam: number = 10): number {
-  return gia - (gia * phanTramGiam / 100);
-}
+// Hàm hỗ trợ cho async (có sẵn, không cần sửa)
+const cho = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
 
-console.log("Giá gốc 200000, giảm mặc định: " + tinhGiamGia(200000));
-console.log("Giá gốc 500000, giảm 20%: " + tinhGiamGia(500000, 20));
+// === Bài 1: Chuyển function thường thành arrow function ===
+// Chuyển từ function declaration sang arrow function gán cho const
+const tinhThueSuat = (thuNhap: number, thueSuat: number = 10): number => thuNhap * thueSuat / 100;
 
-// Bài 2: Arrow function format tên
-// Viết hoa chữ cái đầu mỗi từ bằng charAt(0).toUpperCase() + slice(1)
-const formatTen = (ho: string, ten: string): string => {
-  return ho.charAt(0).toUpperCase() + ho.slice(1) + " " + ten.charAt(0).toUpperCase() + ten.slice(1);
+console.log("Thuế 10% của 15000000: " + tinhThueSuat(15000000));
+console.log("Thuế 20% của 30000000: " + tinhThueSuat(30000000, 20));
+
+// === Bài 2: Arrow function với filter và map ===
+const diemSo = [3, 7, 5, 9, 2, 8, 6];
+
+// Dùng filter để lọc điểm >= 5, sau đó map để tạo chuỗi "Điểm: X", rồi join bằng ", "
+console.log("Điểm đậu: " + diemSo.filter(d => d >= 5).map(d => `Điểm: ${d}`).join(", "));
+
+// === Bài 3: Async arrow function ===
+// Viết async arrow function: đợi 100ms rồi trả về chuỗi thông báo đã tải xong
+const layDuLieu = async (ten: string): Promise<string> => {
+  await cho(100);
+  return "Dữ liệu của " + ten + " đã tải xong";
 };
 
-console.log("Tên: " + formatTen("nguyen", "an"));
+const main = async () => {
+  // Gọi layDuLieu và in kết quả ra console
+  const ketQua = await layDuLieu("Playwright");
+  console.log(ketQua);
+};
 
-// Bài 3: Function in hóa đơn (optional parameter)
-// Tính thành tiền = số lượng * đơn giá, kiểm tra ghiChu có tồn tại không
-function inHoaDon(tenSP: string, soLuong: number, donGia: number, ghiChu?: string): void {
-  const thanhTien = soLuong * donGia;
-  console.log(`HÓA ĐƠN: ${tenSP} x${soLuong} = ${thanhTien}đ`);
-  if (ghiChu) {
-    console.log(`Ghi chú: ${ghiChu}`);
-  }
-}
-
-inHoaDon("Áo thun", 2, 150000);
-inHoaDon("Quần jean", 1, 350000, "Giao nhanh");
+main();

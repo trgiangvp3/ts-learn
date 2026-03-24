@@ -1,74 +1,78 @@
-// === ASYNC / AWAIT - BÀI HỌC QUAN TRỌNG NHẤT ===
+// === TRY / CATCH — XỬ LÝ LỖI ===
 
-// Hàm mô phỏng tác vụ tốn thời gian (giống gọi API hoặc thao tác trình duyệt)
-function moPhong(tenTacVu: string, ms: number): Promise<string> {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(tenTacVu + " - hoàn thành!");
-    }, ms);
-  });
+// === Ví dụ 1: Try/catch cơ bản ===
+console.log("=== VÍ DỤ 1: Cơ bản ===");
+
+function chia(a: number, b: number): number {
+  if (b === 0) {
+    throw new Error("Không thể chia cho 0!");
+  }
+  return a / b;
 }
 
-// Hàm mô phỏng lỗi
-function moPhongLoi(tenTacVu: string): Promise<string> {
-  return new Promise((_, reject) => {
-    setTimeout(() => {
-      reject("Lỗi: " + tenTacVu + " thất bại!");
-    }, 100);
-  });
-}
-
-// === VÍ DỤ 1: Async/await cơ bản ===
-async function viDu1() {
-  console.log("=== VÍ DỤ 1: Cơ bản ===");
-  console.log("Bắt đầu gọi món...");
-
-  const mon1 = await moPhong("Nấu phở", 300);
-  console.log(mon1);
-
-  const mon2 = await moPhong("Pha trà đá", 100);
-  console.log(mon2);
-
-  console.log("Ăn xong!");
-}
-
-// === VÍ DỤ 2: Nhiều await liên tiếp (mô phỏng Playwright) ===
-async function viDu2() {
-  console.log("\n=== VÍ DỤ 2: Mô phỏng test Playwright ===");
-
-  const b1 = await moPhong("Mở trình duyệt", 200);
-  console.log("Bước 1: " + b1);
-
-  const b2 = await moPhong("Vào trang login", 150);
-  console.log("Bước 2: " + b2);
-
-  const b3 = await moPhong("Nhập username", 100);
-  console.log("Bước 3: " + b3);
-
-  const b4 = await moPhong("Click đăng nhập", 100);
-  console.log("Bước 4: " + b4);
-
-  console.log("Test PASSED!");
-}
-
-// === VÍ DỤ 3: Xử lý lỗi async ===
-async function viDu3() {
-  console.log("\n=== VÍ DỤ 3: Xử lý lỗi ===");
-  try {
-    const ketQua = await moPhongLoi("Tìm nút Submit");
-    console.log(ketQua);
-  } catch (error) {
-    console.log("Đã bắt lỗi: " + error);
-    console.log("Thực hiện chụp screenshot để debug...");
+try {
+  console.log("10 / 2 = " + chia(10, 2));
+  console.log("10 / 0 = " + chia(10, 0)); // Lỗi ở đây!
+  console.log("Dòng này không bao giờ chạy");
+} catch (error) {
+  if (error instanceof Error) {
+    console.log("Bắt lỗi: " + error.message);
   }
 }
 
-// Chạy tất cả ví dụ tuần tự
-async function chayTatCa() {
-  await viDu1();
-  await viDu2();
-  await viDu3();
-  console.log("\nHoàn thành tất cả ví dụ!");
+// === Ví dụ 2: Finally luôn chạy ===
+console.log("\n=== VÍ DỤ 2: Finally ===");
+
+function kiemTraTuoi(tuoi: number): string {
+  if (tuoi < 0) throw new Error("Tuổi không thể âm!");
+  if (tuoi > 150) throw new Error("Tuổi không hợp lệ!");
+  return tuoi >= 18 ? "Đủ tuổi" : "Chưa đủ tuổi";
 }
 
-chayTatCa();
+try {
+  console.log(kiemTraTuoi(25));
+  console.log(kiemTraTuoi(-5));
+} catch (error) {
+  if (error instanceof Error) {
+    console.log("Lỗi: " + error.message);
+  }
+} finally {
+  console.log("Kiểm tra hoàn tất.");
+}
+
+// === Ví dụ 3: Xử lý nhiều tình huống lỗi ===
+console.log("\n=== VÍ DỤ 3: Validation ===");
+
+function dangKyTaiKhoan(username: string, password: string): string {
+  if (username.length < 3) {
+    throw new Error("Username phải có ít nhất 3 ký tự");
+  }
+  if (password.length < 6) {
+    throw new Error("Password phải có ít nhất 6 ký tự");
+  }
+  return "Đăng ký thành công: " + username;
+}
+
+// Thử đăng ký hợp lệ
+try {
+  const kq1 = dangKyTaiKhoan("admin", "123456");
+  console.log(kq1);
+} catch (error) {
+  if (error instanceof Error) console.log("Lỗi: " + error.message);
+}
+
+// Thử đăng ký với password ngắn
+try {
+  const kq2 = dangKyTaiKhoan("admin", "123");
+  console.log(kq2);
+} catch (error) {
+  if (error instanceof Error) console.log("Lỗi: " + error.message);
+}
+
+// Thử đăng ký với username ngắn
+try {
+  const kq3 = dangKyTaiKhoan("ab", "123456");
+  console.log(kq3);
+} catch (error) {
+  if (error instanceof Error) console.log("Lỗi: " + error.message);
+}

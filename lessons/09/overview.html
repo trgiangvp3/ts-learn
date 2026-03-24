@@ -1,9 +1,2 @@
-<h2>Destructuring — Phân rã giá trị</h2>
-
-<p>
-  <strong>Destructuring</strong> là cú pháp cho phép bạn "mở hộp" một object hoặc array để lấy các giá trị bên trong ra thành các biến riêng lẻ. Thay vì phải viết <code>person.name</code>, <code>person.age</code> nhiều lần, bạn chỉ cần viết <code>const { name, age } = person</code> — gọn gàng, dễ đọc, và rất phổ biến trong TypeScript hiện đại.
-</p>
-
-<p>
-  Destructuring đặc biệt quan trọng vì đây chính là cú pháp cốt lõi của <strong>Playwright</strong>. Khi bạn viết <code>test('...', async ({ page }) => { })</code>, phần <code>({ page })</code> chính là destructuring — bạn đang lấy <code>page</code> ra từ object fixtures mà Playwright truyền vào. Nếu không hiểu destructuring, bạn sẽ không hiểu được bất kỳ dòng code Playwright nào. Hãy nắm vững bài này trước khi bước sang async/await và Playwright!
-</p>
+<p>Đây là <strong>bài quan trọng nhất</strong> trong khóa học! Bạn sẽ học về <strong><code>async/await</code></strong> — cách xử lý các tác vụ bất đồng bộ (asynchronous) như gọi API, đọc file, hay thao tác trình duyệt. Bạn sẽ hiểu Promise là gì, cách dùng <code>async</code> để đánh dấu hàm bất đồng bộ, và <code>await</code> để đợi kết quả.</p>
+<p>Trong Playwright, <em>mọi thao tác</em> với trình duyệt (<code>goto</code>, <code>click</code>, <code>fill</code>...) đều là bất đồng bộ. Nếu không hiểu async/await, bạn sẽ không thể viết test Playwright đúng cách.</p>

@@ -1,160 +1,493 @@
-<h3>1. Tại sao bài này QUAN TRỌNG NHẤT?</h3>
-<p><strong>async/await là khái niệm quan trọng nhất bạn cần hiểu để sử dụng Playwright!</strong> Mọi thao tác với trình duyệt trong Playwright — click, nhập text, điều hướng trang — đều là <strong>bất đồng bộ (asynchronous)</strong>. Nếu không hiểu async/await, bạn sẽ không thể viết test Playwright đúng cách.</p>
+<h3>1. Tại sao cần xử lý lỗi?</h3>
+<p>Bạn đang xây <strong>hệ thống đăng ký tài khoản</strong> cho website thương mại điện tử. Người dùng sẽ nhập tên, tuổi, email, mật khẩu — và bất kỳ thông tin nào cũng có thể sai. Nếu không xử lý lỗi, chương trình sẽ <strong>crash ngay lập tức</strong> và người dùng chỉ thấy một màn hình trắng.</p>
+<p>Hãy xem chuyện gì xảy ra khi user nhập tuổi không hợp lệ:</p>
+<pre><code>// User nhập tuổi = "abc" từ form đăng ký
+const inputTuoi: string = "abc";
+const tuoi: number = Number(inputTuoi);
 
-<h3>2. Đồng bộ (Synchronous) vs Bất đồng bộ (Asynchronous)</h3>
-<p><strong>Code đồng bộ (Synchronous)</strong> chạy tuần tự từng dòng một. Dòng sau phải đợi dòng trước hoàn thành:</p>
-<pre><code>console.log("Bước 1"); // Chạy xong mới...
-console.log("Bước 2"); // ...chạy dòng này
-console.log("Bước 3"); // ...rồi mới chạy dòng này</code></pre>
-<p>Điều này giống như bạn <strong>xếp hàng ở quầy thu ngân</strong> — mỗi người phải đợi người trước xong mới được phục vụ. Nếu một người mất 10 phút, tất cả phía sau đều phải chờ.</p>
+console.log("User nhập tuổi:", inputTuoi);
+console.log("Chuyển sang number:", tuoi);
+console.log("Tuổi có hợp lệ?", !isNaN(tuoi));
+// Kết quả: NaN — không phải số! Chương trình không crash
+// nhưng dữ liệu sai sẽ lọt vào database
 
-<p><strong>Code bất đồng bộ (Asynchronous)</strong> cho phép chương trình tiếp tục chạy trong khi đợi một tác vụ lâu hoàn thành:</p>
+// Trường hợp TỆ HƠN: parse JSON từ server bị lỗi
+// JSON.parse("dữ liệu lỗi"); // → SẼ CRASH NGAY!
+// Tất cả code phía sau KHÔNG CHẠY được nữa
+
+console.log("Nếu không xử lý lỗi, dòng này sẽ KHÔNG BAO GIỜ chạy!");</code></pre>
+<p>Xử lý lỗi giúp bạn:</p>
 <ul>
-<li>Gọi API từ server (mất vài giây)</li>
-<li>Đọc file từ ổ cứng</li>
-<li>Thao tác với trình duyệt (click, load trang...)</li>
-<li>Chờ animation hoàn thành</li>
+<li><strong>Ngăn chương trình crash</strong> — chương trình tiếp tục chạy dù gặp lỗi</li>
+<li><strong>Thông báo lỗi rõ ràng</strong> — user biết cần sửa gì</li>
+<li><strong>Ghi log để debug</strong> — developer biết lỗi ở đâu</li>
+<li><strong>Thực hiện hành động thay thế</strong> — thử lại, dùng giá trị mặc định</li>
 </ul>
 
-<h3>3. Ví dụ thực tế: Gọi món ở nhà hàng</h3>
-<p>Hãy tưởng tượng bạn vào nhà hàng:</p>
+<div class="challenge" data-expected="User nhập: hello&#10;Là số hợp lệ? false">
+  <div class="challenge-prompt">Biến <code>inputTuoi</code> = "hello". Chuyển sang number và kiểm tra xem có phải số hợp lệ không. Điền vào chỗ trống:</div>
+  <pre><code>const inputTuoi: string = "hello";
+const tuoi: number = Number(___);
+console.log("User nhập:", inputTuoi);
+console.log("Là số hợp lệ?", ___);
+</code></pre>
+</div>
+
+<h3>2. try/catch cơ bản — Bắt lỗi thay vì crash</h3>
+<p>Quay lại hệ thống đăng ký: server trả về thông tin user dưới dạng JSON. Nhưng đôi khi response bị lỗi — không phải JSON hợp lệ. Nếu dùng <code>JSON.parse()</code> với chuỗi sai, chương trình sẽ crash. Giải pháp: bọc code trong <code>try/catch</code>.</p>
+<pre><code>// Server trả về response — đôi khi hợp lệ, đôi khi không
+const responseOK: string = '{"ten": "Minh", "tuoi": 25}';
+const responseLoi: string = 'Lỗi server 500';
+
+// Thử parse response hợp lệ
+try {
+  const user = JSON.parse(responseOK);
+  console.log("Parse OK:", user.ten, "-", user.tuoi, "tuổi");
+} catch (error) {
+  console.log("Lỗi parse:", (error as Error).message);
+}
+
+// Thử parse response lỗi — KHÔNG crash nhờ try/catch!
+try {
+  const user = JSON.parse(responseLoi);
+  console.log("Parse OK:", user.ten); // Dòng này KHÔNG chạy
+} catch (error) {
+  console.log("Lỗi parse:", (error as Error).message);
+}
+
+// Chương trình vẫn chạy bình thường!
+console.log("Chương trình tiếp tục chạy sau lỗi!");</code></pre>
+<p><strong>Cách hoạt động:</strong></p>
 <ul>
-<li><strong>Bước 1</strong>: Bạn gọi món phở (đưa yêu cầu cho bếp) — Đây là lúc bạn <strong>gọi một async function</strong></li>
-<li><strong>Bước 2</strong>: Bếp bắt đầu nấu phở (tác vụ đang xử lý) — Đây là <strong>Promise đang pending</strong></li>
-<li><strong>Bước 3</strong>: Trong khi chờ, bạn có thể uống nước, nói chuyện (chương trình tiếp tục chạy)</li>
-<li><strong>Bước 4</strong>: Phở được mang ra (tác vụ hoàn thành) — <strong>Promise resolved</strong></li>
-<li><strong>Bước 5</strong>: Bạn ăn phở (sử dụng kết quả) — Đây là lúc <strong>await</strong> nhận được giá trị</li>
+<li><code>try { }</code> — Bọc code có thể gây lỗi. Nếu mọi thứ OK, <code>catch</code> bị bỏ qua</li>
+<li><code>catch (error) { }</code> — Chỉ chạy khi có lỗi trong <code>try</code>. Nhận đối tượng error chứa thông tin lỗi</li>
+<li>Khi lỗi xảy ra, code sau dòng lỗi trong <code>try</code> bị BỎ QUA, nhảy thẳng vào <code>catch</code></li>
 </ul>
-<p>Nếu bạn dùng <code>await</code>, bạn nói: "Tôi sẽ <strong>đợi</strong> phở xong rồi mới làm bước tiếp theo." Điều này đảm bảo bạn có phở trước khi ăn!</p>
-<p>Nếu bạn <strong>QUÊN await</strong>, bạn cố ăn phở khi nó chưa được mang ra — BỊ LỖI! Đây chính xác là lỗi phổ biến nhất trong Playwright.</p>
 
-<h3>4. Promise là gì?</h3>
-<p>Promise (lời hứa) là một đối tượng đại diện cho một giá trị <strong>chưa có ngay lập tức</strong> nhưng sẽ có trong tương lai. Promise có 3 trạng thái:</p>
-<ul>
-<li><strong>Pending</strong> (đang chờ): Tác vụ đang xử lý, chưa có kết quả</li>
-<li><strong>Fulfilled / Resolved</strong> (hoàn thành): Tác vụ thành công, có kết quả</li>
-<li><strong>Rejected</strong> (thất bại): Tác vụ bị lỗi</li>
-</ul>
-<pre><code>// Tạo một Promise
-const loiHua = new Promise&lt;string&gt;((resolve, reject) => {
-  // Sau 1 giây, trả về kết quả
-  setTimeout(() => {
-    resolve("Phở đã xong!");
-  }, 1000);
-});
-
-// Sử dụng Promise với .then()
-loiHua.then(ketQua => console.log("Kết quả Promise:", ketQua));
-console.log("Promise đang pending, chờ 1 giây...");</code></pre>
-<p>Bạn không cần tạo Promise thường xuyên — Playwright và các thư viện khác đã tạo sẵn cho bạn. Bạn chỉ cần dùng <code>await</code> để chờ kết quả.</p>
-
-<h3>5. async keyword — Đánh dấu hàm bất đồng bộ</h3>
-<p>Đặt <code>async</code> trước function để đánh dấu nó là hàm bất đồng bộ. Hàm async <strong>luôn trả về một Promise</strong>:</p>
-<pre><code>async function layDuLieu(): Promise&lt;string&gt; {
-  // Bên trong có thể dùng await
-  return "Dữ liệu";
+<div class="challenge" data-expected="Kết quả: 42&#10;Lỗi parse: Unexpected token d in JSON at position 0&#10;Tiếp tục chạy!">
+  <div class="challenge-prompt">Parse 2 chuỗi JSON: <code>'{"value": 42}'</code> (hợp lệ) và <code>'dữ liệu sai'</code> (lỗi). Mỗi cái bọc trong try/catch riêng. Cuối cùng in "Tiếp tục chạy!":</div>
+  <pre><code>try {
+  const data = JSON.parse('{"value": 42}');
+  console.log("Kết quả:", data.___);
+} catch (error) {
+  console.log("Lỗi parse:", (error as Error).message);
 }
 
-// Arrow function async
-const layThongTin = async (): Promise&lt;string&gt; => {
-  return "Thông tin";
-};
-
-// Gọi hàm async và in kết quả
-layDuLieu().then(kq => console.log("layDuLieu trả về:", kq));
-layThongTin().then(kq => console.log("layThongTin trả về:", kq));</code></pre>
-<p><strong>Quy tắc quan trọng</strong>: Bạn chỉ có thể dùng <code>await</code> bên trong một hàm <code>async</code>. Nếu dùng await ngoài async function, TypeScript sẽ báo lỗi.</p>
-
-<h3>6. await keyword — Đợi Promise hoàn thành</h3>
-<p><code>await</code> tạm dừng việc thực thi hàm async cho đến khi Promise được giải quyết (resolved):</p>
-<pre><code>// Hàm async trả về dữ liệu
-async function layDuLieu2(): Promise&lt;string&gt; {
-  return "Dữ liệu từ server";
+try {
+  const data = JSON.parse(___);
+  console.log("Kết quả:", data);
+} catch (error) {
+  console.log("Lỗi parse:", (error as Error).___);
 }
 
-async function main() {
-  console.log("Bắt đầu...");
-  const ketQua = await layDuLieu2(); // Đợi ở đây
-  console.log("Nhận được:", ketQua); // Chỉ chạy khi layDuLieu2() xong
-  console.log("Kết thúc.");
-}
+console.log("Tiếp tục chạy!");</code></pre>
+</div>
 
-// Gọi hàm main để chạy
-main();</code></pre>
-<p>Không có <code>await</code>, biến <code>ketQua</code> sẽ là một Promise object chứ không phải giá trị thực. Đây là lỗi cực kỳ phổ biến!</p>
+<h3>3. Error object — Hiển thị thông báo lỗi thân thiện</h3>
+<p>Khi lỗi xảy ra, TypeScript tạo một đối tượng <code>Error</code> chứa thông tin chi tiết. Trong hệ thống đăng ký, bạn cần đọc thông tin này để hiện thông báo thân thiện cho user thay vì lỗi kỹ thuật khó hiểu.</p>
+<pre><code>// Giả lập: user gửi form đăng ký với dữ liệu lỗi
+const formData: string = '{ten: Minh}'; // JSON sai — thiếu dấu nháy
 
-<h3>7. Nhiều await liên tiếp</h3>
-<p>Khi có nhiều tác vụ async, mỗi <code>await</code> sẽ đợi tác vụ trước hoàn thành:</p>
-<pre><code>// Giả lập các bước test - mỗi bước mất một chút thời gian
-function moTrinhDuyet(): Promise&lt;string&gt; {
-  return new Promise(resolve => setTimeout(() => resolve("Trình duyệt đã mở"), 100));
-}
-function diChuyenDenTrang(): Promise&lt;string&gt; {
-  return new Promise(resolve => setTimeout(() => resolve("Đã đến trang login"), 100));
-}
-function nhapUsername(): Promise&lt;string&gt; {
-  return new Promise(resolve => setTimeout(() => resolve("Đã nhập username"), 100));
-}
-function nhapPassword(): Promise&lt;string&gt; {
-  return new Promise(resolve => setTimeout(() => resolve("Đã nhập password"), 100));
-}
-function nhanDangNhap(): Promise&lt;string&gt; {
-  return new Promise(resolve => setTimeout(() => resolve("Đã click đăng nhập"), 100));
-}
-function kiemTraKetQua(): Promise&lt;string&gt; {
-  return new Promise(resolve => setTimeout(() => resolve("Test PASSED!"), 100));
-}
+try {
+  const user = JSON.parse(formData);
+  console.log("Đăng ký thành công:", user.ten);
+} catch (error) {
+  if (error instanceof Error) {
+    // Thông tin KỸ THUẬT — dành cho developer
+    console.log("error.name:", error.name);       // SyntaxError
+    console.log("error.message:", error.message); // Mô tả chi tiết
 
-async function quyTrinhTest() {
-  console.log(await moTrinhDuyet());      // Đợi mở xong
-  console.log(await diChuyenDenTrang());  // Rồi mới điều hướng
-  console.log(await nhapUsername());      // Rồi mới nhập
-  console.log(await nhapPassword());      // Rồi mới nhập password
-  console.log(await nhanDangNhap());      // Rồi mới click
-  console.log(await kiemTraKetQua());     // Cuối cùng kiểm tra
-}
-
-// Chạy quy trình test
-quyTrinhTest();</code></pre>
-<p>Thứ tự này rất quan trọng! Bạn không thể click nút đăng nhập trước khi nhập username — giống như bạn không thể ăn phở trước khi phở được nấu xong.</p>
-
-<h3>8. Xử lý lỗi với async/await</h3>
-<p>Khi một Promise bị rejected (thất bại), bạn cần dùng <code>try/catch</code> để bắt lỗi:</p>
-<pre><code>// Giả lập API có thể thất bại
-function goiAPI(): Promise&lt;string&gt; {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      // Giả lập lỗi server
-      reject("Server không phản hồi (500)");
-    }, 500);
-  });
-}
-
-async function layDuLieuAnToan() {
-  try {
-    const data = await goiAPI();
-    console.log("Thành công:", data);
-  } catch (error) {
-    console.log("Lỗi: " + error);
+    // Thông tin THÂN THIỆN — dành cho user
+    console.log("Thông báo cho user: Dữ liệu không hợp lệ, vui lòng thử lại.");
   }
 }
 
-// Gọi hàm để xem kết quả try/catch
-layDuLieuAnToan();</code></pre>
-<p>Trong Playwright, lỗi thường xảy ra khi: element không tìm thấy, trang load quá lâu (timeout), hoặc network bị lỗi.</p>
+// Các loại Error phổ biến bạn sẽ gặp:
+const cacLoaiLoi: string[] = [
+  "TypeError — Sai kiểu dữ liệu (gọi method trên undefined)",
+  "SyntaxError — Cú pháp sai (JSON không hợp lệ)",
+  "RangeError — Giá trị ngoài phạm vi cho phép",
+  "ReferenceError — Biến chưa được khai báo"
+];
+cacLoaiLoi.forEach(loi => console.log(" -", loi));</code></pre>
+<p>Trong TypeScript, tham số <code>error</code> trong catch có kiểu <code>unknown</code> theo mặc định. Bạn cần dùng <code>instanceof Error</code> hoặc ép kiểu <code>(error as Error)</code> để truy cập <code>.message</code> và <code>.name</code>.</p>
 
-<h3>9. Mô phỏng async với setTimeout và Promise</h3>
-<p>Để luyện tập, chúng ta sẽ tạo function giả lập tác vụ async bằng <code>Promise</code> và <code>setTimeout</code>:</p>
-<pre><code>function doi(ms: number): Promise&lt;void&gt; {
-  return new Promise(resolve => setTimeout(resolve, ms));
+<div class="challenge" data-expected-contains="error.name:">
+  <div class="challenge-prompt">Thử parse chuỗi <code>'không phải JSON'</code>. Trong catch, kiểm tra <code>instanceof Error</code> rồi in ra <code>error.name</code> và <code>error.message</code>:</div>
+  <pre><code>try {
+  JSON.parse("không phải JSON");
+} catch (error) {
+  if (error ___ Error) {
+    console.log("error.name:", error.___);
+    console.log("error.message:", error.___);
+  }
+}</code></pre>
+</div>
+
+<h3>4. finally — Luôn dọn dẹp dù thành công hay lỗi</h3>
+<p>Khi user nhấn nút "Đăng ký", bạn hiện loading spinner. Dù đăng ký thành công hay thất bại, bạn đều phải <strong>ẩn loading spinner</strong>. Đây chính là lúc dùng <code>finally</code>.</p>
+<pre><code>// Giả lập trạng thái loading
+let dangLoading: boolean = false;
+
+function dangKyTaiKhoan(email: string): void {
+  dangLoading = true;
+  console.log("Loading... đang xử lý đăng ký");
+
+  try {
+    // Giả lập kiểm tra email
+    if (!email.includes("@")) {
+      throw new Error("Email không hợp lệ!");
+    }
+    console.log("Đăng ký thành công cho:", email);
+  } catch (error) {
+    console.log("Đăng ký thất bại:", (error as Error).message);
+  } finally {
+    // LUÔN CHẠY — dù thành công hay thất bại
+    dangLoading = false;
+    console.log("Đã ẩn loading. dangLoading =", dangLoading);
+  }
 }
 
-async function moPhong() {
-  console.log("Bắt đầu nấu phở...");
-  await doi(1000); // Đợi 1 giây
-  console.log("Phở đã xong! (sau 1 giây)");
+// Test thành công
+dangKyTaiKhoan("minh@gmail.com");
+console.log("---");
+// Test thất bại
+dangKyTaiKhoan("minh-khong-co-at");</code></pre>
+<p><strong>Khi nào dùng finally?</strong></p>
+<ul>
+<li>Ẩn loading spinner / progress bar</li>
+<li>Đóng kết nối database hoặc file</li>
+<li>Giải phóng tài nguyên (bộ nhớ, kết nối mạng)</li>
+<li>Ghi log kết thúc tác vụ</li>
+</ul>
+
+<div class="challenge" data-expected="Bắt đầu xử lý...&#10;Kết quả: Thành công!&#10;Finally: Xử lý xong. dangXuLy = false">
+  <div class="challenge-prompt">Tạo biến <code>dangXuLy = true</code>, in "Bắt đầu xử lý...", trong try in "Kết quả: Thành công!", trong finally đặt <code>dangXuLy = false</code> và in trạng thái:</div>
+  <pre><code>let dangXuLy: boolean = true;
+console.log("Bắt đầu xử lý...");
+
+try {
+  console.log("Kết quả: ___!");
+} catch (error) {
+  console.log("Lỗi:", (error as Error).message);
+} ___ {
+  dangXuLy = ___;
+  console.log("Finally: Xử lý xong. dangXuLy =", dangXuLy);
+}</code></pre>
+</div>
+
+<h3>5. throw — Ném lỗi tùy chỉnh khi validate</h3>
+<p>Hệ thống đăng ký cần validate nhiều trường: email phải có @, tuổi phải từ 13-120, mật khẩu phải đủ dài. Khi dữ liệu sai, bạn tự <code>throw</code> lỗi với thông báo rõ ràng.</p>
+<pre><code>// Validate email
+function kiemTraEmail(email: string): string {
+  if (!email.includes("@")) {
+    throw new Error("Email phải chứa ký tự @");
+  }
+  if (!email.includes(".")) {
+    throw new Error("Email phải có tên miền (ví dụ: .com)");
+  }
+  return "Email hợp lệ: " + email;
 }
 
-// Gọi hàm để chạy mô phỏng
-moPhong();</code></pre>
-<p>Hàm <code>doi()</code> trả về một Promise sẽ resolve sau <code>ms</code> mili giây. Khi bạn <code>await doi(1000)</code>, chương trình tạm dừng 1 giây rồi mới tiếp tục.</p>
+// Validate tuổi
+function kiemTraTuoi(tuoi: number): string {
+  if (tuoi < 13) {
+    throw new Error("Phải từ 13 tuổi trở lên để đăng ký");
+  }
+  if (tuoi > 120) {
+    throw new Error("Tuổi không hợp lệ (tối đa 120)");
+  }
+  return "Tuổi hợp lệ: " + tuoi;
+}
+
+// Validate mật khẩu
+function kiemTraMatKhau(matKhau: string): string {
+  if (matKhau.length < 8) {
+    throw new Error("Mật khẩu phải có ít nhất 8 ký tự");
+  }
+  return "Mật khẩu hợp lệ (độ dài: " + matKhau.length + ")";
+}
+
+// Test từng hàm validate
+const testCases: { ten: string; fn: () => string }[] = [
+  { ten: "Email OK", fn: () => kiemTraEmail("minh@gmail.com") },
+  { ten: "Email lỗi", fn: () => kiemTraEmail("minh-gmail") },
+  { ten: "Tuổi OK", fn: () => kiemTraTuoi(25) },
+  { ten: "Tuổi lỗi", fn: () => kiemTraTuoi(10) },
+  { ten: "Mật khẩu OK", fn: () => kiemTraMatKhau("matkhau123") },
+  { ten: "Mật khẩu lỗi", fn: () => kiemTraMatKhau("123") },
+];
+
+for (const tc of testCases) {
+  try {
+    console.log(tc.ten + ":", tc.fn());
+  } catch (error) {
+    console.log(tc.ten + ": LỖI —", (error as Error).message);
+  }
+}</code></pre>
+<p>Khi <code>throw</code> được gọi, code ngay lập tức nhảy đến <code>catch</code> gần nhất. Nếu không có <code>try/catch</code> bao bọc, chương trình sẽ crash.</p>
+
+<div class="challenge" data-expected="Tên hợp lệ: Nguyễn Minh&#10;LỖI: Tên phải có ít nhất 2 ký tự">
+  <div class="challenge-prompt">Viết hàm <code>kiemTraTen</code>: nếu tên ngắn hơn 2 ký tự thì throw Error, ngược lại return "Tên hợp lệ: " + tên. Test với "Nguyễn Minh" và "A":</div>
+  <pre><code>function kiemTraTen(ten: string): string {
+  if (ten.length < ___) {
+    throw new Error("Tên phải có ít nhất 2 ký tự");
+  }
+  return "Tên hợp lệ: " + ___;
+}
+
+try {
+  console.log(kiemTraTen("Nguyễn Minh"));
+} catch (error) {
+  console.log("LỖI:", (error as Error).message);
+}
+
+try {
+  console.log(kiemTraTen(___));
+} catch (error) {
+  console.log("LỖI:", (error as Error).message);
+}</code></pre>
+</div>
+
+<h3>6. Kết hợp tất cả — Hàm đăng ký hoàn chỉnh</h3>
+<p>Giờ hãy gộp tất cả validate lại thành một hàm đăng ký hoàn chỉnh: kiểm tra email, tuổi, mật khẩu, rồi "gửi lên server".</p>
+<pre><code>// Dùng lại các hàm validate ở trên
+function validateEmail(email: string): void {
+  if (!email.includes("@")) throw new Error("Email phải chứa @");
+  if (!email.includes(".")) throw new Error("Email phải có tên miền");
+}
+
+function validateTuoi(tuoi: number): void {
+  if (tuoi < 13) throw new Error("Phải từ 13 tuổi trở lên");
+  if (tuoi > 120) throw new Error("Tuổi không hợp lệ");
+}
+
+function validateMatKhau(mk: string): void {
+  if (mk.length < 8) throw new Error("Mật khẩu phải có ít nhất 8 ký tự");
+}
+
+// Hàm đăng ký hoàn chỉnh
+function dangKy(email: string, tuoi: number, matKhau: string): void {
+  let buoc: string = "";
+  try {
+    buoc = "Kiểm tra email";
+    validateEmail(email);
+    console.log("  Email OK:", email);
+
+    buoc = "Kiểm tra tuổi";
+    validateTuoi(tuoi);
+    console.log("  Tuổi OK:", tuoi);
+
+    buoc = "Kiểm tra mật khẩu";
+    validateMatKhau(matKhau);
+    console.log("  Mật khẩu OK");
+
+    console.log("  => Đăng ký THÀNH CÔNG!");
+  } catch (error) {
+    console.log("  Lỗi tại bước [" + buoc + "]:", (error as Error).message);
+    console.log("  => Đăng ký THẤT BẠI!");
+  } finally {
+    console.log("  --- Kết thúc xử lý ---");
+  }
+}
+
+// Test case 1: Mọi thứ OK
+console.log("Test 1:");
+dangKy("minh@gmail.com", 25, "matkhau123");
+
+// Test case 2: Email sai
+console.log("Test 2:");
+dangKy("minh-gmail", 25, "matkhau123");
+
+// Test case 3: Tuổi sai
+console.log("Test 3:");
+dangKy("minh@gmail.com", 10, "matkhau123");
+
+// Test case 4: Mật khẩu ngắn
+console.log("Test 4:");
+dangKy("minh@gmail.com", 25, "123");</code></pre>
+<p>Lưu ý cách biến <code>buoc</code> giúp bạn biết chính xác lỗi xảy ra ở bước nào — đây là kỹ thuật debug rất hữu ích trong thực tế.</p>
+
+<div class="challenge" data-expected-contains="Đăng ký THÀNH CÔNG">
+  <div class="challenge-prompt">Gọi hàm <code>dangKy</code> với thông tin hợp lệ: email "lan@company.vn", tuổi 28, mật khẩu "password123". Điền đúng 3 tham số:</div>
+  <pre><code>function validateEmail(email: string): void {
+  if (!email.includes("@")) throw new Error("Email phải chứa @");
+  if (!email.includes(".")) throw new Error("Email phải có tên miền");
+}
+function validateTuoi(tuoi: number): void {
+  if (tuoi < 13) throw new Error("Phải từ 13 tuổi trở lên");
+  if (tuoi > 120) throw new Error("Tuổi không hợp lệ");
+}
+function validateMatKhau(mk: string): void {
+  if (mk.length < 8) throw new Error("Mật khẩu ít nhất 8 ký tự");
+}
+
+function dangKy(email: string, tuoi: number, matKhau: string): void {
+  try {
+    validateEmail(email);
+    console.log("  Email OK:", email);
+    validateTuoi(tuoi);
+    console.log("  Tuổi OK:", tuoi);
+    validateMatKhau(matKhau);
+    console.log("  Mật khẩu OK");
+    console.log("  => Đăng ký THÀNH CÔNG!");
+  } catch (error) {
+    console.log("  Lỗi:", (error as Error).message);
+    console.log("  => Đăng ký THẤT BẠI!");
+  }
+}
+
+dangKy(___, ___, ___);</code></pre>
+</div>
+
+<h3>7. Kết hợp try/catch + async/await — Xử lý lỗi mạng</h3>
+<p>Trong thực tế, đăng ký tài khoản cần gọi API đến server — đây là tác vụ bất đồng bộ. Lỗi mạng (timeout, server sập, mất kết nối) cần được xử lý bằng <code>try/catch</code> kết hợp <code>async/await</code>.</p>
+<pre><code>// Giả lập gọi API đăng ký — có thể thành công hoặc thất bại
+function goiAPIDangKy(email: string): Promise&lt;string&gt; {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (email.includes("@")) {
+        resolve("Tài khoản " + email + " đã được tạo!");
+      } else {
+        reject(new Error("Server từ chối: email không hợp lệ"));
+      }
+    }, 300);
+  });
+}
+
+// Hàm đăng ký async hoàn chỉnh
+async function dangKyAsync(email: string): Promise&lt;void&gt; {
+  let dangLoading: boolean = true;
+  console.log("Đang gửi yêu cầu đăng ký...");
+
+  try {
+    const ketQua: string = await goiAPIDangKy(email);
+    console.log("Thành công:", ketQua);
+  } catch (error) {
+    console.log("Lỗi mạng:", (error as Error).message);
+    console.log("Vui lòng thử lại sau.");
+  } finally {
+    dangLoading = false;
+    console.log("Kết thúc request. Loading:", dangLoading);
+  }
+}
+
+// Test thành công
+dangKyAsync("minh@gmail.com");
+
+// Test thất bại (chạy sau 1 giây để thấy kết quả rõ)
+setTimeout(() => {
+  dangKyAsync("minh-khong-co-at");
+}, 1000);</code></pre>
+<p>Trong Playwright, bạn sẽ thường xuyên dùng pattern này: mọi thao tác browser (<code>page.click()</code>, <code>page.fill()</code>, <code>page.goto()</code>) đều là async và đều có thể throw error khi element không tìm thấy hoặc timeout.</p>
+
+<div class="challenge" data-expected-contains="Thành công:">
+  <div class="challenge-prompt">Viết hàm <code>layDuLieu</code> async: await gọi <code>goiAPI()</code>, in "Thành công:" + kết quả, catch in "Lỗi:" + message, finally in "Xong!":</div>
+  <pre><code>function goiAPI(): Promise&lt;string&gt; {
+  return new Promise(resolve => {
+    setTimeout(() => resolve("Dữ liệu từ server"), 100);
+  });
+}
+
+async function layDuLieu(): Promise&lt;void&gt; {
+  try {
+    const data = ___ goiAPI();
+    console.log("Thành công:", ___);
+  } catch (error) {
+    console.log("Lỗi:", (error as Error).message);
+  } ___ {
+    console.log("Xong!");
+  }
+}
+
+layDuLieu();</code></pre>
+</div>
+
+<h3>8. Best practices — Khi nào dùng try/catch?</h3>
+<p>Không phải code nào cũng cần try/catch. Hãy xem những trường hợp NÊN và KHÔNG NÊN:</p>
+<pre><code>// NÊN dùng try/catch — code có thể lỗi ngoài tầm kiểm soát
+console.log("=== NÊN dùng try/catch ===");
+
+// 1. Parse dữ liệu từ bên ngoài
+try {
+  const data = JSON.parse('{"status": "ok"}');
+  console.log("1. Parse JSON:", data.status);
+} catch (error) {
+  console.log("1. Lỗi parse:", (error as Error).message);
+}
+
+// 2. Gọi hàm có thể throw error
+function chia(a: number, b: number): number {
+  if (b === 0) throw new Error("Không chia được cho 0");
+  return a / b;
+}
+
+try {
+  console.log("2. 10 / 2 =", chia(10, 2));
+  console.log("2. 10 / 0 =", chia(10, 0));
+} catch (error) {
+  console.log("2. Lỗi chia:", (error as Error).message);
+}
+
+// KHÔNG NÊN dùng try/catch — xử lý bằng logic thông thường
+console.log("\n=== KHÔNG NÊN dùng try/catch ===");
+
+// 1. Kiểm tra điều kiện đơn giản — dùng if/else
+const tuoi: number = 15;
+if (tuoi >= 18) {
+  console.log("3. Đủ tuổi đăng ký");
+} else {
+  console.log("3. Chưa đủ tuổi — dùng if/else, KHÔNG cần try/catch");
+}
+
+// 2. Kiểm tra mảng rỗng — dùng .length
+const danhSach: string[] = [];
+if (danhSach.length > 0) {
+  console.log("4. Có dữ liệu");
+} else {
+  console.log("4. Mảng rỗng — dùng if/else, KHÔNG cần try/catch");
+}
+
+// SAI — catch rỗng (nuốt lỗi)
+console.log("\n=== SAI — Catch rỗng ===");
+try {
+  JSON.parse("lỗi");
+} catch (error) {
+  // ĐỪNG để trống! Ít nhất phải log
+  console.log("5. LUÔN log lỗi trong catch:", (error as Error).name);
+}</code></pre>
+
+<div class="challenge" data-expected="Kết quả: 5&#10;Lỗi: Không chia được cho 0">
+  <div class="challenge-prompt">Viết hàm <code>chia</code> throw Error khi b === 0. Gọi <code>chia(10, 2)</code> và <code>chia(10, 0)</code> trong try/catch, in "Kết quả:" hoặc "Lỗi:":</div>
+  <pre><code>function chia(a: number, b: number): number {
+  if (b === ___) {
+    throw new Error("Không chia được cho 0");
+  }
+  return a / b;
+}
+
+try {
+  console.log("Kết quả:", chia(10, 2));
+} catch (error) {
+  console.log("Lỗi:", (error as Error).message);
+}
+
+try {
+  console.log("Kết quả:", chia(10, ___));
+} catch (error) {
+  console.log("Lỗi:", (error as Error).___);
+}</code></pre>
+</div>
+
+<h3>Tổng hợp kiến thức</h3>
+<table>
+  <tr><th>Khái niệm</th><th>Cú pháp</th><th>Khi nào dùng</th></tr>
+  <tr><td>try/catch</td><td><code>try { ... } catch (error) { ... }</code></td><td>Bọc code có thể gây lỗi</td></tr>
+  <tr><td>finally</td><td><code>try { } catch { } finally { }</code></td><td>Luôn chạy — dọn dẹp tài nguyên</td></tr>
+  <tr><td>throw</td><td><code>throw new Error("mô tả")</code></td><td>Ném lỗi khi dữ liệu không hợp lệ</td></tr>
+  <tr><td>Error object</td><td><code>error.message, error.name</code></td><td>Đọc thông tin lỗi chi tiết</td></tr>
+  <tr><td>instanceof Error</td><td><code>if (error instanceof Error)</code></td><td>Kiểm tra kiểu lỗi an toàn</td></tr>
+  <tr><td>Ép kiểu</td><td><code>(error as Error).message</code></td><td>Truy cập nhanh thuộc tính Error</td></tr>
+  <tr><td>try/catch + async</td><td><code>try { await ... } catch { }</code></td><td>Xử lý lỗi bất đồng bộ (API, mạng)</td></tr>
+  <tr><td>Catch rỗng</td><td>TRÁNH <code>catch { }</code> trống</td><td>Luôn log hoặc xử lý lỗi trong catch</td></tr>
+</table>

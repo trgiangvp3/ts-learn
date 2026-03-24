@@ -1,78 +1,58 @@
-// === TRY / CATCH — XỬ LÝ LỖI ===
+// === IMPORT / EXPORT — MODULE TRONG TYPESCRIPT ===
+// (Mô phỏng trong một file — trong thực tế mỗi phần là một file riêng)
 
-// === Ví dụ 1: Try/catch cơ bản ===
-console.log("=== VÍ DỤ 1: Cơ bản ===");
+// ============================================
+// FILE: mathUtils.ts (giả lập)
+// ============================================
+function cong(a: number, b: number): number { return a + b; }
+function tru(a: number, b: number): number { return a - b; }
+function nhan(a: number, b: number): number { return a * b; }
+function chia(a: number, b: number): number { return a / b; }
+const PI = 3.14159;
+// Thực tế sẽ viết: export { cong, tru, nhan, chia, PI };
 
-function chia(a: number, b: number): number {
-  if (b === 0) {
-    throw new Error("Không thể chia cho 0!");
-  }
-  return a / b;
+// ============================================
+// FILE: stringUtils.ts (giả lập)
+// ============================================
+function vietHoa(str: string): string { return str.toUpperCase(); }
+function vietThuong(str: string): string { return str.toLowerCase(); }
+function demKyTu(str: string): number { return str.length; }
+// Thực tế sẽ viết: export { vietHoa, vietThuong, demKyTu };
+
+// ============================================
+// FILE: validator.ts (giả lập)
+// ============================================
+function kiemTraEmail(email: string): boolean {
+  return email.includes("@") && email.includes(".");
 }
-
-try {
-  console.log("10 / 2 = " + chia(10, 2));
-  console.log("10 / 0 = " + chia(10, 0)); // Lỗi ở đây!
-  console.log("Dòng này không bao giờ chạy");
-} catch (error) {
-  if (error instanceof Error) {
-    console.log("Bắt lỗi: " + error.message);
-  }
+function kiemTraDoTuoi(tuoi: number): boolean {
+  return tuoi >= 0 && tuoi <= 150;
 }
+// Thực tế sẽ viết: export { kiemTraEmail, kiemTraDoTuoi };
 
-// === Ví dụ 2: Finally luôn chạy ===
-console.log("\n=== VÍ DỤ 2: Finally ===");
+// ============================================
+// FILE: main.ts (giả lập)
+// ============================================
+// Thực tế sẽ viết:
+// import { cong, tru, PI } from './mathUtils';
+// import { vietHoa, demKyTu } from './stringUtils';
+// import { kiemTraEmail } from './validator';
 
-function kiemTraTuoi(tuoi: number): string {
-  if (tuoi < 0) throw new Error("Tuổi không thể âm!");
-  if (tuoi > 150) throw new Error("Tuổi không hợp lệ!");
-  return tuoi >= 18 ? "Đủ tuổi" : "Chưa đủ tuổi";
-}
+console.log("=== Sử dụng mathUtils ===");
+console.log("2 + 3 = " + cong(2, 3));
+console.log("10 - 4 = " + tru(10, 4));
+console.log("PI = " + PI);
 
-try {
-  console.log(kiemTraTuoi(25));
-  console.log(kiemTraTuoi(-5));
-} catch (error) {
-  if (error instanceof Error) {
-    console.log("Lỗi: " + error.message);
-  }
-} finally {
-  console.log("Kiểm tra hoàn tất.");
-}
+console.log("\n=== Sử dụng stringUtils ===");
+console.log(vietHoa("hello world"));
+console.log("Độ dài: " + demKyTu("TypeScript"));
 
-// === Ví dụ 3: Xử lý nhiều tình huống lỗi ===
-console.log("\n=== VÍ DỤ 3: Validation ===");
+console.log("\n=== Sử dụng validator ===");
+console.log("test@gmail.com hợp lệ? " + kiemTraEmail("test@gmail.com"));
+console.log("testgmail hợp lệ? " + kiemTraEmail("testgmail"));
 
-function dangKyTaiKhoan(username: string, password: string): string {
-  if (username.length < 3) {
-    throw new Error("Username phải có ít nhất 3 ký tự");
-  }
-  if (password.length < 6) {
-    throw new Error("Password phải có ít nhất 6 ký tự");
-  }
-  return "Đăng ký thành công: " + username;
-}
-
-// Thử đăng ký hợp lệ
-try {
-  const kq1 = dangKyTaiKhoan("admin", "123456");
-  console.log(kq1);
-} catch (error) {
-  if (error instanceof Error) console.log("Lỗi: " + error.message);
-}
-
-// Thử đăng ký với password ngắn
-try {
-  const kq2 = dangKyTaiKhoan("admin", "123");
-  console.log(kq2);
-} catch (error) {
-  if (error instanceof Error) console.log("Lỗi: " + error.message);
-}
-
-// Thử đăng ký với username ngắn
-try {
-  const kq3 = dangKyTaiKhoan("ab", "123456");
-  console.log(kq3);
-} catch (error) {
-  if (error instanceof Error) console.log("Lỗi: " + error.message);
-}
+// === Cú pháp Playwright thực tế (để tham khảo) ===
+console.log("\n=== Cú pháp import trong Playwright ===");
+console.log("import { test, expect } from '@playwright/test';");
+console.log("import { LoginPage } from '../pages/login.page';");
+console.log("import { testData } from '../data/test.data';");

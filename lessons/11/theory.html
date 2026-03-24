@@ -1,117 +1,401 @@
-<h3>1. Tại sao cần xử lý lỗi?</h3>
-<p>Trong thế giới thực, lỗi xảy ra mọi lúc: server không phản hồi, người dùng nhập sai dữ liệu, file không tồn tại, element trên trang web biến mất... Nếu không xử lý lỗi, chương trình sẽ <strong>dừng đột ngột (crash)</strong> và người dùng nhận được thông báo lỗi khó hiểu.</p>
-<p>Xử lý lỗi giúp bạn:</p>
-<ul>
-<li><strong>Ngăn chương trình crash</strong> — chương trình tiếp tục chạy dù gặp lỗi</li>
-<li><strong>Thông báo lỗi rõ ràng</strong> — người dùng biết chuyện gì xảy ra</li>
-<li><strong>Ghi log để debug</strong> — developer biết lỗi ở đâu để sửa</li>
-<li><strong>Thực hiện hành động thay thế</strong> — ví dụ: thử lại, dùng giá trị mặc định</li>
-</ul>
-
-<h3>2. Cấu trúc try / catch / finally</h3>
-<p>TypeScript cung cấp 3 block để xử lý lỗi:</p>
-<pre><code>// Ví dụ: truy cập thuộc tính của undefined sẽ gây lỗi
-try {
-  console.log("Bắt đầu try block...");
-  const obj: any = undefined;
-  obj.name; // Lỗi! Không thể truy cập thuộc tính của undefined
-  console.log("Dòng này sẽ KHÔNG chạy");
-} catch (error) {
-  // Xử lý khi có lỗi
-  console.log("Catch đã bắt được lỗi:", (error as Error).message);
-} finally {
-  // LUÔN LUÔN chạy, dù có lỗi hay không
-  console.log("Finally: luôn chạy dù có lỗi hay không!");
-}</code></pre>
-<p><strong>Cách hoạt động</strong>:</p>
-<ul>
-<li><code>try</code>: Bọc code có thể gây lỗi. Nếu mọi thứ OK, <code>catch</code> bị bỏ qua</li>
-<li><code>catch</code>: Chỉ chạy khi có lỗi trong <code>try</code>. Nhận đối tượng error chứa thông tin lỗi</li>
-<li><code>finally</code>: Luôn chạy dù có lỗi hay không. Dùng để dọn dẹp tài nguyên (đóng file, đóng kết nối...)</li>
-</ul>
-
-<h3>3. Error Object — Đối tượng lỗi</h3>
-<p>Khi lỗi xảy ra, JavaScript/TypeScript tạo một đối tượng <code>Error</code> chứa thông tin:</p>
-<pre><code>try {
-  // Tạo lỗi bằng cách parse JSON không hợp lệ
-  JSON.parse("đây không phải JSON!");
-} catch (error) {
-  if (error instanceof Error) {
-    console.log("error.message:", error.message); // Mô tả lỗi
-    console.log("error.name:", error.name);       // Loại lỗi (SyntaxError)
-  }
-}</code></pre>
-<p>Trong TypeScript, tham số <code>error</code> trong catch có kiểu <code>unknown</code> theo mặc định. Bạn cần dùng <code>instanceof Error</code> hoặc ép kiểu để truy cập các thuộc tính của nó.</p>
-
-<h3>4. Throw — Ném lỗi tùy chỉnh</h3>
-<p>Bạn có thể tự tạo và "ném" lỗi khi phát hiện điều gì đó sai:</p>
-<pre><code>function chia(a: number, b: number): number {
-  if (b === 0) {
-    throw new Error("Không thể chia cho 0!");
-  }
-  return a / b;
+<h3>1. Vấn đề: 1 file quá lớn, không thể maintain</h3>
+<p>Bạn đang xây <strong>app quản lý nhân viên</strong>. Ban đầu chỉ có vài chục dòng code, nhưng giờ file đã phình lên 1000 dòng: hàm tính lương, hàm quản lý phòng ban, hàm xác thực quyền, hàm format báo cáo... tất cả nhồi vào MỘT file duy nhất.</p>
+<pre><code>// Tưởng tượng mọi thứ trong 1 file — KINH HOÀNG!
+// ========== Hàm tính lương (dòng 1-200) ==========
+function tinhLuong(luongCoBan: number, heSo: number): number {
+  return luongCoBan * heSo;
 }
 
-// Thử chia bình thường
-console.log("10 / 2 =", chia(10, 2));
-
-// Thử chia cho 0 — sẽ bị lỗi, dùng try/catch để bắt
-try {
-  console.log("10 / 0 =", chia(10, 0));
-} catch (error) {
-  console.log("Lỗi khi chia:", (error as Error).message);
-}</code></pre>
-<p>Khi <code>throw</code> được gọi, code ngay lập tức nhảy đến <code>catch</code> gần nhất. Nếu không có <code>try/catch</code> bao bọc, chương trình sẽ crash.</p>
-<p>Bạn nên throw error khi:</p>
-<ul>
-<li>Dữ liệu đầu vào không hợp lệ</li>
-<li>Một điều kiện bắt buộc không được thỏa mãn</li>
-<li>Một tác vụ quan trọng thất bại</li>
-</ul>
-
-<h3>5. Các loại Error phổ biến</h3>
-<ul>
-<li><strong>Error</strong>: Lỗi chung</li>
-<li><strong>TypeError</strong>: Sai kiểu dữ liệu (ví dụ: gọi method trên undefined)</li>
-<li><strong>RangeError</strong>: Giá trị ngoài phạm vi cho phép</li>
-<li><strong>ReferenceError</strong>: Biến chưa được khai báo</li>
-<li><strong>SyntaxError</strong>: Cú pháp sai</li>
-</ul>
-<p>Bạn cũng có thể tạo loại error riêng bằng cách extend class Error, nhưng ở giai đoạn này, dùng <code>new Error("mô tả")</code> là đủ.</p>
-
-<h3>6. Kết hợp try/catch với async/await</h3>
-<p>Khi làm việc với code bất đồng bộ, <code>try/catch</code> là cách tiêu chuẩn để bắt lỗi:</p>
-<pre><code>// Giả lập gọi API — có thể thành công hoặc thất bại
-function goiAPI(): Promise&lt;string&gt; {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      // Giả lập lỗi server
-      reject(new Error("Server trả về lỗi 503"));
-    }, 300);
-  });
+// ========== Hàm quản lý nhân viên (dòng 201-500) ==========
+function taoNhanVien(ten: string, phongBan: string): { ten: string; phongBan: string } {
+  return { ten, phongBan };
 }
 
-async function layDuLieu() {
-  try {
-    const data = await goiAPI();
-    console.log("Thành công: " + data);
-  } catch (error) {
-    console.log("API lỗi:", (error as Error).message);
-    console.log("Sẽ thử lại sau...");
-  } finally {
-    console.log("Kết thúc request (finally luôn chạy).");
+function formatNhanVien(nv: { ten: string; phongBan: string }): string {
+  return nv.ten + " - " + nv.phongBan;
+}
+
+// ========== Hàm xác thực (dòng 501-700) ==========
+function kiemTraQuyen(role: string): boolean {
+  return role === "admin" || role === "manager";
+}
+
+// ========== Sử dụng tất cả ==========
+const nv = taoNhanVien("Minh", "Engineering");
+console.log("Nhân viên:", formatNhanVien(nv));
+console.log("Lương:", tinhLuong(10_000_000, 1.5));
+console.log("Có quyền admin?", kiemTraQuyen("admin"));
+console.log("Có quyền user?", kiemTraQuyen("user"));</code></pre>
+<p><strong>Vấn đề</strong> của 1 file lớn:</p>
+<ul>
+<li><strong>Khó tìm code</strong> — cuộn lên xuống 1000 dòng để tìm 1 hàm</li>
+<li><strong>Dễ gây conflict</strong> — 2 người sửa cùng file</li>
+<li><strong>Không tái sử dụng</strong> — muốn dùng hàm <code>tinhLuong</code> ở project khác? Phải copy cả file</li>
+<li><strong>Khó test</strong> — không thể test riêng một phần</li>
+</ul>
+<p>Giải pháp: <strong>Module</strong> — tách code thành nhiều file, mỗi file đảm nhận một nhiệm vụ cụ thể.</p>
+
+<div class="challenge" data-expected="Nhân viên: Lan - Marketing&#10;Lương: 18000000">
+  <div class="challenge-prompt">Dùng 2 hàm có sẵn: <code>taoNhanVien("Lan", "Marketing")</code> và <code>tinhLuong(12000000, 1.5)</code>. In ra thông tin nhân viên và lương:</div>
+  <pre><code>function taoNhanVien(ten: string, phongBan: string): { ten: string; phongBan: string } {
+  return { ten, phongBan };
+}
+function tinhLuong(luongCoBan: number, heSo: number): number {
+  return luongCoBan * heSo;
+}
+
+const nv = taoNhanVien(___, ___);
+console.log("Nhân viên:", nv.ten + " - " + nv.phongBan);
+console.log("Lương:", tinhLuong(___, ___));</code></pre>
+</div>
+
+<h3>2. export — Chia sẻ code ra ngoài</h3>
+<p>Trong hệ thống quản lý nhân viên, bạn tách hàm tính lương ra file riêng <code>salary.ts</code>. Để file khác dùng được, bạn phải <code>export</code> nó.</p>
+<p><strong>Lưu ý quan trọng:</strong> Vì playground chỉ chạy 1 file, chúng ta không thể thực sự import/export giữa các file. Chúng ta sẽ <strong>mô phỏng</strong> bằng cách viết comment cho thấy cú pháp thật, kèm code chạy được để bạn hiểu cách hoạt động.</p>
+<pre><code>// ===== FILE: salary.ts =====
+// Trong thực tế, bạn sẽ viết:
+// export function tinhLuongThang(luongCoBan: number, heSo: number): number { ... }
+// export function tinhThue(luong: number): number { ... }
+// export const THUE_SUAT = 0.1;
+
+// Mô phỏng — các hàm này sẽ được "export" cho file khác dùng
+function tinhLuongThang(luongCoBan: number, heSo: number): number {
+  return luongCoBan * heSo;
+}
+
+function tinhThue(luong: number): number {
+  return luong * THUE_SUAT;
+}
+
+const THUE_SUAT: number = 0.1;
+
+// ===== Test các hàm (giống như file khác import vào dùng) =====
+const luong: number = tinhLuongThang(10_000_000, 1.5);
+const thue: number = tinhThue(luong);
+
+console.log("Lương tháng:", luong);
+console.log("Thuế suất:", THUE_SUAT);
+console.log("Thuế phải nộp:", thue);
+console.log("Lương thực nhận:", luong - thue);</code></pre>
+<p>Có 2 cách export:</p>
+<ul>
+<li><strong>Export ngay khi khai báo:</strong> <code>export function tinhLuong() { }</code></li>
+<li><strong>Export ở cuối file:</strong> <code>export { tinhLuong, tinhThue, THUE_SUAT };</code></li>
+</ul>
+
+<div class="challenge" data-expected="Lương cơ bản: 12000000&#10;Hệ số: 2&#10;Lương tháng: 24000000">
+  <div class="challenge-prompt">Viết hàm <code>tinhLuongThang</code> nhận <code>luongCoBan</code> và <code>heSo</code>, trả về tích. Tính lương cho cơ bản = 12000000, hệ số = 2:</div>
+  <pre><code>// Trong thực tế: export function tinhLuongThang(...)
+function tinhLuongThang(luongCoBan: number, heSo: number): number {
+  return luongCoBan ___ heSo;
+}
+
+const luongCoBan: number = 12_000_000;
+const heSo: number = 2;
+const luong: number = tinhLuongThang(___, ___);
+
+console.log("Lương cơ bản:", luongCoBan);
+console.log("Hệ số:", heSo);
+console.log("Lương tháng:", luong);</code></pre>
+</div>
+
+<h3>3. import — Nhập vào sử dụng</h3>
+<p>Giờ file chính <code>app.ts</code> cần dùng các hàm từ <code>salary.ts</code>. Bạn <code>import</code> chúng vào. Có nhiều cách import khác nhau:</p>
+<pre><code>// ===== FILE: employee.ts (module nhân viên) =====
+// Trong thực tế: export function taoNhanVien(...)
+// Trong thực tế: export function formatThongTin(...)
+function taoNhanVien(ten: string, phongBan: string, luongCoBan: number) {
+  return { ten, phongBan, luongCoBan };
+}
+
+function formatThongTin(nv: { ten: string; phongBan: string; luongCoBan: number }): string {
+  return `${nv.ten} | ${nv.phongBan} | Lương: ${nv.luongCoBan.toLocaleString()}đ`;
+}
+
+// ===== FILE: app.ts (file chính) =====
+// Trong thực tế, bạn sẽ viết:
+// import { taoNhanVien, formatThongTin } from './employee';
+
+// Named import — dùng dấu ngoặc nhọn { }
+// Chỉ import những gì cần dùng
+const nv1 = taoNhanVien("Minh", "Engineering", 15_000_000);
+const nv2 = taoNhanVien("Lan", "Marketing", 12_000_000);
+const nv3 = taoNhanVien("Hùng", "Sales", 10_000_000);
+
+console.log("=== Danh sách nhân viên ===");
+console.log(formatThongTin(nv1));
+console.log(formatThongTin(nv2));
+console.log(formatThongTin(nv3));</code></pre>
+
+<p><strong>Import tất cả</strong> — gom vào 1 object dùng <code>* as</code>:</p>
+<pre><code>// Trong thực tế: import * as SalaryUtils from './salary';
+// Mô phỏng: gom tất cả vào object giống import * as
+const SalaryUtils = {
+  tinhLuong: (coBan: number, heSo: number): number => coBan * heSo,
+  tinhThue: (luong: number): number => luong * 0.1,
+  THUE_SUAT: 0.1
+};
+
+const luong: number = SalaryUtils.tinhLuong(15_000_000, 1.5);
+const thue: number = SalaryUtils.tinhThue(luong);
+
+console.log("=== Dùng import * as ===");
+console.log("Lương:", luong);
+console.log("Thuế:", thue);
+console.log("Thực nhận:", luong - thue);</code></pre>
+
+<div class="challenge" data-expected="=== Nhân viên mới ===&#10;Tên: Hoa&#10;Phòng ban: HR&#10;Lương: 13000000">
+  <div class="challenge-prompt">Dùng hàm <code>taoNhanVien</code> tạo nhân viên tên "Hoa", phòng ban "HR", lương 13000000. In ra thông tin:</div>
+  <pre><code>// Trong thực tế: import { taoNhanVien } from './employee';
+function taoNhanVien(ten: string, phongBan: string, luong: number) {
+  return { ten, phongBan, luong };
+}
+
+const nv = taoNhanVien(___, ___, ___);
+console.log("=== Nhân viên mới ===");
+console.log("Tên:", nv.___);
+console.log("Phòng ban:", nv.___);
+console.log("Lương:", nv.___);</code></pre>
+</div>
+
+<h3>4. Named export vs Default export</h3>
+<p>Có 2 kiểu export trong TypeScript. Hãy xem sự khác biệt qua hệ thống quản lý nhân viên:</p>
+<pre><code>// ===== Named Export — Xuất NHIỀU thứ từ 1 file =====
+// File: utils.ts
+// export function tinhLuong(...) { }
+// export function tinhThue(...) { }
+// export const THUE_SUAT = 0.1;
+// → Import: import { tinhLuong, tinhThue, THUE_SUAT } from './utils';
+// → PHẢI dùng đúng tên, PHẢI có dấu { }
+
+// ===== Default Export — Xuất MỘT thứ chính từ 1 file =====
+// File: NhanVienService.ts
+// export default class NhanVienService { }
+// → Import: import NhanVienService from './NhanVienService';
+// → KHÔNG cần { }, có thể đặt tên TÙY Ý
+
+// Mô phỏng Default Export
+class NhanVienService {
+  private danhSach: { ten: string; luong: number }[] = [];
+
+  them(ten: string, luong: number): void {
+    this.danhSach.push({ ten, luong });
+    console.log("Đã thêm:", ten);
+  }
+
+  layDanhSach(): { ten: string; luong: number }[] {
+    return this.danhSach;
+  }
+
+  tongLuong(): number {
+    return this.danhSach.reduce((tong, nv) => tong + nv.luong, 0);
   }
 }
 
-// Gọi hàm async
-layDuLieu();</code></pre>
-<p>Trong Playwright, bạn sẽ thường xuyên dùng pattern này để xử lý timeout, element không tìm thấy, hoặc network error.</p>
+// Import default — có thể đặt tên tùy ý
+// import QuanLyNV from './NhanVienService'; → đổi tên tùy ý!
+const QuanLyNV = NhanVienService;
+const qlnv = new QuanLyNV();
 
-<h3>7. Best Practices — Thực hành tốt</h3>
+qlnv.them("Minh", 15_000_000);
+qlnv.them("Lan", 12_000_000);
+qlnv.them("Hùng", 10_000_000);
+
+console.log("Danh sách:", qlnv.layDanhSach());
+console.log("Tổng lương:", qlnv.tongLuong());</code></pre>
+<p><strong>Khi nào dùng cái nào?</strong></p>
 <ul>
-<li><strong>Không bắt lỗi rồi bỏ trống catch</strong> — ít nhất phải log lỗi ra</li>
-<li><strong>Bắt lỗi cụ thể</strong> — kiểm tra kiểu lỗi trước khi xử lý</li>
-<li><strong>Dùng finally để dọn dẹp</strong> — đóng kết nối, giải phóng tài nguyên</li>
-<li><strong>Throw error có message rõ ràng</strong> — giúp debug nhanh hơn</li>
-<li><strong>Không lạm dụng try/catch</strong> — chỉ bọc code thực sự có thể lỗi</li>
+<li><strong>Named export</strong>: Khi file xuất nhiều thứ (hàm tiện ích, hằng số). Ví dụ: <code>utils.ts</code>, <code>helpers.ts</code></li>
+<li><strong>Default export</strong>: Khi file có 1 thứ chính (1 class, 1 component). Ví dụ: <code>LoginPage.ts</code>, <code>Calculator.ts</code></li>
+<li><strong>Kết hợp cả hai</strong>: <code>export default class X { }</code> + <code>export function helper() { }</code></li>
 </ul>
+
+<div class="challenge" data-expected="Tên: Minh&#10;Tuổi: 25&#10;Phòng ban: Engineering">
+  <div class="challenge-prompt">Tạo class <code>NhanVien</code> với constructor nhận <code>ten</code>, <code>tuoi</code>, <code>phongBan</code>. Thêm method <code>inThongTin()</code>. Tạo instance và gọi method:</div>
+  <pre><code>// Trong thực tế: export default class NhanVien { }
+class NhanVien {
+  constructor(
+    public ten: string,
+    public tuoi: number,
+    public phongBan: string
+  ) {}
+
+  inThongTin(): void {
+    console.log("Tên:", this.___);
+    console.log("Tuổi:", this.___);
+    console.log("Phòng ban:", this.___);
+  }
+}
+
+const nv = new NhanVien("Minh", 25, "Engineering");
+nv.___();</code></pre>
+</div>
+
+<h3>5. Đổi tên với as — Tránh trùng tên</h3>
+<p>Khi 2 module export hàm trùng tên, bạn dùng <code>as</code> để đổi tên khi import:</p>
+<pre><code>// Vấn đề: 2 file đều export hàm tên "format"
+// File: employee.ts → export function format(nv) { ... }
+// File: salary.ts   → export function format(luong) { ... }
+
+// Mô phỏng 2 hàm format trùng tên
+function formatNhanVien(nv: { ten: string; phongBan: string }): string {
+  return `[NV] ${nv.ten} - ${nv.phongBan}`;
+}
+
+function formatLuong(luong: number): string {
+  return `[Lương] ${luong.toLocaleString()}đ`;
+}
+
+// Trong thực tế, bạn sẽ import với alias:
+// import { format as formatNhanVien } from './employee';
+// import { format as formatLuong } from './salary';
+
+// Giờ 2 hàm có tên khác nhau — không conflict!
+const nv = { ten: "Minh", phongBan: "Engineering" };
+const luong: number = 15_000_000;
+
+console.log(formatNhanVien(nv));
+console.log(formatLuong(luong));
+
+// Export cũng có thể đổi tên:
+// export { tinhLuongThang as calculateMonthlySalary };
+// Hữu ích khi muốn tên tiếng Anh cho module public
+const calculateSalary = (base: number, rate: number): number => base * rate;
+console.log("Export alias:", calculateSalary(10_000_000, 1.5));</code></pre>
+
+<div class="challenge" data-expected="[NV] Lan - Marketing&#10;[Lương] 12,000,000đ">
+  <div class="challenge-prompt">Dùng 2 hàm format đã cho: <code>formatNhanVien</code> cho nhân viên và <code>formatLuong</code> cho lương 12000000:</div>
+  <pre><code>function formatNhanVien(nv: { ten: string; phongBan: string }): string {
+  return `[NV] ${nv.ten} - ${nv.phongBan}`;
+}
+function formatLuong(luong: number): string {
+  return `[Lương] ${luong.toLocaleString()}đ`;
+}
+
+// Trong thực tế:
+// import { format as formatNhanVien } from './employee';
+// import { format as formatLuong } from './salary';
+
+const nv = { ten: ___, phongBan: ___ };
+console.log(formatNhanVien(___));
+console.log(formatLuong(___));</code></pre>
+</div>
+
+<h3>6. Cấu trúc project Playwright thực tế</h3>
+<p>Trong dự án Playwright, code được tổ chức thành nhiều thư mục, mỗi thư mục chứa một loại file. Hãy xem cấu trúc thực tế và mô phỏng nó:</p>
+<pre><code>// Cấu trúc thư mục project Playwright:
+// project/
+// ├── pages/                    ← Page Object Model
+// │   ├── login.page.ts         → export class LoginPage { }
+// │   ├── home.page.ts          → export class HomePage { }
+// │   └── index.ts              → re-export tất cả pages
+// ├── tests/
+// │   ├── login.spec.ts         → import { LoginPage } from '../pages'
+// │   └── search.spec.ts        → import { HomePage } from '../pages'
+// ├── utils/
+// │   ├── auth.helper.ts        → export function login() { }
+// │   └── data.helper.ts        → export function generateUser() { }
+// └── playwright.config.ts
+
+// ===== MÔ PHỎNG: pages/login.page.ts =====
+class LoginPage {
+  url: string = "/login";
+
+  nhapUsername(username: string): string {
+    return `Nhập username: ${username} tại ${this.url}`;
+  }
+
+  nhapPassword(password: string): string {
+    return `Nhập password: ${"*".repeat(password.length)}`;
+  }
+
+  clickDangNhap(): string {
+    return "Click nút Đăng nhập";
+  }
+}
+
+// ===== MÔ PHỎNG: pages/home.page.ts =====
+class HomePage {
+  layTieuDe(): string { return "Trang chủ - Quản lý nhân viên"; }
+  layTenUser(): string { return "Xin chào, admin!"; }
+}
+
+// ===== MÔ PHỎNG: utils/data.helper.ts =====
+function taoUserTest(): { username: string; password: string } {
+  return { username: "admin", password: "P@ssw0rd" };
+}
+
+// ===== MÔ PHỎNG: tests/login.spec.ts =====
+// import { LoginPage } from '../pages';
+// import { HomePage } from '../pages';
+// import { taoUserTest } from '../utils/data.helper';
+
+const loginPage = new LoginPage();
+const homePage = new HomePage();
+const user = taoUserTest();
+
+console.log("=== Test đăng nhập ===");
+console.log(loginPage.nhapUsername(user.username));
+console.log(loginPage.nhapPassword(user.password));
+console.log(loginPage.clickDangNhap());
+console.log("Kết quả:", homePage.layTieuDe());
+console.log("Chào:", homePage.layTenUser());</code></pre>
+<p><strong>Re-export</strong> qua file <code>index.ts</code> giúp import gọn hơn:</p>
+<pre><code>// ===== pages/index.ts — Re-export =====
+// export { LoginPage } from './login.page';
+// export { HomePage } from './home.page';
+
+// Nhờ re-export, thay vì:
+// import { LoginPage } from '../pages/login.page';
+// import { HomePage } from '../pages/home.page';
+
+// Bạn chỉ cần:
+// import { LoginPage, HomePage } from '../pages';
+// Gọn hơn nhiều!
+
+// Mô phỏng re-export qua object
+const Pages = {
+  LoginPage: LoginPage,
+  HomePage: HomePage
+};
+
+console.log("\n=== Re-export qua index.ts ===");
+const lp = new Pages.LoginPage();
+console.log("URL:", lp.url);
+const hp = new Pages.HomePage();
+console.log("Tiêu đề:", hp.layTieuDe());</code></pre>
+
+<div class="challenge" data-expected="URL: /login&#10;Nhập: admin&#10;Tiêu đề: Trang chủ">
+  <div class="challenge-prompt">Tạo <code>LoginPage</code> với property <code>url = "/login"</code> và method <code>nhapUser(user)</code> return "Nhập: " + user. Tạo <code>HomePage</code> với method <code>tieuDe()</code> return "Trang chủ":</div>
+  <pre><code>class LoginPage {
+  url: string = "___";
+  nhapUser(user: string): string {
+    return "Nhập: " + ___;
+  }
+}
+
+class HomePage {
+  tieuDe(): string {
+    return "___";
+  }
+}
+
+const lp = new LoginPage();
+const hp = new HomePage();
+console.log("URL:", lp.___);
+console.log(lp.nhapUser("admin"));
+console.log("Tiêu đề:", hp.___);</code></pre>
+</div>
+
+<h3>Tổng hợp kiến thức</h3>
+<table>
+  <tr><th>Khái niệm</th><th>Cú pháp thực tế</th><th>Ví dụ</th></tr>
+  <tr><td>Named export</td><td><code>export function tên() { }</code></td><td><code>export function tinhLuong() { }</code></td></tr>
+  <tr><td>Default export</td><td><code>export default class Tên { }</code></td><td><code>export default class LoginPage { }</code></td></tr>
+  <tr><td>Named import</td><td><code>import { tên } from './file'</code></td><td><code>import { tinhLuong } from './salary'</code></td></tr>
+  <tr><td>Default import</td><td><code>import Tên from './file'</code></td><td><code>import LoginPage from './pages/login'</code></td></tr>
+  <tr><td>Import tất cả</td><td><code>import * as Tên from './file'</code></td><td><code>import * as Utils from './utils'</code></td></tr>
+  <tr><td>Đổi tên (alias)</td><td><code>import { a as b } from './file'</code></td><td><code>import { format as formatNV }</code></td></tr>
+  <tr><td>Re-export</td><td><code>export { X } from './file'</code></td><td><code>export { LoginPage } from './login'</code></td></tr>
+  <tr><td>Cấu trúc project</td><td>pages/ tests/ utils/</td><td>Page Object Model cho Playwright</td></tr>
+</table>

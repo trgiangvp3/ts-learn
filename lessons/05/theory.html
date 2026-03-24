@@ -1,131 +1,307 @@
-<h3>1. Array (Mảng) là gì?</h3>
-<p>Array là một <strong>danh sách có thứ tự</strong> chứa nhiều giá trị. Hãy tưởng tượng array giống như một <strong>dãy ngăn tủ được đánh số</strong> từ 0. Mỗi ngăn chứa một giá trị, và bạn có thể truy cập bất kỳ ngăn nào bằng số thứ tự (index) của nó.</p>
-<pre><code>// Khai báo array
-const diemSo: number[] = [8, 6.5, 9, 7, 10];
-console.log("Điểm số:", diemSo); // [8, 6.5, 9, 7, 10]
+<h3>1. Tại sao cần mảng?</h3>
+<p>Ở bài trước, bạn đã xây hệ thống xếp loại cho <strong>một</strong> sinh viên. Giờ trường yêu cầu quản lý điểm thi của <strong>cả lớp 30 sinh viên</strong>. Không lẽ tạo 30 biến riêng lẻ?</p>
+<pre><code>// Cách TỆ — không ai làm thế này!
+const diemSV1: number = 8;
+const diemSV2: number = 6.5;
+const diemSV3: number = 9;
+// ... đến diemSV30?? Không thể quản lý nổi!
+console.log("Tạo 30 biến riêng lẻ là không thực tế!");
 
-const tenHocSinh: string[] = ["An", "Bình", "Cường"];
-console.log("Tên học sinh:", tenHocSinh); // ["An", "Bình", "Cường"]
+// Cách ĐÚNG — dùng mảng (Array)
+const diemLop: number[] = [8, 6.5, 9, 7, 10, 4, 5.5, 8.5, 3, 7.5];
+console.log("Điểm cả lớp:", diemLop);
+console.log("Sĩ số:", diemLop.length, "sinh viên");</code></pre>
+<p>Mảng (<code>Array</code>) là một <strong>danh sách có thứ tự</strong> chứa nhiều giá trị cùng kiểu. Mỗi phần tử được đánh số từ <code>0</code> (gọi là <strong>index</strong>).</p>
 
-const ketQua: boolean[] = [true, false, true];
-console.log("Kết quả:", ketQua); // [true, false, true]</code></pre>
-<p><strong>Lưu ý:</strong> Index (chỉ số) bắt đầu từ <code>0</code>, không phải <code>1</code>. Phần tử đầu tiên có index là 0, phần tử thứ hai có index là 1, v.v.</p>
+<div class="challenge" data-expected="5">
+  <div class="challenge-prompt">Tạo mảng chứa 5 điểm số bất kỳ, rồi in ra số lượng phần tử:</div>
+  <pre><code>const diemThi: number[] = [7, 8, 5, 9, 6];
+console.log(diemThi.___);  // In ra số lượng phần tử</code></pre>
+</div>
 
-<h3>2. Tạo và truy cập Array</h3>
-<pre><code>const monAn: string[] = ["Phở", "Bún bò", "Cơm tấm", "Bánh mì"];
+<h3>2. Tạo và truy cập mảng</h3>
+<p>Bạn đã có danh sách điểm. Tiếp theo, cần lấy điểm của từng sinh viên cụ thể — dùng <strong>index</strong> (bắt đầu từ 0).</p>
+<pre><code>const diemLop: number[] = [8, 6.5, 9, 7, 10];
 
-// Truy cập phần tử bằng index
-console.log(monAn[0]); // "Phở" (phần tử đầu tiên)
-console.log(monAn[2]); // "Cơm tấm" (phần tử thứ 3)
+// Truy cập bằng index
+console.log("SV đầu tiên (index 0):", diemLop[0]);   // 8
+console.log("SV thứ 3 (index 2):", diemLop[2]);      // 9
+console.log("SV cuối cùng:", diemLop[diemLop.length - 1]); // 10
 
-// Thay đổi giá trị
-monAn[1] = "Bún chả";
-console.log(monAn[1]); // "Bún chả"
+// Thay đổi điểm SV (chấm lại bài)
+diemLop[1] = 7;
+console.log("SV thứ 2 sau chấm lại:", diemLop[1]);   // 7</code></pre>
+<p><strong>Lưu ý:</strong> Index bắt đầu từ <code>0</code>, không phải <code>1</code>. Phần tử đầu tiên là <code>[0]</code>, phần tử cuối là <code>[length - 1]</code>.</p>
 
-// Lấy số phần tử
-console.log(monAn.length); // 4</code></pre>
+<div class="challenge" data-expected="9&#10;7">
+  <div class="challenge-prompt">Lấy điểm của sinh viên <strong>đầu tiên</strong> và <strong>cuối cùng</strong> trong mảng:</div>
+  <pre><code>const diem: number[] = [9, 5, 8, 6, 7];
 
-<h3>3. Các phương thức Array thường dùng</h3>
-<ul>
-<li><code>push()</code> — Thêm phần tử vào <strong>cuối</strong> mảng
-<pre><code>const ds: string[] = ["A", "B"];
-ds.push("C");
-console.log("Sau push:", ds); // ["A", "B", "C"]</code></pre></li>
-<li><code>pop()</code> — Xóa phần tử <strong>cuối</strong> mảng và trả về giá trị đó
-<pre><code>const ds: string[] = ["A", "B", "C"];
-const cuoi = ds.pop();
-console.log("Phần tử bị xóa:", cuoi); // "C"
-console.log("Mảng sau pop:", ds); // ["A", "B"]</code></pre></li>
-<li><code>unshift()</code> — Thêm phần tử vào <strong>đầu</strong> mảng
-<pre><code>const ds: string[] = ["A", "B"];
-ds.unshift("Z");
-console.log("Sau unshift:", ds); // ["Z", "A", "B"]</code></pre></li>
-<li><code>shift()</code> — Xóa phần tử <strong>đầu</strong> mảng
-<pre><code>const ds: string[] = ["Z", "A", "B"];
-const dau = ds.shift();
-console.log("Phần tử bị xóa:", dau); // "Z"
-console.log("Mảng sau shift:", ds); // ["A", "B"]</code></pre></li>
-<li><code>includes()</code> — Kiểm tra phần tử có tồn tại không (trả về true/false)
-<pre><code>const soArr: number[] = [1, 2, 3];
-console.log("Có chứa 2?", soArr.includes(2)); // true
-console.log("Có chứa 5?", soArr.includes(5)); // false</code></pre></li>
-<li><code>indexOf()</code> — Tìm vị trí (index) của phần tử. Trả về -1 nếu không tìm thấy
-<pre><code>const chuArr: string[] = ["a", "b", "c"];
-console.log("Vị trí của 'b':", chuArr.indexOf("b")); // 1
-console.log("Vị trí của 'd':", chuArr.indexOf("d")); // -1 (không tìm thấy)</code></pre></li>
-<li><code>join()</code> — Nối tất cả phần tử thành một chuỗi
-<pre><code>const tuArr: string[] = ["Xin", "chào", "bạn"];
-console.log("Nối chuỗi:", tuArr.join(" ")); // "Xin chào bạn"</code></pre></li>
-<li><code>slice()</code> — Cắt ra một phần của mảng (không thay đổi mảng gốc)
-<pre><code>const soArr: number[] = [1, 2, 3, 4, 5];
-console.log("Cắt từ vị trí 1 đến 3:", soArr.slice(1, 3)); // [2, 3]
-console.log("Mảng gốc không đổi:", soArr); // [1, 2, 3, 4, 5]</code></pre></li>
-</ul>
+console.log(diem[___]);              // Điểm SV đầu tiên: 9
+console.log(diem[diem.length - ___]); // Điểm SV cuối cùng: 7</code></pre>
+</div>
 
-<h3>4. Vòng lặp for — Lặp lại công việc</h3>
-<p>Vòng lặp <code>for</code> dùng khi bạn muốn lặp lại một công việc nhiều lần. Cấu trúc gồm 3 phần: <strong>khởi tạo</strong>, <strong>điều kiện</strong>, và <strong>bước nhảy</strong>.</p>
-<pre><code>// for (khởi_tạo; điều_kiện; bước_nhảy)
-for (let i = 0; i < 5; i++) {
-  console.log(`Lần lặp thứ ${i}`);
+<h3>3. Thêm và xóa phần tử</h3>
+<p>Giữa kỳ, có sinh viên mới chuyển đến và sinh viên cũ chuyển đi. Bạn cần <strong>thêm</strong> và <strong>xóa</strong> phần tử trong mảng.</p>
+<pre><code>const diemLop: number[] = [8, 6.5, 9];
+console.log("Ban đầu:", diemLop);
+
+// push — Thêm SV mới vào CUỐI danh sách
+diemLop.push(7.5);
+console.log("Sau push(7.5):", diemLop);  // [8, 6.5, 9, 7.5]
+
+// pop — SV cuối chuyển trường, xóa khỏi danh sách
+const svRoi = diemLop.pop();
+console.log("SV rời đi, điểm:", svRoi);  // 7.5
+console.log("Sau pop:", diemLop);         // [8, 6.5, 9]
+
+// unshift — Thêm SV mới vào ĐẦU danh sách
+diemLop.unshift(10);
+console.log("Sau unshift(10):", diemLop); // [10, 8, 6.5, 9]
+
+// shift — Xóa SV ĐẦU danh sách
+const svDau = diemLop.shift();
+console.log("SV đầu rời đi, điểm:", svDau); // 10
+console.log("Sau shift:", diemLop);           // [8, 6.5, 9]</code></pre>
+
+<div class="challenge" data-expected="4&#10;3">
+  <div class="challenge-prompt">Thêm điểm 5 vào cuối mảng, in ra độ dài mới, rồi xóa phần tử cuối:</div>
+  <pre><code>const diem: number[] = [8, 7, 6];
+
+diem.___(5);
+console.log(diem.length);  // 4
+
+diem.___();
+console.log(diem.length);  // 3</code></pre>
+</div>
+
+<h3>4. Các phương thức hữu ích</h3>
+<p>Tiếp theo, bạn cần kiểm tra xem một sinh viên có trong danh sách không, tìm vị trí, ghép tên, cắt danh sách con.</p>
+<pre><code>const diemLop: number[] = [8, 6.5, 9, 7, 10];
+
+// includes — Kiểm tra điểm 9 có trong danh sách không
+console.log("Có điểm 9?", diemLop.includes(9));    // true
+console.log("Có điểm 4?", diemLop.includes(4));    // false
+
+// indexOf — Tìm vị trí của điểm 7
+console.log("Vị trí điểm 7:", diemLop.indexOf(7));   // 3
+console.log("Vị trí điểm 4:", diemLop.indexOf(4));   // -1 (không tìm thấy)</code></pre>
+<pre><code>// join — Ghép thành chuỗi để hiển thị
+const tenSV: string[] = ["An", "Bình", "Cường"];
+console.log("Danh sách:", tenSV.join(", "));  // "An, Bình, Cường"
+console.log("Ghép liền:", tenSV.join("-"));   // "An-Bình-Cường"</code></pre>
+<pre><code>// slice — Cắt ra top 3 SV (không thay đổi mảng gốc)
+const diemLop: number[] = [10, 9, 8.5, 7, 6.5, 5];
+const top3: number[] = diemLop.slice(0, 3);
+console.log("Top 3:", top3);                // [10, 9, 8.5]
+console.log("Mảng gốc vẫn nguyên:", diemLop); // [10, 9, 8.5, 7, 6.5, 5]</code></pre>
+
+<div class="challenge" data-expected="true&#10;1">
+  <div class="challenge-prompt">Kiểm tra xem điểm 7.5 có trong mảng không, và tìm vị trí của nó:</div>
+  <pre><code>const diem: number[] = [8, 7.5, 9, 6];
+
+console.log(diem.___(7.5));    // true
+console.log(diem.___(7.5));    // 1</code></pre>
+</div>
+
+<h3>5. Vòng lặp for — Duyệt in điểm từng sinh viên</h3>
+<p>Giờ bạn cần in bảng điểm cho <strong>tất cả</strong> sinh viên. Không thể viết <code>console.log</code> 30 lần — dùng vòng lặp <code>for</code>.</p>
+<pre><code>const diemLop: number[] = [8, 6.5, 9, 7, 10];
+
+// for (khởi_tạo; điều_kiện; bước_nhảy)
+for (let i = 0; i < diemLop.length; i++) {
+  console.log(`SV ${i + 1}: ${diemLop[i]} điểm`);
 }
-// In ra: Lần lặp thứ 0, 1, 2, 3, 4</code></pre>
+// SV 1: 8 điểm
+// SV 2: 6.5 điểm
+// SV 3: 9 điểm
+// SV 4: 7 điểm
+// SV 5: 10 điểm</code></pre>
 <p><strong>Giải thích:</strong></p>
 <ul>
-<li><code>let i = 0</code> — Bắt đầu từ 0</li>
-<li><code>i &lt; 5</code> — Lặp khi i còn nhỏ hơn 5</li>
+<li><code>let i = 0</code> — Bắt đầu từ index 0 (SV đầu tiên)</li>
+<li><code>i &lt; diemLop.length</code> — Lặp khi i còn nhỏ hơn số phần tử</li>
 <li><code>i++</code> — Sau mỗi lần lặp, tăng i lên 1</li>
 </ul>
 
-<h3>5. Duyệt mảng bằng for</h3>
-<pre><code>const danhSach: string[] = ["Phở", "Bún", "Cơm"];
-
-for (let i = 0; i < danhSach.length; i++) {
-  console.log(`${i + 1}. ${danhSach[i]}`);
-}
-// 1. Phở
-// 2. Bún
-// 3. Cơm</code></pre>
-
-<h3>6. for...of — Duyệt mảng đơn giản hơn</h3>
-<p>Khi bạn không cần biết index, dùng <code>for...of</code> cho gọn:</p>
-<pre><code>const mauSac: string[] = ["Đỏ", "Xanh", "Vàng"];
-
-for (const mau of mauSac) {
-  console.log(`Màu: ${mau}`);
-}
-// Màu: Đỏ
-// Màu: Xanh
-// Màu: Vàng</code></pre>
-
-<h3>7. forEach — Duyệt mảng kiểu hàm</h3>
-<p><code>forEach</code> là một phương thức của array, nhận vào một hàm callback và gọi hàm đó cho từng phần tử:</p>
-<pre><code>const so: number[] = [10, 20, 30];
-
-so.forEach((giaTri, viTri) => {
-  console.log(`Vị trí ${viTri}: ${giaTri}`);
-});
-// Vị trí 0: 10
-// Vị trí 1: 20
-// Vị trí 2: 30</code></pre>
-
-<h3>8. map và filter — Biến đổi và lọc mảng</h3>
-<p><code>map()</code> tạo mảng mới bằng cách biến đổi từng phần tử:</p>
-<pre><code>const giaGoc: number[] = [100, 200, 300];
-console.log("Giá gốc:", giaGoc); // [100, 200, 300]
-
-const giaSauThue: number[] = giaGoc.map(g => g * 1.1);
-console.log("Giá sau thuế (x1.1):", giaSauThue); // [110, 220, 330]</code></pre>
-<p><code>filter()</code> tạo mảng mới chỉ chứa các phần tử thỏa điều kiện:</p>
-<pre><code>const diem: number[] = [4, 7, 3, 9, 6, 8];
-console.log("Tất cả điểm:", diem); // [4, 7, 3, 9, 6, 8]
-
-const diemDat: number[] = diem.filter(d => d >= 5);
-console.log("Điểm đạt (>= 5):", diemDat); // [7, 9, 6, 8]</code></pre>
-
-<h3>9. while loop</h3>
-<p>Vòng lặp <code>while</code> lặp khi điều kiện còn đúng. Dùng khi không biết trước số lần lặp:</p>
-<pre><code>let dem: number = 1;
-while (dem <= 3) {
-  console.log(`Đếm: ${dem}`);
-  dem++;
+<div class="challenge" data-expected="Lần 1&#10;Lần 2&#10;Lần 3&#10;Lần 4&#10;Lần 5">
+  <div class="challenge-prompt">Viết vòng lặp <code>for</code> in ra "Lần 1" đến "Lần 5":</div>
+  <pre><code>for (let i = ___; i < ___; i++) {
+  console.log(`Lần ${i + 1}`);
 }</code></pre>
+</div>
+
+<h3>6. Vòng lặp while — Lặp khi chưa biết trước số lần</h3>
+<p>Vấn đề mới: bạn cần kiểm tra điểm từng SV cho đến khi tìm thấy SV <strong>đầu tiên bị rớt</strong> (điểm dưới 5). Không biết trước sẽ duyệt bao nhiêu SV — dùng <code>while</code>.</p>
+<pre><code>const diemLop: number[] = [8, 7, 9, 4, 6, 3];
+let i: number = 0;
+
+while (i < diemLop.length && diemLop[i] >= 5) {
+  console.log(`SV ${i + 1}: ${diemLop[i]} điểm — Đậu`);
+  i++;
+}
+console.log(`Dừng tại SV ${i + 1}: ${diemLop[i]} điểm — Rớt!`);
+// SV 1: 8 điểm — Đậu
+// SV 2: 7 điểm — Đậu
+// SV 3: 9 điểm — Đậu
+// Dừng tại SV 4: 4 điểm — Rớt!</code></pre>
+<p><strong>Cú pháp:</strong> <code>while (điều_kiện) { ... }</code> — lặp khi điều kiện còn <code>true</code>. Khi điều kiện thành <code>false</code>, vòng lặp dừng.</p>
+<pre><code>// Đếm ngược điểm
+let dem: number = 3;
+while (dem > 0) {
+  console.log(`Đếm: ${dem}`);
+  dem--;
+}
+console.log("Hết!");
+// Đếm: 3
+// Đếm: 2
+// Đếm: 1
+// Hết!</code></pre>
+
+<div class="challenge" data-expected="Đếm: 1&#10;Đếm: 2&#10;Đếm: 3">
+  <div class="challenge-prompt">Viết vòng lặp <code>while</code> đếm từ 1 đến 3:</div>
+  <pre><code>let so: number = 1;
+
+while (so ___ 3) {
+  console.log(`Đếm: ${so}`);
+  so___;
+}</code></pre>
+</div>
+
+<h3>7. for...of — Cách duyệt đơn giản hơn</h3>
+<p>Khi bạn chỉ cần giá trị mà <strong>không cần index</strong>, dùng <code>for...of</code> cho gọn hơn.</p>
+<pre><code>const diemLop: number[] = [8, 6.5, 9, 7, 10];
+
+// Thay vì for (let i = 0; i < diemLop.length; i++)...
+for (const diem of diemLop) {
+  console.log(`Điểm: ${diem}`);
+}
+// Điểm: 8
+// Điểm: 6.5
+// Điểm: 9
+// Điểm: 7
+// Điểm: 10</code></pre>
+
+<div class="challenge" data-expected-contains="An">
+  <div class="challenge-prompt">Dùng <code>for...of</code> để in tên từng sinh viên:</div>
+  <pre><code>const tenSV: string[] = ["An", "Bình", "Cường"];
+
+for (const ___ of ___) {
+  console.log(`Tên: ${ten}`);
+}</code></pre>
+</div>
+
+<h3>8. map và filter — Lọc sinh viên đậu, tính điểm cộng</h3>
+<p>Cuối kỳ, bạn cần: (1) <strong>lọc ra</strong> danh sách SV đậu, (2) <strong>cộng thêm</strong> 0.5 điểm khuyến khích cho mỗi SV.</p>
+
+<p><strong><code>filter()</code></strong> — Tạo mảng mới chỉ chứa phần tử thỏa điều kiện:</p>
+<pre><code>const diemLop: number[] = [4, 7, 3, 9, 6, 8, 2, 5];
+
+const svDau: number[] = diemLop.filter(d => d >= 5);
+console.log("SV đậu:", svDau);          // [7, 9, 6, 8, 5]
+console.log("Số SV đậu:", svDau.length); // 5
+
+const svRot: number[] = diemLop.filter(d => d < 5);
+console.log("SV rớt:", svRot);          // [4, 3, 2]</code></pre>
+
+<p><strong><code>map()</code></strong> — Tạo mảng mới bằng cách biến đổi từng phần tử:</p>
+<pre><code>const diemLop: number[] = [7, 8, 6, 9];
+
+// Cộng 0.5 điểm khuyến khích cho mỗi SV
+const diemCong: number[] = diemLop.map(d => d + 0.5);
+console.log("Điểm gốc:", diemLop);    // [7, 8, 6, 9]
+console.log("Sau cộng 0.5:", diemCong); // [7.5, 8.5, 6.5, 9.5]</code></pre>
+
+<p><strong>Kết hợp filter + map:</strong></p>
+<pre><code>const diemLop: number[] = [4, 7, 3, 9, 6];
+
+// Lọc SV đậu, rồi cộng 0.5 điểm
+const diemDauCong: number[] = diemLop
+  .filter(d => d >= 5)
+  .map(d => d + 0.5);
+console.log("SV đậu sau cộng điểm:", diemDauCong); // [7.5, 9.5, 6.5]</code></pre>
+
+<div class="challenge" data-expected="3&#10;16,18,20">
+  <div class="challenge-prompt">Từ mảng điểm, lọc ra SV có điểm >= 7, rồi nhân đôi điểm của họ:</div>
+  <pre><code>const diem: number[] = [4, 8, 6, 9, 10];
+
+const gioi: number[] = diem.___(d => d >= 7);
+console.log(gioi.length);  // 3
+
+const nhanDoi: number[] = gioi.___(d => d * 2);
+console.log(nhanDoi.join(","));  // 16,18,20</code></pre>
+</div>
+
+<h3>Tổng hợp kiến thức</h3>
+<table>
+  <tr>
+    <th>Khái niệm</th>
+    <th>Cú pháp</th>
+    <th>Ý nghĩa</th>
+  </tr>
+  <tr>
+    <td>Khai báo mảng</td>
+    <td><code>const arr: number[] = [1, 2, 3]</code></td>
+    <td>Danh sách có thứ tự, index từ 0</td>
+  </tr>
+  <tr>
+    <td>Truy cập</td>
+    <td><code>arr[0]</code>, <code>arr[arr.length - 1]</code></td>
+    <td>Phần tử đầu, phần tử cuối</td>
+  </tr>
+  <tr>
+    <td><code>push</code> / <code>pop</code></td>
+    <td><code>arr.push(x)</code>, <code>arr.pop()</code></td>
+    <td>Thêm/xóa cuối mảng</td>
+  </tr>
+  <tr>
+    <td><code>unshift</code> / <code>shift</code></td>
+    <td><code>arr.unshift(x)</code>, <code>arr.shift()</code></td>
+    <td>Thêm/xóa đầu mảng</td>
+  </tr>
+  <tr>
+    <td><code>includes</code></td>
+    <td><code>arr.includes(x)</code></td>
+    <td>Kiểm tra có tồn tại không (true/false)</td>
+  </tr>
+  <tr>
+    <td><code>indexOf</code></td>
+    <td><code>arr.indexOf(x)</code></td>
+    <td>Tìm vị trí, trả -1 nếu không có</td>
+  </tr>
+  <tr>
+    <td><code>join</code></td>
+    <td><code>arr.join(", ")</code></td>
+    <td>Ghép thành chuỗi</td>
+  </tr>
+  <tr>
+    <td><code>slice</code></td>
+    <td><code>arr.slice(0, 3)</code></td>
+    <td>Cắt mảng con (không đổi gốc)</td>
+  </tr>
+  <tr>
+    <td><code>for</code></td>
+    <td><code>for (let i = 0; i &lt; arr.length; i++)</code></td>
+    <td>Lặp theo index</td>
+  </tr>
+  <tr>
+    <td><code>while</code></td>
+    <td><code>while (điều_kiện) { ... }</code></td>
+    <td>Lặp khi điều kiện còn đúng</td>
+  </tr>
+  <tr>
+    <td><code>for...of</code></td>
+    <td><code>for (const x of arr)</code></td>
+    <td>Duyệt giá trị, không cần index</td>
+  </tr>
+  <tr>
+    <td><code>filter</code></td>
+    <td><code>arr.filter(x =&gt; điều_kiện)</code></td>
+    <td>Lọc phần tử thỏa điều kiện</td>
+  </tr>
+  <tr>
+    <td><code>map</code></td>
+    <td><code>arr.map(x =&gt; biến_đổi)</code></td>
+    <td>Biến đổi từng phần tử</td>
+  </tr>
+</table>

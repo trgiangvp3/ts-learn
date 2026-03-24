@@ -1,109 +1,241 @@
-<h3>1. Câu lệnh if — Ra quyết định trong chương trình</h3>
-<p>Trong cuộc sống, chúng ta luôn phải đưa ra quyết định: <em>"Nếu trời mưa thì mang ô, không thì đi bình thường"</em>. Trong lập trình, câu lệnh <code>if</code> giúp chương trình <strong>ra quyết định</strong> dựa trên một điều kiện.</p>
-<pre><code>// Ví dụ cơ bản về if
-const traSua: boolean = true;
-if (traSua) {
-  console.log("Bạn thích trà sữa!"); // Code chạy khi điều kiện ĐÚNG (true)
+<h3>1. Toán tử so sánh — So sánh điểm số</h3>
+<p>Bạn đang xây <strong>hệ thống xếp loại học lực</strong> cho trường. Việc đầu tiên cần làm là biết cách <strong>so sánh điểm số</strong>. TypeScript cung cấp các toán tử so sánh — kết quả luôn là <code>true</code> hoặc <code>false</code>.</p>
+<pre><code>// Hệ thống xếp loại: bước 1 — so sánh điểm
+const diemToan: number = 8.5;
+const diemVan: number = 6;
+const diemDat: number = 5;
+
+console.log(diemToan > diemVan);      // true  (8.5 > 6)
+console.log(diemVan < diemDat);       // false (6 < 5 là sai)
+console.log(diemToan >= 8);           // true  (8.5 >= 8)
+console.log(diemVan <= 6);            // true  (6 <= 6)
+console.log(diemToan === 8.5);        // true  (bằng chính xác)
+console.log(diemToan !== diemVan);    // true  (khác nhau)</code></pre>
+<p><strong>Lưu ý quan trọng:</strong> Luôn dùng <code>===</code> (bằng chặt) thay vì <code>==</code>. Toán tử <code>==</code> không so sánh kiểu dữ liệu nên dễ gây bug. Ví dụ: <code>0 == ""</code> là <code>true</code> (sai logic!), nhưng <code>0 === ""</code> là <code>false</code> (đúng!).</p>
+<pre><code>// Minh họa === vs ==
+console.log(5 === 5);     // true — cùng giá trị, cùng kiểu
+console.log(5 === "5");   // false — khác kiểu (number vs string)
+console.log(5 !== 3);     // true — khác giá trị</code></pre>
+
+<div class="challenge" data-expected="true&#10;false&#10;true">
+  <div class="challenge-prompt">Sinh viên An có điểm 7. Hãy điền toán tử so sánh đúng vào chỗ <code>___</code>:</div>
+  <pre><code>const diemAn: number = 7;
+
+console.log(diemAn ___ 5);   // true  (7 lớn hơn 5)
+console.log(diemAn ___ 10);  // false (7 không lớn hơn 10)
+console.log(diemAn ___ 7);   // true  (7 bằng chính xác 7)</code></pre>
+</div>
+
+<h3>2. Câu lệnh if — Ra quyết định đầu tiên</h3>
+<p>Giờ bạn đã biết so sánh điểm, bước tiếp theo là <strong>ra quyết định</strong> dựa trên kết quả so sánh. Nếu điểm từ 5 trở lên thì sinh viên đậu — đây là lúc dùng <code>if</code>.</p>
+<pre><code>// Hệ thống xếp loại: bước 2 — ra quyết định
+const diemSV: number = 7;
+
+if (diemSV >= 5) {
+  console.log("Sinh viên ĐẬU");
 }
-// Kết quả: Bạn thích trà sữa!</code></pre>
-<p>Điều kiện bên trong <code>(...)</code> phải trả về giá trị <code>true</code> hoặc <code>false</code>. Nếu là <code>true</code>, code bên trong <code>{...}</code> sẽ được thực thi. Nếu là <code>false</code>, chương trình bỏ qua khối code đó.</p>
+// Kết quả: Sinh viên ĐẬU (vì 7 >= 5 là true)</code></pre>
+<p>Điều kiện trong <code>(...)</code> phải trả về <code>true</code> hoặc <code>false</code>. Nếu <code>true</code>, code trong <code>{...}</code> được chạy. Nếu <code>false</code>, chương trình bỏ qua.</p>
+<pre><code>const diemSV2: number = 3;
 
-<h3>2. if...else — Hai lựa chọn</h3>
-<p>Khi bạn muốn làm một việc nếu điều kiện đúng, và làm việc khác nếu điều kiện sai, dùng <code>if...else</code>.</p>
-<pre><code>const tuoi: number = 20;
-console.log("Tuổi:", tuoi); // 20
+if (diemSV2 >= 5) {
+  console.log("Dòng này KHÔNG được in ra");
+}
+console.log("Chương trình tiếp tục chạy bình thường");
+// Kết quả: Chương trình tiếp tục chạy bình thường</code></pre>
 
-if (tuoi >= 18) {
-  console.log("Bạn đủ tuổi bầu cử"); // Điều kiện đúng nên in ra dòng này
+<div class="challenge" data-expected="Chúc mừng! Bạn đạt điểm giỏi">
+  <div class="challenge-prompt">Điền điều kiện vào <code>___</code> để in ra thông báo khi điểm từ 8 trở lên:</div>
+  <pre><code>const diem: number = 9;
+
+if (___) {
+  console.log("Chúc mừng! Bạn đạt điểm giỏi");
+}</code></pre>
+</div>
+
+<h3>3. if...else — Đậu hoặc Rớt</h3>
+<p>Vấn đề mới: hệ thống cần thông báo cho <strong>cả trường hợp rớt</strong>, không chỉ đậu. Dùng <code>else</code> để xử lý khi điều kiện <strong>sai</strong>.</p>
+<pre><code>// Hệ thống xếp loại: bước 3 — đậu hoặc rớt
+const diemSV: number = 4;
+
+if (diemSV >= 5) {
+  console.log("Kết quả: ĐẬU");
 } else {
-  console.log("Bạn chưa đủ tuổi bầu cử");
+  console.log("Kết quả: RỚT");
 }
-// Kết quả: Bạn đủ tuổi bầu cử</code></pre>
+// Kết quả: Kết quả: RỚT (vì 4 < 5)</code></pre>
 
-<h3>3. if...else if...else — Nhiều lựa chọn</h3>
-<p>Khi có nhiều hơn 2 trường hợp, dùng <code>else if</code> để kiểm tra thêm các điều kiện khác.</p>
-<pre><code>const diem: number = 7.5;
-console.log("Điểm số:", diem); // 7.5
+<div class="challenge" data-expected="Kết quả: ĐẬU">
+  <div class="challenge-prompt">Sinh viên có điểm 6.5. Hoàn thành code để in đúng kết quả:</div>
+  <pre><code>const diem: number = 6.5;
+
+if (diem ___ 5) {
+  console.log("Kết quả: ĐẬU");
+} else {
+  console.log("Kết quả: RỚT");
+}</code></pre>
+</div>
+
+<h3>4. if...else if...else — Xếp loại A/B/C/D/F</h3>
+<p>Tiếp theo, trường yêu cầu xếp loại chi tiết hơn: <strong>A</strong> (>= 9), <strong>B</strong> (>= 7), <strong>C</strong> (>= 5), <strong>D</strong> (>= 4), <strong>F</strong> (dưới 4). Dùng <code>else if</code> khi có nhiều trường hợp.</p>
+<pre><code>// Hệ thống xếp loại: bước 4 — xếp loại chi tiết
+const diemSV: number = 7.5;
+
+if (diemSV >= 9) {
+  console.log("Xếp loại: A");
+} else if (diemSV >= 7) {
+  console.log("Xếp loại: B");
+} else if (diemSV >= 5) {
+  console.log("Xếp loại: C");
+} else if (diemSV >= 4) {
+  console.log("Xếp loại: D");
+} else {
+  console.log("Xếp loại: F");
+}
+// Kết quả: Xếp loại: B (vì 7.5 >= 7, kiểm tra từ trên xuống)</code></pre>
+<p><strong>Lưu ý quan trọng:</strong> Các điều kiện được kiểm tra <strong>từ trên xuống dưới</strong>. Khi một điều kiện đúng, tất cả <code>else if</code> phía dưới bị bỏ qua. Vì vậy hãy đặt điều kiện <strong>chặt nhất lên trên</strong>.</p>
+
+<div class="challenge" data-expected="Xếp loại: C">
+  <div class="challenge-prompt">Sinh viên có điểm 5.5. Dùng cấu trúc <code>if...else if...else</code> để xếp loại (A >= 9, B >= 7, C >= 5, D >= 4, F còn lại):</div>
+  <pre><code>const diem: number = 5.5;
 
 if (diem >= 9) {
-  console.log("Xuất sắc");
-} else if (diem >= 7) {
-  console.log("Khá"); // diem = 7.5 >= 7 nên in ra "Khá"
-} else if (diem >= 5) {
-  console.log("Trung bình");
+  console.log("Xếp loại: A");
+} else if (___) {
+  console.log("Xếp loại: B");
+} else if (___) {
+  console.log("Xếp loại: C");
+} else if (diem >= 4) {
+  console.log("Xếp loại: D");
 } else {
-  console.log("Yếu");
-}
-// Kết quả: Khá</code></pre>
-<p><strong>Lưu ý quan trọng:</strong> Các điều kiện được kiểm tra <strong>từ trên xuống dưới</strong>. Khi một điều kiện đúng, các <code>else if</code> phía dưới sẽ bị bỏ qua. Vì vậy hãy đặt điều kiện chặt nhất lên trên.</p>
+  console.log("Xếp loại: F");
+}</code></pre>
+</div>
 
-<h3>4. Toán tử so sánh (Comparison Operators)</h3>
-<p>Đây là các toán tử dùng để so sánh hai giá trị, kết quả luôn là <code>true</code> hoặc <code>false</code>:</p>
-<ul>
-<li><code>===</code> — <strong>Bằng</strong> (so sánh cả giá trị và kiểu). Ví dụ: <code>5 === 5</code> là <code>true</code>, <code>5 === "5"</code> là <code>false</code></li>
-<li><code>!==</code> — <strong>Không bằng</strong> (so sánh cả giá trị và kiểu). Ví dụ: <code>5 !== 3</code> là <code>true</code></li>
-<li><code>&gt;</code> — <strong>Lớn hơn</strong>. Ví dụ: <code>10 &gt; 5</code> là <code>true</code></li>
-<li><code>&lt;</code> — <strong>Nhỏ hơn</strong>. Ví dụ: <code>3 &lt; 7</code> là <code>true</code></li>
-<li><code>&gt;=</code> — <strong>Lớn hơn hoặc bằng</strong>. Ví dụ: <code>5 &gt;= 5</code> là <code>true</code></li>
-<li><code>&lt;=</code> — <strong>Nhỏ hơn hoặc bằng</strong>. Ví dụ: <code>4 &lt;= 3</code> là <code>false</code></li>
-</ul>
-<p><strong>Lưu ý:</strong> Luôn dùng <code>===</code> thay vì <code>==</code>. Toán tử <code>==</code> không so sánh kiểu dữ liệu nên dễ gây ra bug. Ví dụ: <code>0 == ""</code> là <code>true</code> (sai logic!), nhưng <code>0 === ""</code> là <code>false</code> (đúng logic!).</p>
+<h3>5. Toán tử logic (&&, ||, !) — Kết hợp nhiều điều kiện</h3>
+<p>Giờ khách hàng yêu cầu thêm: sinh viên muốn nhận <strong>học bổng</strong> phải đậu <strong>VÀ</strong> có hạnh kiểm tốt. Cần kết hợp nhiều điều kiện — dùng toán tử logic.</p>
 
-<h3>5. Toán tử logic (Logical Operators)</h3>
-<p>Dùng để kết hợp nhiều điều kiện lại với nhau:</p>
-<ul>
-<li><code>&&</code> — <strong>VÀ (AND)</strong>: Cả hai điều kiện phải đúng thì kết quả mới đúng.
-<pre><code>const tuoi = 25;
-const coBangLai = true;
-console.log("Tuổi:", tuoi, "- Có bằng lái:", coBangLai); // 25 - true
-if (tuoi >= 18 && coBangLai) {
-  console.log("Được phép lái xe"); // Cả hai điều kiện đúng nên in ra
-}
-// Kết quả: Được phép lái xe</code></pre></li>
-<li><code>||</code> — <strong>HOẶC (OR)</strong>: Chỉ cần một trong hai điều kiện đúng thì kết quả là đúng.
-<pre><code>const laAdmin = false;
-const laModerator = true;
-console.log("Là admin:", laAdmin, "- Là moderator:", laModerator); // false - true
-if (laAdmin || laModerator) {
-  console.log("Có quyền quản lý"); // Một trong hai đúng nên in ra
-}
-// Kết quả: Có quyền quản lý</code></pre></li>
-<li><code>!</code> — <strong>PHỦ ĐỊNH (NOT)</strong>: Đảo ngược giá trị. <code>true</code> thành <code>false</code>, <code>false</code> thành <code>true</code>.
-<pre><code>const daBiKhoa = false;
-console.log("Đã bị khóa:", daBiKhoa); // false
-if (!daBiKhoa) {
-  console.log("Tài khoản hoạt động bình thường"); // !false = true nên in ra
-}
-// Kết quả: Tài khoản hoạt động bình thường</code></pre></li>
-</ul>
+<p><strong><code>&&</code> (VÀ - AND):</strong> Cả hai điều kiện phải đúng.</p>
+<pre><code>// Điều kiện nhận học bổng: điểm >= 8 VÀ hạnh kiểm tốt
+const diemSV: number = 9;
+const hanhKiemTot: boolean = true;
 
-<h3>6. Giá trị Truthy và Falsy</h3>
-<p>Trong TypeScript, mọi giá trị đều có thể được coi là <code>true</code> hoặc <code>false</code> khi đặt trong điều kiện:</p>
-<p><strong>Falsy (coi như false):</strong></p>
-<ul>
-<li><code>false</code> — giá trị false</li>
-<li><code>0</code> — số không</li>
-<li><code>""</code> — chuỗi rỗng</li>
-<li><code>null</code> — không có giá trị</li>
-<li><code>undefined</code> — chưa được gán giá trị</li>
-<li><code>NaN</code> — Not a Number</li>
-</ul>
-<p><strong>Truthy (coi như true):</strong> Tất cả giá trị khác đều là truthy. Ví dụ: <code>"hello"</code>, <code>42</code>, <code>-1</code>, <code>true</code>, <code>[]</code>, <code>{}</code>.</p>
+if (diemSV >= 8 && hanhKiemTot) {
+  console.log("Được nhận học bổng!");
+}
+// Kết quả: Được nhận học bổng! (cả hai đều true)</code></pre>
 
-<h3>7. Toán tử 3 ngôi (Ternary Operator)</h3>
-<p>Đây là cách viết tắt gọn cho <code>if...else</code> đơn giản, dùng khi bạn chỉ cần chọn giữa hai giá trị:</p>
+<p><strong><code>||</code> (HOẶC - OR):</strong> Chỉ cần một trong hai đúng.</p>
+<pre><code>// Được miễn thi nếu điểm >= 9 HOẶC là lớp trưởng
+const diemSV: number = 7;
+const laLopTruong: boolean = true;
+
+if (diemSV >= 9 || laLopTruong) {
+  console.log("Được miễn thi cuối kỳ");
+}
+// Kết quả: Được miễn thi cuối kỳ (laLopTruong là true)</code></pre>
+
+<p><strong><code>!</code> (PHỦ ĐỊNH - NOT):</strong> Đảo ngược giá trị.</p>
+<pre><code>// Kiểm tra sinh viên KHÔNG bị đình chỉ
+const biDinhChi: boolean = false;
+
+if (!biDinhChi) {
+  console.log("Sinh viên được phép thi");
+}
+// Kết quả: Sinh viên được phép thi (!false = true)</code></pre>
+
+<div class="challenge" data-expected="Đủ điều kiện tốt nghiệp">
+  <div class="challenge-prompt">Sinh viên cần điểm >= 5 <strong>VÀ</strong> không bị kỷ luật để tốt nghiệp. Điền toán tử logic đúng:</div>
+  <pre><code>const diemTB: number = 6.5;
+const biKyLuat: boolean = false;
+
+if (diemTB >= 5 ___ !biKyLuat) {
+  console.log("Đủ điều kiện tốt nghiệp");
+} else {
+  console.log("Chưa đủ điều kiện");
+}</code></pre>
+</div>
+
+<h3>6. Toán tử 3 ngôi — Viết ngắn gọn</h3>
+<p>Cuối cùng, khi hiển thị kết quả trên bảng điểm, bạn chỉ cần ghi ngắn gọn <strong>"Đậu"</strong> hoặc <strong>"Rớt"</strong>. Toán tử 3 ngôi (ternary) là cách viết tắt cho <code>if...else</code> đơn giản.</p>
 <pre><code>// Cú pháp: điều_kiện ? giá_trị_nếu_đúng : giá_trị_nếu_sai
+const diemSV: number = 7;
 
-const tuoi: number = 20;
-console.log("Tuổi:", tuoi); // 20
+const ketQua: string = diemSV >= 5 ? "Đậu" : "Rớt";
+console.log("Kết quả:", ketQua);
+// Kết quả: Kết quả: Đậu</code></pre>
+<pre><code>// Ứng dụng: hiển thị trên bảng điểm
+const diemSV: number = 3.5;
 
-const loai: string = tuoi >= 18 ? "Người lớn" : "Trẻ em";
-console.log("Phân loại:", loai); // "Người lớn" (vì 20 >= 18)</code></pre>
-<p><strong>Lưu ý:</strong> Chỉ dùng ternary cho các trường hợp đơn giản. Nếu logic phức tạp, hãy dùng <code>if...else</code> cho dễ đọc.</p>
+const xepLoai: string = diemSV >= 5 ? "Đạt" : "Không đạt";
+const emoji: string = diemSV >= 5 ? "✅" : "❌";
+console.log(`${emoji} Điểm: ${diemSV} — ${xepLoai}`);
+// Kết quả: ❌ Điểm: 3.5 — Không đạt</code></pre>
+<p><strong>Lưu ý:</strong> Chỉ dùng ternary cho trường hợp đơn giản (chọn giữa 2 giá trị). Nếu logic phức tạp, hãy dùng <code>if...else</code> cho dễ đọc.</p>
 
-<h3>8. Lỗi thường gặp</h3>
-<ul>
-<li>Dùng <code>=</code> (gán giá trị) thay vì <code>===</code> (so sánh) trong điều kiện</li>
-<li>Quên dấu ngoặc nhọn <code>{}</code> — tuy không bắt buộc với 1 dòng, nhưng nên luôn dùng để tránh bug</li>
-<li>Sắp xếp sai thứ tự điều kiện trong <code>else if</code></li>
-</ul>
+<div class="challenge" data-expected="Trạng thái: Xuất sắc">
+  <div class="challenge-prompt">Dùng toán tử 3 ngôi để gán <code>"Xuất sắc"</code> nếu điểm >= 9, ngược lại <code>"Bình thường"</code>:</div>
+  <pre><code>const diem: number = 9.5;
+
+const trangThai: string = ___;
+console.log("Trạng thái:", trangThai);</code></pre>
+</div>
+
+<h3>Tổng hợp kiến thức</h3>
+<table>
+  <tr>
+    <th>Khái niệm</th>
+    <th>Cú pháp</th>
+    <th>Ý nghĩa</th>
+  </tr>
+  <tr>
+    <td><code>===</code></td>
+    <td><code>a === b</code></td>
+    <td>Bằng chặt (so sánh cả giá trị và kiểu)</td>
+  </tr>
+  <tr>
+    <td><code>!==</code></td>
+    <td><code>a !== b</code></td>
+    <td>Không bằng (so sánh cả giá trị và kiểu)</td>
+  </tr>
+  <tr>
+    <td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+    <td><code>a &gt; b</code></td>
+    <td>Lớn hơn, nhỏ hơn, lớn hơn hoặc bằng, nhỏ hơn hoặc bằng</td>
+  </tr>
+  <tr>
+    <td><code>if</code></td>
+    <td><code>if (đk) { ... }</code></td>
+    <td>Chạy code nếu điều kiện đúng</td>
+  </tr>
+  <tr>
+    <td><code>if...else</code></td>
+    <td><code>if (đk) { ... } else { ... }</code></td>
+    <td>Hai nhánh: đúng hoặc sai</td>
+  </tr>
+  <tr>
+    <td><code>if...else if...else</code></td>
+    <td><code>if (đk1) { } else if (đk2) { } else { }</code></td>
+    <td>Nhiều nhánh, kiểm tra từ trên xuống</td>
+  </tr>
+  <tr>
+    <td><code>&&</code></td>
+    <td><code>a && b</code></td>
+    <td>VÀ — cả hai phải đúng</td>
+  </tr>
+  <tr>
+    <td><code>||</code></td>
+    <td><code>a || b</code></td>
+    <td>HOẶC — một trong hai đúng</td>
+  </tr>
+  <tr>
+    <td><code>!</code></td>
+    <td><code>!a</code></td>
+    <td>PHỦ ĐỊNH — đảo ngược true/false</td>
+  </tr>
+  <tr>
+    <td>Toán tử 3 ngôi</td>
+    <td><code>đk ? a : b</code></td>
+    <td>Viết tắt if...else đơn giản</td>
+  </tr>
+</table>

@@ -1,7 +1,7 @@
 {
   "id": 7,
   "title": "Hàm — Function",
-  "exercise": "Bài tập: Tạo các function sau:\n\n1. Tạo function 'tinhGiamGia' nhận 2 tham số: gia (number) và phanTramGiam (number, mặc định = 10). Function trả về giá sau khi giảm.\n\n2. Tạo arrow function 'formatTen' nhận ho (string) và ten (string), trả về chuỗi \"ho ten\" viết hoa chữ cái đầu.\n\n3. Tạo function 'inHoaDon' nhận tenSP (string), soLuong (number), donGia (number), ghiChu (optional string). Function in ra thông tin hóa đơn.\n\n4. Gọi tất cả các function trên để tạo output chính xác.",
-  "hint": "Bài 1: return gia - (gia * phanTramGiam / 100);\nBài 2: Dùng charAt(0).toUpperCase() + slice(1) để viết hoa chữ đầu mỗi từ.\nBài 3: Dùng if (ghiChu) để kiểm tra tham số tùy chọn có được truyền không.",
-  "expectedOutput": "Giá gốc 200000, giảm mặc định: 180000\nGiá gốc 500000, giảm 20%: 400000\nTên: Nguyen An\nHÓA ĐƠN: Áo thun x2 = 300000đ\nHÓA ĐƠN: Quần jean x1 = 350000đ\nGhi chú: Giao nhanh"
+  "exercise": "Bài tập: Làm quen Arrow Function\n\n1. Chuyển function 'tinhThueSuat' (nhận thu nhập number, thuế suất number mặc định 10) thành arrow function. Trả về số tiền thuế phải nộp (thu nhập * thuế suất / 100).\n\n2. Cho mảng điểm số [3, 7, 5, 9, 2, 8, 6]. Dùng arrow function với filter để lọc điểm >= 5 (đậu), rồi dùng map để tạo mảng chuỗi dạng 'Điểm: X'.\n\n3. Viết async arrow function 'layDuLieu' nhận tên (string), đợi 100ms (dùng hàm cho() có sẵn), rồi trả về 'Dữ liệu của ' + tên + ' đã tải xong'. Gọi hàm và in kết quả.\n\n4. Gọi tất cả để tạo output chính xác.",
+  "hint": "Bài 1: const tinhThueSuat = (thuNhap: number, thueSuat: number = 10): number => thuNhap * thueSuat / 100;\nBài 2: Dùng .filter(d => d >= 5) rồi .map(d => `Điểm: ${d}`).\nBài 3: const layDuLieu = async (ten: string): Promise<string> => { await cho(100); return 'Dữ liệu của ' + ten + ' đã tải xong'; };",
+  "expectedOutput": "Thuế 10% của 15000000: 1500000\nThuế 20% của 30000000: 6000000\nĐiểm đậu: Điểm: 7, Điểm: 5, Điểm: 9, Điểm: 8, Điểm: 6\nDữ liệu của Playwright đã tải xong"
 }

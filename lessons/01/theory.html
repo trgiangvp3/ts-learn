@@ -1,126 +1,182 @@
-<h3>1. Biến (Variable) là gì?</h3>
-<p>Hãy tưởng tượng biến giống như một <strong>chiếc hộp có dán nhãn</strong>. Bạn có thể đặt một giá trị vào trong hộp, và khi cần dùng giá trị đó, bạn chỉ cần gọi tên nhãn trên hộp. Ví dụ: bạn có một chiếc hộp dán nhãn <code>hoTen</code>, bên trong chứa giá trị <code>"Nguyễn Văn A"</code>. Khi nào cần dùng tên, bạn chỉ cần gọi <code>hoTen</code>.</p>
-<p>Trong TypeScript, chúng ta có hai cách chính để khai báo biến: <code>let</code> và <code>const</code>.</p>
+<h3>1. Tại sao cần biến?</h3>
+<p>Bạn vừa được giao nhiệm vụ: <strong>xây app quản lý thông tin sinh viên cho trường đại học</strong>. Việc đầu tiên cần làm là lưu thông tin của một sinh viên. Nhưng lưu ở đâu?</p>
+<p>Trong lập trình, <strong>biến</strong> chính là cách bạn lưu trữ dữ liệu. Hãy tưởng tượng biến giống như một <strong>chiếc hộp có dán nhãn</strong> — bạn đặt giá trị vào trong hộp, và khi cần dùng, chỉ cần gọi tên nhãn.</p>
+<p>Hãy bắt đầu bằng việc lưu tên của sinh viên đầu tiên:</p>
+<pre><code>// Lưu tên sinh viên đầu tiên vào biến
+let tenSinhVien: string = "Nguyễn Văn An";
+console.log("Sinh viên:", tenSinhVien);
+// Kết quả: Sinh viên: Nguyễn Văn An</code></pre>
+<p>Dòng <code>let tenSinhVien: string = "Nguyễn Văn An";</code> có nghĩa: tạo một chiếc hộp tên <code>tenSinhVien</code>, loại hộp chứa chữ (<code>string</code>), và bỏ vào đó giá trị <code>"Nguyễn Văn An"</code>.</p>
 
-<h3>2. let — Biến có thể thay đổi giá trị</h3>
-<p><code>let</code> dùng để khai báo một biến mà giá trị của nó <strong>có thể thay đổi</strong> sau khi được gán. Giống như một chiếc hộp mà bạn có thể mở ra, lấy đồ cũ ra và bỏ đồ mới vào.</p>
-<pre><code>let tuoi: number = 25;
-console.log("tuổi ban đầu:", tuoi); // 25
-tuoi = 26; // OK - có thể thay đổi giá trị
-console.log("tuổi sau khi đổi:", tuoi); // 26
-
-let ten: string = "An";
-console.log("tên ban đầu:", ten); // "An"
-ten = "Bình"; // OK - có thể gán giá trị mới
-console.log("tên sau khi đổi:", ten); // "Bình"</code></pre>
-<p><strong>Khi nào dùng <code>let</code>?</strong> Khi bạn biết giá trị sẽ thay đổi trong quá trình chạy chương trình. Ví dụ: điểm số trong game, tuổi, số lượng sản phẩm trong giỏ hàng.</p>
-
-<div class="challenge" data-expected-contains="Tên:">
-  <div class="challenge-prompt">Tạo biến <code>hoTen</code> kiểu <code>string</code> bằng <code>let</code>, gán tên bạn, rồi in ra. Sau đó đổi thành tên khác và in lại:</div>
-  <pre><code>let hoTen: string = ___;
-console.log("Tên:", hoTen);
-hoTen = ___;
-console.log("Đổi thành:", hoTen);</code></pre>
+<div class="challenge" data-expected-contains="Sinh viên:">
+  <div class="challenge-prompt">Tạo biến <code>tenSinhVien</code> chứa tên của bạn, rồi in ra với tiền tố "Sinh viên:":</div>
+  <pre><code>let tenSinhVien: string = ___;
+console.log("Sinh viên:", tenSinhVien);</code></pre>
 </div>
 
-<h3>3. const — Hằng số, không thể thay đổi</h3>
-<p><code>const</code> dùng để khai báo một biến mà giá trị <strong>không thể thay đổi</strong> sau khi được gán. Giống như khắc tên lên đá — một khi đã khắc thì không thể sửa được.</p>
-<pre><code>const PI: number = 3.14159;
-console.log("Giá trị PI:", PI); // 3.14159
-// PI = 3.14; // LỖI! Không thể thay đổi giá trị của const
+<h3>2. let vs const — Cái gì đổi được, cái gì không?</h3>
+<p>Giờ sếp hỏi: "Tên sinh viên có thể thay đổi không? Mã sinh viên thì sao?" Câu trả lời: tên có thể đổi (ví dụ sinh viên đổi tên), nhưng mã sinh viên thì <strong>không bao giờ đổi</strong> sau khi cấp.</p>
+<p>TypeScript có 2 cách khai báo biến phù hợp cho 2 trường hợp này:</p>
+<ul>
+<li><code>let</code> — giá trị <strong>có thể thay đổi</strong> (như tên sinh viên)</li>
+<li><code>const</code> — giá trị <strong>không thể thay đổi</strong> (như mã sinh viên)</li>
+</ul>
+<pre><code>// Tên sinh viên có thể thay đổi → dùng let
+let tenSinhVien: string = "Nguyễn Văn An";
+console.log("Tên ban đầu:", tenSinhVien);
+// Kết quả: Tên ban đầu: Nguyễn Văn An
 
-const tenTruong: string = "Đại học Bách Khoa";
-console.log("Tên trường:", tenTruong); // "Đại học Bách Khoa"
-// tenTruong = "Đại học Khoa học"; // LỖI!</code></pre>
-<p><strong>Khi nào dùng <code>const</code>?</strong> Khi giá trị không bao giờ thay đổi. Ví dụ: URL API, tên công ty, giá trị PI, cấu hình cố định. <strong>Quy tắc vàng:</strong> Luôn dùng <code>const</code> trước, chỉ đổi sang <code>let</code> khi thực sự cần thay đổi giá trị.</p>
+tenSinhVien = "Nguyễn Văn Anh"; // Sinh viên đổi tên → OK!
+console.log("Tên sau khi đổi:", tenSinhVien);
+// Kết quả: Tên sau khi đổi: Nguyễn Văn Anh
 
-<div class="challenge" data-expected="Trường: Đại học Bách Khoa&#10;Năm: 2024">
-  <div class="challenge-prompt">Tạo 2 hằng số bằng <code>const</code>: <code>tenTruong</code> = "Đại học Bách Khoa" và <code>namThanhLap</code> = 2024, rồi in ra:</div>
-  <pre><code>const tenTruong: string = ___;
-const namThanhLap: number = ___;
-console.log("Trường:", tenTruong);
-console.log("Năm:", namThanhLap);</code></pre>
+// Mã sinh viên không bao giờ đổi → dùng const
+const maSinhVien: string = "SV2024001";
+console.log("Mã SV:", maSinhVien);
+// Kết quả: Mã SV: SV2024001
+
+// maSinhVien = "SV2024002"; // LỖI! Không thể thay đổi const</code></pre>
+<p><strong>Quy tắc vàng:</strong> Luôn dùng <code>const</code> trước. Chỉ đổi sang <code>let</code> khi bạn thực sự cần thay đổi giá trị sau này.</p>
+
+<div class="challenge" data-expected="Mã SV: SV2024050&#10;Tên: Trần Thị Bình&#10;Tên mới: Trần Thị Bích">
+  <div class="challenge-prompt">Tạo <code>maSV</code> bằng <code>const</code> = "SV2024050" và <code>tenSV</code> bằng <code>let</code> = "Trần Thị Bình". In ra mã và tên. Sau đó đổi tên thành "Trần Thị Bích" và in lại:</div>
+  <pre><code>const maSV: string = ___;
+let tenSV: string = ___;
+console.log("Mã SV:", maSV);
+console.log("Tên:", tenSV);
+tenSV = ___;
+console.log("Tên mới:", tenSV);</code></pre>
 </div>
 
-<h3>4. Kiểu dữ liệu string (Chuỗi ký tự)</h3>
-<p>Kiểu <code>string</code> dùng để lưu trữ văn bản — bất kỳ ký tự nào từ chữ cái, số, ký tự đặc biệt, emoji, v.v. Giá trị string được đặt trong dấu nháy đơn <code>'...'</code>, nháy kép <code>"..."</code>, hoặc backtick <code>`...`</code>.</p>
-<pre><code>const hoTen: string = "Trần Văn B";
-console.log("Họ tên:", hoTen); // "Trần Văn B"
+<h3>3. Kiểu string — Lưu tên, email sinh viên</h3>
+<p>Tiếp theo, bạn cần lưu thêm thông tin dạng chữ của sinh viên: họ tên đầy đủ, email, địa chỉ. Tất cả đều thuộc kiểu <code>string</code> — kiểu dữ liệu dùng để lưu <strong>văn bản</strong>.</p>
+<p>Giá trị string được đặt trong dấu nháy kép <code>"..."</code>, nháy đơn <code>'...'</code>, hoặc backtick <code>`...`</code>.</p>
+<pre><code>// Thông tin dạng chữ của sinh viên Nguyễn Văn An
+const hoTen: string = "Nguyễn Văn An";
+const email: string = "an.nguyen@university.edu.vn";
+const diaChi: string = 'Quận 1, TP. Hồ Chí Minh';
 
-const diaChi: string = 'Hà Nội, Việt Nam';
-console.log("Địa chỉ:", diaChi); // "Hà Nội, Việt Nam"
+console.log("Họ tên:", hoTen);
+// Kết quả: Họ tên: Nguyễn Văn An
 
-const loiChao: string = `Xin chào ${hoTen}`; // template string
-console.log("Lời chào:", loiChao); // "Xin chào Trần Văn B"</code></pre>
+console.log("Email:", email);
+// Kết quả: Email: an.nguyen@university.edu.vn
+
+console.log("Địa chỉ:", diaChi);
+// Kết quả: Địa chỉ: Quận 1, TP. Hồ Chí Minh</code></pre>
 
 <div class="challenge" data-expected-contains="Email:">
-  <div class="challenge-prompt">Tạo biến <code>email</code> kiểu <code>string</code> chứa email của bạn, rồi in ra:</div>
-  <pre><code>const email: string = ___;
-console.log("Email:", email);</code></pre>
+  <div class="challenge-prompt">Tạo biến <code>emailSV</code> kiểu <code>string</code> chứa email của một sinh viên (ví dụ: "binh.tran@university.edu.vn"), rồi in ra với tiền tố "Email:":</div>
+  <pre><code>const emailSV: string = ___;
+console.log("Email:", emailSV);</code></pre>
 </div>
 
-<h3>5. Kiểu dữ liệu number (Số)</h3>
-<p>Kiểu <code>number</code> dùng cho tất cả các loại số — số nguyên, số thập phân, số âm, số dương. Không giống một số ngôn ngữ khác phân biệt int và float, TypeScript chỉ có một kiểu số duy nhất.</p>
-<pre><code>const tuoi: number = 30;        // số nguyên
-console.log("Tuổi:", tuoi); // 30
+<h3>4. Kiểu number — Lưu tuổi, điểm trung bình</h3>
+<p>Giờ sếp bảo: "Thêm tuổi và điểm trung bình của sinh viên nữa." Các thông tin này là <strong>số</strong>, nên ta dùng kiểu <code>number</code>.</p>
+<p>Kiểu <code>number</code> trong TypeScript dùng cho tất cả các loại số: số nguyên, số thập phân, số âm, số dương.</p>
+<pre><code>// Thông tin số của sinh viên Nguyễn Văn An
+const tuoi: number = 20;          // số nguyên
+const diemTB: number = 8.5;       // số thập phân
+const soTinChi: number = 120;     // số nguyên
+const hocPhi: number = 15_000_000; // dùng _ cho dễ đọc
 
-const diemTB: number = 8.5;     // số thập phân
-console.log("Điểm TB:", diemTB); // 8.5
+console.log("Tuổi:", tuoi);
+// Kết quả: Tuổi: 20
 
-const nhieDo: number = -10;     // số âm
-console.log("Nhiệt độ:", nhieDo); // -10
+console.log("Điểm TB:", diemTB);
+// Kết quả: Điểm TB: 8.5
 
-const tongTien: number = 1_000_000; // dùng _ để dễ đọc
-console.log("Tổng tiền:", tongTien); // 1000000</code></pre>
+console.log("Số tín chỉ:", soTinChi);
+// Kết quả: Số tín chỉ: 120
 
-<div class="challenge" data-expected="Giá: 50000&#10;Số lượng: 3&#10;Tổng: 150000">
-  <div class="challenge-prompt">Tạo 2 biến <code>gia</code> = 50000 và <code>soLuong</code> = 3, tính <code>tong</code> = gia * soLuong, in ra cả 3:</div>
-  <pre><code>const gia: number = ___;
-const soLuong: number = ___;
-const tong: number = ___;
-console.log("Giá:", gia);
-console.log("Số lượng:", soLuong);
-console.log("Tổng:", tong);</code></pre>
+console.log("Học phí:", hocPhi);
+// Kết quả: Học phí: 15000000</code></pre>
+
+<div class="challenge" data-expected="Tuổi: 21&#10;Điểm TB: 7.8&#10;Học phí: 15000000">
+  <div class="challenge-prompt">Tạo 3 biến cho sinh viên Trần Thị Bình: <code>tuoiSV</code> = 21, <code>diemTBSV</code> = 7.8, <code>hocPhiSV</code> = 15000000, rồi in ra:</div>
+  <pre><code>const tuoiSV: number = ___;
+const diemTBSV: number = ___;
+const hocPhiSV: number = ___;
+console.log("Tuổi:", tuoiSV);
+console.log("Điểm TB:", diemTBSV);
+console.log("Học phí:", hocPhiSV);</code></pre>
 </div>
 
-<h3>6. Kiểu dữ liệu boolean (Đúng/Sai)</h3>
-<p>Kiểu <code>boolean</code> chỉ có hai giá trị: <code>true</code> (đúng) hoặc <code>false</code> (sai). Đây là kiểu dữ liệu cực kỳ quan trọng vì nó được dùng trong các điều kiện if/else, vòng lặp, và logic chương trình.</p>
-<pre><code>const daDangNhap: boolean = true;
-console.log("Đã đăng nhập:", daDangNhap); // true
+<h3>5. Kiểu boolean — Đang học hay đã tốt nghiệp?</h3>
+<p>Vấn đề mới xuất hiện: sếp muốn biết sinh viên <strong>đang học hay đã tốt nghiệp</strong>, và <strong>đã đóng học phí chưa</strong>. Những câu hỏi này chỉ có 2 đáp án: <strong>có</strong> hoặc <strong>không</strong>.</p>
+<p>Đây chính là lúc dùng kiểu <code>boolean</code> — kiểu dữ liệu chỉ có hai giá trị: <code>true</code> (đúng/có) hoặc <code>false</code> (sai/không).</p>
+<pre><code>// Trạng thái của sinh viên Nguyễn Văn An
+const dangHoc: boolean = true;       // Đang học → true
+const daTotNghiep: boolean = false;  // Chưa tốt nghiệp → false
+const daDongHocPhi: boolean = true;  // Đã đóng học phí → true
 
-const laAdmin: boolean = false;
-console.log("Là admin:", laAdmin); // false
+console.log("Đang học:", dangHoc);
+// Kết quả: Đang học: true
 
-const daThanhToan: boolean = true;
-console.log("Đã thanh toán:", daThanhToan); // true</code></pre>
+console.log("Đã tốt nghiệp:", daTotNghiep);
+// Kết quả: Đã tốt nghiệp: false
 
-<div class="challenge" data-expected="Đã đăng nhập: true&#10;Là VIP: false">
-  <div class="challenge-prompt">Tạo 2 biến boolean: <code>daDangNhap</code> = true và <code>laVip</code> = false, in ra:</div>
-  <pre><code>const daDangNhap: boolean = ___;
-const laVip: boolean = ___;
-console.log("Đã đăng nhập:", daDangNhap);
-console.log("Là VIP:", laVip);</code></pre>
+console.log("Đã đóng học phí:", daDongHocPhi);
+// Kết quả: Đã đóng học phí: true</code></pre>
+
+<div class="challenge" data-expected="Đang học: true&#10;Đã tốt nghiệp: false&#10;Là sinh viên giỏi: true">
+  <div class="challenge-prompt">Tạo 3 biến boolean cho sinh viên: <code>dangHoc</code> = true, <code>daTotNghiep</code> = false, <code>laSVGioi</code> = true, rồi in ra:</div>
+  <pre><code>const dangHoc: boolean = ___;
+const daTotNghiep: boolean = ___;
+const laSVGioi: boolean = ___;
+console.log("Đang học:", dangHoc);
+console.log("Đã tốt nghiệp:", daTotNghiep);
+console.log("Là sinh viên giỏi:", laSVGioi);</code></pre>
 </div>
 
-<h3>7. Type Inference vs Explicit Typing</h3>
-<p><strong>Explicit Typing (Ghi rõ kiểu):</strong> Bạn tự khai báo kiểu dữ liệu bằng cách thêm <code>: kiểu</code> sau tên biến.</p>
-<pre><code>let ten: string = "An";   // Explicit - ghi rõ kiểu string
-console.log("tên (explicit):", ten); // "An"
+<h3>6. Type inference vs explicit — Hai cách viết</h3>
+<p>Bạn đã viết kiểu dữ liệu rõ ràng bên cạnh mỗi biến (ví dụ <code>: string</code>, <code>: number</code>). Đó gọi là <strong>Explicit Typing</strong> (ghi rõ kiểu). Nhưng TypeScript đủ thông minh để tự nhận biết kiểu dữ liệu từ giá trị bạn gán — gọi là <strong>Type Inference</strong> (tự suy luận).</p>
+<p>Hãy so sánh 2 cách viết cho cùng thông tin sinh viên:</p>
+<pre><code>// Cách 1: Explicit Typing — ghi rõ kiểu
+const tenSV1: string = "Nguyễn Văn An";
+const tuoiSV1: number = 20;
+const dangHocSV1: boolean = true;
 
-let tuoi: number = 25;     // Explicit - ghi rõ kiểu number
-console.log("tuổi (explicit):", tuoi); // 25</code></pre>
-<p><strong>Type Inference (Tự suy luận):</strong> TypeScript đủ thông minh để tự nhận biết kiểu dữ liệu dựa trên giá trị bạn gán. Bạn không cần ghi rõ kiểu.</p>
-<pre><code>let ten = "An";   // TypeScript tự hiểu đây là string
-console.log("tên (inference):", ten); // "An"
+console.log("Explicit - Tên:", tenSV1);
+console.log("Explicit - Tuổi:", tuoiSV1);
+console.log("Explicit - Đang học:", dangHocSV1);
+// Kết quả:
+// Explicit - Tên: Nguyễn Văn An
+// Explicit - Tuổi: 20
+// Explicit - Đang học: true
 
-let tuoi = 25;     // TypeScript tự hiểu đây là number
-console.log("tuổi (inference):", tuoi); // 25</code></pre>
-<p><strong>Khuyến nghị:</strong> Với người mới bắt đầu, hãy luôn ghi rõ kiểu để hiểu rõ mình đang làm gì. Khi đã quen, có thể để TypeScript tự suy luận cho code ngắn gọn hơn.</p>
+// Cách 2: Type Inference — TypeScript tự suy luận
+const tenSV2 = "Trần Thị Bình";   // TypeScript tự hiểu là string
+const tuoiSV2 = 21;                // TypeScript tự hiểu là number
+const dangHocSV2 = true;           // TypeScript tự hiểu là boolean
 
-<h3>8. Lỗi thường gặp</h3>
-<ul>
-<li><strong>Gán sai kiểu:</strong> <code>let tuoi: number = "hai mươi";</code> — LỖI! Không thể gán string cho biến number.</li>
-<li><strong>Thay đổi const:</strong> <code>const x = 5; x = 10;</code> — LỖI! Không thể gán lại giá trị cho const.</li>
-<li><strong>Quên khởi tạo const:</strong> <code>const y;</code> — LỖI! const phải được gán giá trị ngay khi khai báo.</li>
-<li><strong>Dùng var:</strong> Tránh dùng <code>var</code> — đây là cách khai báo cũ, dễ gây bug. Luôn dùng <code>let</code> hoặc <code>const</code>.</li>
-</ul>
+console.log("Inference - Tên:", tenSV2);
+console.log("Inference - Tuổi:", tuoiSV2);
+console.log("Inference - Đang học:", dangHocSV2);
+// Kết quả:
+// Inference - Tên: Trần Thị Bình
+// Inference - Tuổi: 21
+// Inference - Đang học: true</code></pre>
+<p><strong>Khuyến nghị:</strong> Khi mới bắt đầu, hãy luôn ghi rõ kiểu (Explicit) để hiểu rõ mình đang làm gì. Khi đã quen, bạn có thể để TypeScript tự suy luận cho code ngắn gọn hơn.</p>
+
+<div class="challenge" data-expected="Tên: Lê Văn Cường&#10;Tuổi: 22&#10;Đang học: true">
+  <div class="challenge-prompt">Tạo 3 biến <strong>không ghi kiểu</strong> (dùng type inference): <code>tenSV</code> = "Lê Văn Cường", <code>tuoiSV</code> = 22, <code>dangHoc</code> = true, rồi in ra:</div>
+  <pre><code>const tenSV = ___;
+const tuoiSV = ___;
+const dangHoc = ___;
+console.log("Tên:", tenSV);
+console.log("Tuổi:", tuoiSV);
+console.log("Đang học:", dangHoc);</code></pre>
+</div>
+
+<h3>Tổng hợp kiến thức</h3>
+<table>
+  <tr><th>Khái niệm</th><th>Cú pháp</th><th>Ví dụ</th></tr>
+  <tr><td>Khai báo biến thay đổi được</td><td><code>let tên: kiểu = giá_trị;</code></td><td><code>let tuoi: number = 20;</code></td></tr>
+  <tr><td>Khai báo hằng số</td><td><code>const tên: kiểu = giá_trị;</code></td><td><code>const maSV: string = "SV001";</code></td></tr>
+  <tr><td>Kiểu chuỗi</td><td><code>string</code></td><td><code>"Nguyễn Văn An"</code></td></tr>
+  <tr><td>Kiểu số</td><td><code>number</code></td><td><code>20</code>, <code>8.5</code>, <code>15_000_000</code></td></tr>
+  <tr><td>Kiểu đúng/sai</td><td><code>boolean</code></td><td><code>true</code>, <code>false</code></td></tr>
+  <tr><td>Ghi rõ kiểu (Explicit)</td><td><code>let x: string = "abc";</code></td><td><code>const ten: string = "An";</code></td></tr>
+  <tr><td>Tự suy luận (Inference)</td><td><code>let x = "abc";</code></td><td><code>const ten = "An";</code></td></tr>
+</table>

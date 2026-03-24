@@ -1,145 +1,248 @@
-<h3>1. Arrow Function là gì?</h3>
-<p>Arrow function (hàm mũi tên) là cách viết function ngắn gọn hơn, được giới thiệu từ ES6. Nó dùng dấu <code>=></code> (mũi tên) thay cho từ khóa <code>function</code>. Hãy so sánh:</p>
-<pre><code>// Function thường
-function congThuong(a: number, b: number): number {
-  return a + b;
+<h3>1. Vấn đề: Truy cập dữ liệu quá dài dòng</h3>
+<p>Bạn nhận dữ liệu nhân viên từ API. Để lấy tên, bạn phải viết <code>nhanVien.ten</code>. Để lấy email: <code>nhanVien.email</code>. Mỗi lần cần thông tin, bạn phải lặp lại <code>nhanVien.</code> — rất dài dòng khi dùng nhiều lần:</p>
+<pre><code>const nhanVien = { ten: "An", tuoi: 25, email: "an@company.com", phongBan: "QA" };
+
+// Cách cũ — viết nhanVien. lặp đi lặp lại
+console.log("Tên:", nhanVien.ten);
+console.log("Tuổi:", nhanVien.tuoi);
+console.log("Email:", nhanVien.email);
+console.log("Phòng ban:", nhanVien.phongBan);
+// Kết quả:
+// Tên: An
+// Tuổi: 25
+// Email: an@company.com
+// Phòng ban: QA</code></pre>
+<p><strong>Destructuring</strong> (trích xuất giá trị) cho phép bạn "mở hộp" object và lấy ra các thuộc tính thành biến riêng — gọn hơn rất nhiều:</p>
+<pre><code>const nhanVien = { ten: "An", tuoi: 25, email: "an@company.com", phongBan: "QA" };
+
+// Destructuring — lấy tất cả ra một lần
+const { ten, tuoi, email, phongBan } = nhanVien;
+console.log("Tên:", ten);
+console.log("Tuổi:", tuoi);
+console.log("Email:", email);
+console.log("Phòng ban:", phongBan);
+// Kết quả: giống hệt ở trên, nhưng code gọn hơn!</code></pre>
+
+<div class="challenge" data-expected="Sản phẩm: Laptop&#10;Giá: 25000000">
+  <div class="challenge-prompt">Dùng destructuring để lấy <code>ten</code> và <code>gia</code> từ object <code>sanPham</code>, rồi in ra:</div>
+  <pre><code>const sanPham = { ten: "Laptop", gia: 25000000, mau: "Bạc" };
+const { ___, ___ } = sanPham;
+console.log("Sản phẩm:", ten);
+console.log("Giá:", gia);</code></pre>
+</div>
+
+<h3>2. Object destructuring cơ bản</h3>
+<p>Cú pháp: dùng <code>{ }</code> bên trái dấu <code>=</code>, tên biến phải <strong>trùng với tên thuộc tính</strong> trong object:</p>
+<pre><code>const nhanVien = { ten: "Bình", tuoi: 30, vaiTro: "Developer" };
+
+// Lấy ra 2 thuộc tính, bỏ qua vaiTro
+const { ten, tuoi } = nhanVien;
+console.log("Tên:", ten);
+// Kết quả: Tên: Bình
+console.log("Tuổi:", tuoi);
+// Kết quả: Tuổi: 30
+
+// Lấy tất cả
+const { ten: ten2, tuoi: tuoi2, vaiTro } = nhanVien;
+console.log("Vai trò:", vaiTro);
+// Kết quả: Vai trò: Developer</code></pre>
+<p>Bạn không cần lấy hết — chỉ lấy những thuộc tính bạn cần.</p>
+
+<div class="challenge" data-expected="Nhân viên: Cường&#10;Phòng: QA">
+  <div class="challenge-prompt">Destructure <code>ten</code> và <code>phongBan</code> từ object nhân viên (bỏ qua <code>tuoi</code>):</div>
+  <pre><code>const nv = { ten: "Cường", tuoi: 28, phongBan: "QA" };
+const { ___, ___ } = nv;
+console.log("Nhân viên:", ten);
+console.log("Phòng:", phongBan);</code></pre>
+</div>
+
+<h3>3. Đổi tên (rename) + giá trị mặc định</h3>
+<p>Giờ có yêu cầu mới: dữ liệu từ API trả về thuộc tính tiếng Anh (<code>name</code>, <code>age</code>), nhưng bạn muốn dùng tên biến tiếng Việt. Hoặc có thuộc tính chưa chắc tồn tại — cần giá trị mặc định:</p>
+<pre><code>const apiData = { name: "An", age: 25, department: "QA" };
+
+// Đổi tên: dùng dấu : sau tên thuộc tính gốc
+const { name: hoTen, age: tuoi, department: phongBan } = apiData;
+console.log("Họ tên:", hoTen);
+// Kết quả: Họ tên: An
+console.log("Tuổi:", tuoi);
+// Kết quả: Tuổi: 25
+console.log("Phòng ban:", phongBan);
+// Kết quả: Phòng ban: QA</code></pre>
+<pre><code>// Giá trị mặc định: dùng dấu = khi thuộc tính có thể không tồn tại
+const nhanVien: any = { ten: "Bình", tuoi: 30 };
+
+const { ten, email = "N/A", sdt = "Chưa cập nhật" } = nhanVien;
+console.log("Tên:", ten);
+// Kết quả: Tên: Bình
+console.log("Email:", email);
+// Kết quả: Email: N/A (vì nhanVien không có thuộc tính email)
+console.log("SĐT:", sdt);
+// Kết quả: SĐT: Chưa cập nhật</code></pre>
+<p>Có thể kết hợp cả <strong>đổi tên</strong> và <strong>giá trị mặc định</strong>:</p>
+<pre><code>const data: any = { name: "Cường" };
+const { name: hoTen2 = "Không rõ", phone: soDT = "000" } = data;
+console.log("Họ tên:", hoTen2);
+// Kết quả: Họ tên: Cường
+console.log("Số ĐT:", soDT);
+// Kết quả: Số ĐT: 000</code></pre>
+
+<div class="challenge" data-expected="Nhân viên: Minh&#10;Chức vụ: Nhân viên">
+  <div class="challenge-prompt">Destructure object <code>nv</code>: đổi tên <code>name</code> thành <code>hoTen</code>, và lấy <code>role</code> với giá trị mặc định "Nhân viên":</div>
+  <pre><code>const nv: any = { name: "Minh", age: 26 };
+const { name: ___, role = ___ } = nv;
+console.log("Nhân viên:", hoTen);
+console.log("Chức vụ:", role);</code></pre>
+</div>
+
+<h3>4. Array destructuring</h3>
+<p>Vấn đề tiếp theo: API trả về kết quả dạng mảng — ví dụ top 3 nhân viên xuất sắc. Bạn muốn lấy từng người ra biến riêng:</p>
+<pre><code>const topNhanVien = ["An", "Bình", "Cường"];
+
+// Array destructuring — dùng [ ] thay vì { }
+const [nhat, nhi, ba] = topNhanVien;
+console.log("Hạng 1:", nhat);
+// Kết quả: Hạng 1: An
+console.log("Hạng 2:", nhi);
+// Kết quả: Hạng 2: Bình
+console.log("Hạng 3:", ba);
+// Kết quả: Hạng 3: Cường</code></pre>
+<p>Khác với object destructuring (theo tên), array destructuring lấy theo <strong>thứ tự vị trí</strong>. Bạn có thể bỏ qua phần tử bằng dấu phẩy:</p>
+<pre><code>const diemSo = [9, 7, 8, 6, 10];
+
+// Bỏ qua phần tử thứ 2 và 4
+const [diem1, , diem3, , diem5] = diemSo;
+console.log("Điểm 1:", diem1);
+// Kết quả: Điểm 1: 9
+console.log("Điểm 3:", diem3);
+// Kết quả: Điểm 3: 8
+console.log("Điểm 5:", diem5);
+// Kết quả: Điểm 5: 10</code></pre>
+
+<div class="challenge" data-expected="Trưởng phòng: An&#10;Phó phòng: Bình">
+  <div class="challenge-prompt">Destructure mảng <code>danhSach</code> để lấy phần tử đầu tiên vào <code>truongPhong</code> và phần tử thứ hai vào <code>phoPhong</code> (bỏ qua phần tử thứ 3):</div>
+  <pre><code>const danhSach = ["An", "Bình", "Cường"];
+const [___, ___] = danhSach;
+console.log("Trưởng phòng:", truongPhong);
+console.log("Phó phòng:", phoPhong);</code></pre>
+</div>
+
+<h3>5. Destructuring trong tham số hàm</h3>
+<p>Đây là phần <strong>quan trọng nhất</strong>. Thay vì nhận cả object rồi truy cập từng thuộc tính bên trong, bạn destructure ngay tại tham số:</p>
+<pre><code>// Cách cũ — nhận cả object
+function inThongTinCu(nv: { ten: string; tuoi: number; phongBan: string }): void {
+  console.log("Tên:", nv.ten);
+  console.log("Tuổi:", nv.tuoi);
+  console.log("Phòng:", nv.phongBan);
 }
-console.log("Function thường - congThuong(3, 5):", congThuong(3, 5)); // 8
+inThongTinCu({ ten: "An", tuoi: 25, phongBan: "QA" });
+// Kết quả:
+// Tên: An
+// Tuổi: 25
+// Phòng: QA
 
-// Arrow function
-const congArrow = (a: number, b: number): number => {
-  return a + b;
+// Destructure ngay tại tham số — gọn hơn!
+function inThongTin({ ten, tuoi, phongBan }: { ten: string; tuoi: number; phongBan: string }): void {
+  console.log("Tên:", ten);       // Dùng trực tiếp, không cần nv.ten
+  console.log("Tuổi:", tuoi);
+  console.log("Phòng:", phongBan);
+}
+inThongTin({ ten: "Bình", tuoi: 30, phongBan: "Dev" });
+// Kết quả:
+// Tên: Bình
+// Tuổi: 30
+// Phòng: Dev</code></pre>
+
+<div class="challenge" data-expected="Lương NV An: 15000000">
+  <div class="challenge-prompt">Viết arrow function <code>inLuong</code> nhận destructured <code>{ ten, luong }</code> rồi in ra lương của NV đó:</div>
+  <pre><code>const inLuong = ({ ten, luong }: { ten: string; luong: number }): void => {
+  console.log("Lương NV " + ___ + ":", ___);
 };
-console.log("Arrow function - congArrow(3, 5):", congArrow(3, 5)); // 8</code></pre>
-<p>Cả hai đều hoạt động giống nhau. Arrow function được gán cho một <strong>biến const</strong> (hoặc let), không dùng từ khóa <code>function</code>. Trong TypeScript và Playwright hiện đại, arrow function là cách viết phổ biến nhất.</p>
+inLuong({ ten: "An", luong: 15_000_000 });</code></pre>
+</div>
 
-<h3>2. Cú pháp ngắn gọn</h3>
-<p>Arrow function có nhiều cách viết tắt giúp code gọn hơn:</p>
-<p><strong>Implicit return (trả về ngầm)</strong> — Nếu function chỉ có một biểu thức, bạn bỏ dấu <code>{}</code> và từ khóa <code>return</code>:</p>
-<pre><code>// Dài
-const nhanDoiDai = (n: number): number => {
-  return n * 2;
-};
-console.log("Cách dài - nhanDoiDai(5):", nhanDoiDai(5)); // 10
+<h3>6. Rest operator (...rest) — Lấy phần còn lại</h3>
+<p>Khi bạn chỉ muốn lấy một vài thuộc tính và gom <strong>phần còn lại</strong> vào một biến, dùng rest operator <code>...</code>:</p>
+<pre><code>// Với object
+const nhanVien = { ten: "An", tuoi: 25, email: "an@test.com", phongBan: "QA" };
+const { ten, ...thongTinKhac } = nhanVien;
+console.log("Tên:", ten);
+// Kết quả: Tên: An
+console.log("Thông tin khác:", thongTinKhac);
+// Kết quả: Thông tin khác: { tuoi: 25, email: "an@test.com", phongBan: "QA" }
 
-// Ngắn gọn — implicit return
-const nhanDoiNgan = (n: number): number => n * 2;
-console.log("Implicit return - nhanDoiNgan(5):", nhanDoiNgan(5)); // 10</code></pre>
-<p><strong>Một tham số — bỏ dấu ngoặc</strong>:</p>
-<pre><code>// Có ngoặc
-const chao = (ten: string): string => `Xin chào ${ten}!`;
-console.log(chao("An")); // "Xin chào An!"
+// Với array
+const danhSachNV = ["An", "Bình", "Cường", "Dũng", "Em"];
+const [truongNhom, phoNhom, ...thanhVien] = danhSachNV;
+console.log("Trưởng nhóm:", truongNhom);
+// Kết quả: Trưởng nhóm: An
+console.log("Phó nhóm:", phoNhom);
+// Kết quả: Phó nhóm: Bình
+console.log("Thành viên:", thanhVien);
+// Kết quả: Thành viên: ["Cường", "Dũng", "Em"]</code></pre>
+<p>Rest operator luôn phải đặt ở <strong>cuối cùng</strong> trong danh sách destructuring.</p>
 
-// Không ngoặc (chỉ khi 1 tham số, KHÔNG có kiểu dữ liệu)
-// Trong TypeScript thường giữ ngoặc vì cần chỉ định kiểu
-const numbers = [1, 2, 3];
-const doubled = numbers.map(n => n * 2); // OK vì TypeScript tự suy luận kiểu
-console.log("numbers:", numbers);
-console.log("doubled:", doubled); // [2, 4, 6]</code></pre>
-<p><strong>Nhiều dòng — dùng dấu ngoặc nhọn</strong>:</p>
-<pre><code>const tinhTong = (a: number, b: number): number => {
-  const ketQua = a + b;
-  console.log("Đang tính...");
-  return ketQua; // Phải có return khi dùng {}
-};
-console.log("tinhTong(10, 20):", tinhTong(10, 20)); // 30</code></pre>
+<div class="challenge" data-expected="ID: NV001&#10;Còn lại: An,25,QA">
+  <div class="challenge-prompt">Dùng array destructuring + rest operator: lấy phần tử đầu tiên vào <code>id</code>, phần còn lại vào <code>conLai</code>:</div>
+  <pre><code>const thongTin = ["NV001", "An", 25, "QA"];
+const [___, ...___] = thongTin;
+console.log("ID:", id);
+console.log("Còn lại:", conLai.toString());</code></pre>
+</div>
 
-<h3>3. Arrow Function và <code>this</code></h3>
-<p>Đây là khác biệt quan trọng nhất giữa arrow function và function thường: <strong>arrow function không có <code>this</code> riêng</strong>. Nó "mượn" <code>this</code> từ scope bên ngoài (lexical this).</p>
-<pre><code>// Ví dụ thực tế
-const nguoi = {
-  ten: "An",
-
-  // Function thường: this = đối tượng nguoi
-  chaoThuong: function() {
-    console.log("Chào, tôi là " + this.ten); // OK: "An"
-  },
-
-  // Arrow function: this = scope bên ngoài (KHÔNG phải nguoi)
-  chaoArrow: () => {
-    console.log("Chào, tôi là " + (this as any).ten); // undefined!
-  }
-};
-
-nguoi.chaoThuong(); // "Chào, tôi là An"
-nguoi.chaoArrow();  // "Chào, tôi là undefined"</code></pre>
-<p><strong>Quy tắc đơn giản</strong>: Khi viết method (hàm bên trong object), dùng function thường. Khi viết callback hoặc hàm độc lập, dùng arrow function. Trong Playwright, bạn chủ yếu viết callback nên arrow function là lựa chọn đúng.</p>
-
-<h3>4. Arrow Function làm callback</h3>
-<p>Đây là nơi arrow function tỏa sáng nhất — làm callback cho các phương thức mảng:</p>
-<pre><code>const diemSo = [3, 7, 5, 9, 2, 8];
-console.log("diemSo:", diemSo);
-
-// forEach — lặp qua từng phần tử
-console.log("--- forEach ---");
-diemSo.forEach(d => console.log("Điểm: " + d));
-
-// map — biến đổi mỗi phần tử
-const diemNhan2 = diemSo.map(d => d * 2);
-console.log("map (nhân 2):", diemNhan2); // [6, 14, 10, 18, 4, 16]
-
-// filter — lọc phần tử thỏa điều kiện
-const diemCao = diemSo.filter(d => d >= 7);
-console.log("filter (>= 7):", diemCao); // [7, 9, 8]
-
-// sort — sắp xếp
-const sapXep = [...diemSo].sort((a, b) => a - b);
-console.log("sort (tăng dần):", sapXep); // [2, 3, 5, 7, 8, 9]
-
-// Kết hợp nhiều phương thức (chaining)
-console.log("--- Chaining: filter + map + forEach ---");
-diemSo
-  .filter(d => d >= 5)
-  .map(d => `Đậu: ${d}`)
-  .forEach(s => console.log(s));</code></pre>
-<p>So sánh với cách viết dài:</p>
-<pre><code>const diemSo2 = [3, 7, 5, 9, 2, 8];
-
-// Không dùng arrow function (dài dòng)
-const ketQua1 = diemSo2.filter(function(d) {
-  return d >= 5;
-});
-console.log("Không dùng arrow:", ketQua1);
-
-// Dùng arrow function (gọn gàng)
-const ketQua2 = diemSo2.filter(d => d >= 5);
-console.log("Dùng arrow:", ketQua2);
-// Cả hai cho cùng kết quả: [7, 5, 9, 8]</code></pre>
-
-<h3>5. Arrow Function với async/await</h3>
-<p>Khi kết hợp với <code>async/await</code>, arrow function thêm từ khóa <code>async</code> trước dấu ngoặc tham số:</p>
-<pre><code>// Async arrow function
-const layDuLieu = async (url: string): Promise&lt;string&gt; => {
-  // Giả lập async operation
-  const ketQua = await Promise.resolve("Dữ liệu từ " + url);
-  return ketQua;
-};
-
-// Gọi async function để thấy kết quả
-layDuLieu("https://example.com").then(data => {
-  console.log("layDuLieu:", data); // "Dữ liệu từ https://example.com"
-});
-
-// Đây chính là pattern mà Playwright dùng!
+<h3>7. Pattern Playwright: ({ page }) => {} — Đây chính là destructuring!</h3>
+<p>Nếu bạn đã thấy code Playwright, bạn sẽ gặp pattern này ở <strong>mọi test case</strong>:</p>
+<pre><code>// Code Playwright thực tế:
 // test('kiểm tra trang chủ', async ({ page }) => {
 //   await page.goto('https://example.com');
 //   await expect(page).toHaveTitle('Example');
 // });
 console.log("Pattern Playwright: test('...', async ({ page }) => { ... })");</code></pre>
-<p>Pattern <code>async () => { ... }</code> xuất hiện ở <strong>mọi test case</strong> trong Playwright. Bạn sẽ viết nó hàng trăm lần.</p>
+<p>Dòng <code>async ({ page }) => { ... }</code> chính xác là <strong>destructuring trong tham số hàm</strong> mà bạn vừa học! Hãy phân tích từng phần:</p>
+<pre><code>// Playwright truyền cho callback một object có nhiều fixtures:
+// { page, browser, context, request, ... }
+//
+// Khi bạn viết ({ page }), bạn đang destructure để lấy riêng "page"
+// Tương đương với:
 
-<h3>6. Khi nào dùng Arrow Function?</h3>
-<p><strong>Nên dùng arrow function khi:</strong></p>
-<ul>
-<li>Viết callback cho <code>map</code>, <code>filter</code>, <code>forEach</code>, <code>sort</code>, v.v.</li>
-<li>Viết hàm ngắn, đơn giản (1-2 dòng)</li>
-<li>Viết callback cho Playwright test, event handler</li>
-<li>Viết async function độc lập</li>
-</ul>
-<p><strong>Không nên dùng arrow function khi:</strong></p>
-<ul>
-<li>Viết method bên trong object (cần <code>this</code> riêng)</li>
-<li>Cần dùng <code>arguments</code> object (arrow function không có)</li>
-<li>Cần function hoisting (arrow function không được hoisted)</li>
-</ul>
-<p><strong>Trong thực tế</strong>: Khoảng 90% function bạn viết trong Playwright sẽ là arrow function. Đây là cú pháp mặc định của lập trình TypeScript hiện đại.</p>
+function mimuPlaywright(fixtures: { page: string; browser: string }): void {
+  // Cách cũ — truy cập qua fixtures.
+  console.log("Page:", fixtures.page);
+  console.log("Browser:", fixtures.browser);
+}
+mimuPlaywright({ page: "Trang chủ", browser: "Chrome" });
+// Kết quả:
+// Page: Trang chủ
+// Browser: Chrome
+
+// Cách Playwright — destructure trực tiếp
+const mimuPlaywright2 = ({ page, browser }: { page: string; browser: string }): void => {
+  console.log("Page:", page);       // Gọn hơn!
+  console.log("Browser:", browser);
+};
+mimuPlaywright2({ page: "Trang login", browser: "Firefox" });
+// Kết quả:
+// Page: Trang login
+// Browser: Firefox</code></pre>
+<p><strong>Tóm lại:</strong> Mỗi khi bạn viết <code>({ page })</code> trong Playwright, bạn đang nói: "Lấy thuộc tính <code>page</code> từ object fixtures và gán vào biến <code>page</code> để dùng trực tiếp." Đây là destructuring, không phải cú pháp đặc biệt nào cả!</p>
+
+<div class="challenge" data-expected="Đang test: https://example.com&#10;Kết quả: Title đúng">
+  <div class="challenge-prompt">Viết arrow function <code>chayTest</code> nhận destructured <code>{ url, expected }</code> rồi in ra thông tin test:</div>
+  <pre><code>const chayTest = ({ url, expected }: { url: string; expected: string }): void => {
+  console.log("Đang test:", ___);
+  console.log("Kết quả:", ___);
+};
+chayTest({ url: "https://example.com", expected: "Title đúng" });</code></pre>
+</div>
+
+<h3>Tổng hợp kiến thức</h3>
+<table>
+  <tr><th>Khái niệm</th><th>Cú pháp</th><th>Ví dụ</th></tr>
+  <tr><td>Object destructuring</td><td><code>const { a, b } = obj</code></td><td><code>const { ten, tuoi } = nhanVien</code></td></tr>
+  <tr><td>Đổi tên (rename)</td><td><code>const { a: x } = obj</code></td><td><code>const { name: hoTen } = data</code></td></tr>
+  <tr><td>Giá trị mặc định</td><td><code>const { a = val } = obj</code></td><td><code>const { email = "N/A" } = nv</code></td></tr>
+  <tr><td>Array destructuring</td><td><code>const [a, b] = arr</code></td><td><code>const [nhat, nhi] = topNV</code></td></tr>
+  <tr><td>Bỏ qua phần tử</td><td><code>const [, , c] = arr</code></td><td><code>const [, , ba] = top3</code></td></tr>
+  <tr><td>Destructuring tham số</td><td><code>({ a, b }) => { }</code></td><td><code>({ page }) => { page.goto(...) }</code></td></tr>
+  <tr><td>Rest operator</td><td><code>const { a, ...rest } = obj</code></td><td><code>const { ten, ...info } = nv</code></td></tr>
+  <tr><td>Pattern Playwright</td><td><code>async ({ page }) => { }</code></td><td>Destructuring fixture object</td></tr>
+</table>

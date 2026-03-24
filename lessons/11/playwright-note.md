@@ -1,1 +1,1 @@
-Trong Playwright, try/catch dùng để xử lý khi element không tìm thấy, timeout, hoặc network error. Ví dụ: thử click một button, nếu không thấy thì chụp screenshot để debug.
+Trong Playwright, bạn sẽ import rất nhiều thứ: import { test, expect } from '@playwright/test'. Bạn cũng sẽ export page objects và helper functions để tái sử dụng.

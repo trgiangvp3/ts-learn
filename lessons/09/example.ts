@@ -1,136 +1,74 @@
-// ============================================
-// BÀI 8: DESTRUCTURING — VÍ DỤ HOÀN CHỈNH
-// ============================================
+// === ASYNC / AWAIT - BÀI HỌC QUAN TRỌNG NHẤT ===
 
-// --- 1. Object Destructuring cơ bản ---
-console.log("=== Object Destructuring ===");
-const sinhVien = { ten: "Lan", tuoi: 22, nganh: "CNTT", diem: 8.5 };
-
-// Destructure: lấy ten, tuoi, nganh từ object
-const { ten, tuoi, nganh } = sinhVien;
-console.log(`Sinh viên: ${ten}, ${tuoi} tuổi, ngành ${nganh}`);
-
-// Rename: đổi tên biến khi destructure
-const { ten: hoTen, diem: diemTB } = sinhVien;
-console.log(`${hoTen} có điểm TB: ${diemTB}`);
-
-// Default value: giá trị mặc định
-const { ten: name, quocTich = "Việt Nam" } = sinhVien;
-console.log(`${name} đến từ ${quocTich}`);
-
-// --- 2. Array Destructuring ---
-console.log("\n=== Array Destructuring ===");
-const diemSo = [9, 7.5, 8, 6.5, 10];
-
-// Lấy 3 phần tử đầu
-const [diem1, diem2, diem3] = diemSo;
-console.log(`3 điểm đầu: ${diem1}, ${diem2}, ${diem3}`);
-
-// Skip phần tử: bỏ qua phần tử thứ 2, 3
-const [cao, , , , caonhat] = diemSo;
-console.log(`Điểm đầu: ${cao}, Điểm cuối: ${caonhat}`);
-
-// Swap values: hoán đổi giá trị
-let a = "Hello";
-let b = "World";
-[a, b] = [b, a];
-console.log(`Sau swap: a = ${a}, b = ${b}`);
-
-// --- 3. Function Parameter Destructuring ---
-console.log("\n=== Function Parameter Destructuring ===");
-
-interface NhanVien {
-  ten: string;
-  phongBan: string;
-  luong: number;
+// Hàm mô phỏng tác vụ tốn thời gian (giống gọi API hoặc thao tác trình duyệt)
+function moPhong(tenTacVu: string, ms: number): Promise<string> {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(tenTacVu + " - hoàn thành!");
+    }, ms);
+  });
 }
 
-// Destructure ngay trong tham số hàm
-function inNhanVien({ ten, phongBan, luong }: NhanVien): void {
-  console.log(`${ten} - ${phongBan} - Lương: ${luong.toLocaleString()}đ`);
+// Hàm mô phỏng lỗi
+function moPhongLoi(tenTacVu: string): Promise<string> {
+  return new Promise((_, reject) => {
+    setTimeout(() => {
+      reject("Lỗi: " + tenTacVu + " thất bại!");
+    }, 100);
+  });
 }
 
-inNhanVien({ ten: "Hùng", phongBan: "QA", luong: 15000000 });
-inNhanVien({ ten: "Mai", phongBan: "Dev", luong: 20000000 });
+// === VÍ DỤ 1: Async/await cơ bản ===
+async function viDu1() {
+  console.log("=== VÍ DỤ 1: Cơ bản ===");
+  console.log("Bắt đầu gọi món...");
 
-// --- 4. Nested Destructuring ---
-console.log("\n=== Nested Destructuring ===");
-const congTy = {
-  tenCongTy: "TestPro",
-  diaChi: {
-    thanhPho: "Hồ Chí Minh",
-    quan: "Quận 1",
-    duong: "Nguyễn Huệ"
-  },
-  soNhanVien: 50
-};
+  const mon1 = await moPhong("Nấu phở", 300);
+  console.log(mon1);
 
-const { tenCongTy, diaChi: { thanhPho, quan } } = congTy;
-console.log(`${tenCongTy} tại ${quan}, ${thanhPho}`);
+  const mon2 = await moPhong("Pha trà đá", 100);
+  console.log(mon2);
 
-// --- 5. Playwright-style Destructuring ---
-console.log("\n=== Playwright-style Destructuring ===");
-
-// Giả lập kiểu TestFixtures giống Playwright
-interface TestFixtures {
-  page: {
-    goto: (url: string) => void;
-    click: (selector: string) => void;
-    title: () => string;
-  };
-  expect: {
-    toBe: (actual: string, expected: string) => void;
-  };
-  request: {
-    get: (url: string) => void;
-  };
+  console.log("Ăn xong!");
 }
 
-// Tạo object giả lập fixtures
-const fixtures: TestFixtures = {
-  page: {
-    goto: (url: string) => console.log(`  page.goto("${url}")`),
-    click: (selector: string) => console.log(`  page.click("${selector}")`),
-    title: () => "Example Page"
-  },
-  expect: {
-    toBe: (actual: string, expected: string) =>
-      console.log(`  expect "${actual}" toBe "${expected}" → ${actual === expected ? "PASS ✓" : "FAIL ✗"}`)
-  },
-  request: {
-    get: (url: string) => console.log(`  request.get("${url}")`)
+// === VÍ DỤ 2: Nhiều await liên tiếp (mô phỏng Playwright) ===
+async function viDu2() {
+  console.log("\n=== VÍ DỤ 2: Mô phỏng test Playwright ===");
+
+  const b1 = await moPhong("Mở trình duyệt", 200);
+  console.log("Bước 1: " + b1);
+
+  const b2 = await moPhong("Vào trang login", 150);
+  console.log("Bước 2: " + b2);
+
+  const b3 = await moPhong("Nhập username", 100);
+  console.log("Bước 3: " + b3);
+
+  const b4 = await moPhong("Click đăng nhập", 100);
+  console.log("Bước 4: " + b4);
+
+  console.log("Test PASSED!");
+}
+
+// === VÍ DỤ 3: Xử lý lỗi async ===
+async function viDu3() {
+  console.log("\n=== VÍ DỤ 3: Xử lý lỗi ===");
+  try {
+    const ketQua = await moPhongLoi("Tìm nút Submit");
+    console.log(ketQua);
+  } catch (error) {
+    console.log("Đã bắt lỗi: " + error);
+    console.log("Thực hiện chụp screenshot để debug...");
   }
-};
+}
 
-// Pattern giống Playwright: destructure { page, expect } từ fixtures
-const runTest = ({ page, expect }: TestFixtures) => {
-  page.goto("https://example.com");
-  page.click("#login-button");
-  const title = page.title();
-  expect.toBe(title, "Example Page");
-};
+// Chạy tất cả ví dụ tuần tự
+async function chayTatCa() {
+  await viDu1();
+  await viDu2();
+  await viDu3();
+  console.log("\nHoàn thành tất cả ví dụ!");
+}
 
-console.log("Chạy test với destructured fixtures:");
-runTest(fixtures);
-
-// Chỉ lấy request — giống khi viết test API trong Playwright
-const runAPITest = ({ request }: TestFixtures) => {
-  request.get("https://api.example.com/users");
-};
-
-console.log("Chạy API test:");
-runAPITest(fixtures);
-
-// --- 6. Rest Operator ---
-console.log("\n=== Rest Operator ===");
-
-// Rest với array
-const danhSach = [1, 2, 3, 4, 5];
-const [phanTuDau, ...conLai] = danhSach;
-console.log(`Phần tử đầu: ${phanTuDau}`);
-console.log(`Phần còn lại: [${conLai}]`);
-
-// Rest với object
-const { tenCongTy: tenCT, ...thongTinKhac } = congTy;
-console.log(`Công ty: ${tenCT}`);
-console.log(`Thông tin khác:`, thongTinKhac);
+chayTatCa();

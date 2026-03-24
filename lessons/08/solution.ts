@@ -1,30 +1,82 @@
-// Hàm hỗ trợ cho async (có sẵn, không cần sửa)
-const cho = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
+// ============================================
+// BÀI 8: DESTRUCTURING — BÀI TẬP
+// ============================================
 
-// === Bài 1: Chuyển function thường thành arrow function ===
-// Chuyển từ function declaration sang arrow function gán cho const
-const tinhThueSuat = (thuNhap: number, thueSuat: number = 10): number => thuNhap * thueSuat / 100;
+// === Bài 1: Object Destructuring ===
+// Destructure object 'hoSo' để lấy ten, tuoi, email thành các biến riêng
+const hoSo = { ten: "Minh", tuoi: 25, email: "minh@test.com", role: "Tester" };
 
-console.log("Thuế 10% của 15000000: " + tinhThueSuat(15000000));
-console.log("Thuế 20% của 30000000: " + tinhThueSuat(30000000, 20));
+// Dùng destructuring để tách các thuộc tính ten, tuoi, email từ object hoSo
+const { ten, tuoi, email } = hoSo;
 
-// === Bài 2: Arrow function với filter và map ===
-const diemSo = [3, 7, 5, 9, 2, 8, 6];
+console.log("=== Object Destructuring ===");
+console.log(`Tên: ${ten}, Tuổi: ${tuoi}, Email: ${email}`);
 
-// Dùng filter để lọc điểm >= 5, sau đó map để tạo chuỗi "Điểm: X", rồi join bằng ", "
-console.log("Điểm đậu: " + diemSo.filter(d => d >= 5).map(d => `Điểm: ${d}`).join(", "));
+// === Bài 2: Array Destructuring ===
+// Destructure array 'toaDo' để lấy x, y, z
+const toaDo = [10, 20, 30];
 
-// === Bài 3: Async arrow function ===
-// Viết async arrow function: đợi 100ms rồi trả về chuỗi thông báo đã tải xong
-const layDuLieu = async (ten: string): Promise<string> => {
-  await cho(100);
-  return "Dữ liệu của " + ten + " đã tải xong";
+// Dùng destructuring mảng để gán từng phần tử vào biến x, y, z
+const [x, y, z] = toaDo;
+
+console.log("=== Array Destructuring ===");
+console.log(`X: ${x}, Y: ${y}, Z: ${z}`);
+
+// === Bài 3: Function Parameter Destructuring ===
+// Viết function inThongTin nhận object destructured { ten, role }
+// và in ra: "Nhân viên: [ten] - Role: [role]"
+
+interface ThongTinNV {
+  ten: string;
+  role: string;
+}
+
+// Dùng destructuring ngay trong tham số hàm để lấy ten và role
+function inThongTin({ ten, role }: ThongTinNV): void {
+  console.log(`Nhân viên: ${ten} - Role: ${role}`);
+}
+
+console.log("=== Function Destructuring ===");
+inThongTin({ ten: "Minh", role: "Tester" });
+
+// === Bài 4: Playwright-style Destructuring ===
+// Viết function giống cách Playwright dùng: ({ page, expect }) => { ... }
+
+interface TestFixtures {
+  page: {
+    goto: (url: string) => void;
+  };
+  expect: {
+    toBe: (actual: string, expected: string) => void;
+  };
+}
+
+const testFixtures: TestFixtures = {
+  page: {
+    goto: (url: string) => console.log(`Navigating to: ${url}`)
+  },
+  expect: {
+    toBe: (actual: string, expected: string) =>
+      console.log(`Expect: ${actual} equals ${expected}`)
+  }
 };
 
-const main = async () => {
-  // Gọi layDuLieu và in kết quả ra console
-  const ketQua = await layDuLieu("Playwright");
-  console.log(ketQua);
+// Dùng destructuring kiểu Playwright: tách page và expect từ tham số
+const chayTest = ({ page, expect }: TestFixtures) => {
+  page.goto("https://example.com");
+  expect.toBe("Title", "Example Page");
 };
 
-main();
+console.log("=== Playwright-style Destructuring ===");
+chayTest(testFixtures);
+
+// === Bài 5: Rest Operator ===
+// Dùng rest operator để tách phần tử đầu và phần còn lại
+const mangSo = [1, 2, 3, 4, 5];
+
+// Dùng destructuring kết hợp rest operator (...) để lấy phần tử đầu và mảng còn lại
+const [dau, ...conLai] = mangSo;
+
+console.log("=== Rest Operator ===");
+console.log(`Phần tử đầu: ${dau}`);
+console.log(`Phần còn lại: ${conLai}`);

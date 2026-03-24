@@ -1,179 +1,354 @@
-<h3>1. Object (Đối tượng) là gì?</h3>
-<p>Nếu array giống như một <strong>danh sách</strong> đánh số thứ tự, thì object giống như một <strong>tấm thẻ thông tin</strong> — mỗi thông tin có một tên (key) và một giá trị (value). Ví dụ: thẻ sinh viên có các thông tin: họ tên, mã số, ngày sinh, lớp — mỗi thông tin là một cặp key-value.</p>
-<pre><code>const sinhVien = {
-  hoTen: "Nguyễn Văn An",
-  maSo: "SV001",
-  tuoi: 20,
-  dangHoc: true
-};
-console.log("sinhVien:", sinhVien);
-console.log("Họ tên:", sinhVien.hoTen);
-console.log("Mã số:", sinhVien.maSo);
-console.log("Tuổi:", sinhVien.tuoi);
-console.log("Đang học:", sinhVien.dangHoc);</code></pre>
-<p>Ở đây, <code>hoTen</code>, <code>maSo</code>, <code>tuoi</code>, <code>dangHoc</code> là các <strong>key</strong> (khóa/tên thuộc tính). <code>"Nguyễn Văn An"</code>, <code>"SV001"</code>, <code>20</code>, <code>true</code> là các <strong>value</strong> (giá trị).</p>
+<h3>1. Tại sao cần Object?</h3>
+<p>Bạn đang xây <strong>app quản lý nhân viên</strong> cho công ty. Mỗi nhân viên có tên, tuổi, vị trí. Nếu dùng biến rời rạc, mọi thứ sẽ rất lộn xộn.</p>
+<pre><code>// Cách TỆ — 3 biến rời rạc cho 1 nhân viên
+const tenNV: string = "Nguyễn Văn An";
+const tuoiNV: number = 28;
+const viTriNV: string = "Developer";
+console.log(tenNV, tuoiNV, viTriNV);
+// Nếu có 50 nhân viên → 150 biến?? Không thể quản lý!
 
-<h3>2. Khai báo Object với kiểu dữ liệu (Type Annotation)</h3>
-<p>Trong TypeScript, bạn nên khai báo kiểu dữ liệu cho object để TypeScript giúp kiểm tra lỗi:</p>
-<pre><code>// Cách 1: Inline type
-const nhanVien: { ten: string; tuoi: number; vaiTro: string } = {
-  ten: "Bình",
+// Cách ĐÚNG — 1 object chứa tất cả thông tin
+const nhanVien = {
+  ten: "Nguyễn Văn An",
   tuoi: 28,
-  vaiTro: "Developer"
+  viTri: "Developer"
 };
-console.log("nhanVien:", nhanVien);
+console.log("Nhân viên:", nhanVien);
+console.log("Tên:", nhanVien.ten);
+console.log("Tuổi:", nhanVien.tuoi);
+console.log("Vị trí:", nhanVien.viTri);</code></pre>
+<p>Object giống như một <strong>tấm thẻ thông tin</strong> — mỗi thông tin có một tên (<code>key</code>) và một giá trị (<code>value</code>). Ví dụ: <code>ten</code> là key, <code>"Nguyễn Văn An"</code> là value.</p>
 
-// Cách 2: Dùng type alias (gọn và tái sử dụng được)
-type NhanVien = {
+<div class="challenge" data-expected="Toyota&#10;2023">
+  <div class="challenge-prompt">Tạo object <code>xe</code> với thuộc tính <code>hang</code> là "Toyota" và <code>nam</code> là 2023, rồi in ra:</div>
+  <pre><code>const xe = {
+  hang: ___,
+  nam: ___
+};
+console.log(xe.hang);
+console.log(xe.nam);</code></pre>
+</div>
+
+<h3>2. Khai báo Object với kiểu (interface)</h3>
+<p>Tiếp theo, bạn cần đảm bảo <strong>mọi nhân viên</strong> đều có đủ thông tin (tên, tuổi, vị trí). TypeScript cho phép định nghĩa <strong>cấu trúc bắt buộc</strong> bằng <code>interface</code>.</p>
+<pre><code>// Định nghĩa cấu trúc nhân viên
+interface NhanVien {
   ten: string;
   tuoi: number;
-  vaiTro: string;
-};
-
-const nv1: NhanVien = { ten: "Bình", tuoi: 28, vaiTro: "Developer" };
-const nv2: NhanVien = { ten: "Cường", tuoi: 30, vaiTro: "Tester" };
-console.log("nv1:", nv1);
-console.log("nv2:", nv2);
-
-// Cách 3: Dùng interface
-interface SanPham {
-  ten: string;
-  gia: number;
-  moTa: string;
+  viTri: string;
 }
 
-const sp: SanPham = { ten: "Laptop", gia: 25000000, moTa: "Laptop gaming" };
-console.log("sp:", sp);</code></pre>
-<p><strong>type vs interface:</strong> Cả hai đều dùng để định nghĩa kiểu cho object. <code>interface</code> thường được dùng nhiều hơn trong các dự án lớn vì có thể mở rộng (extend). Với người mới, dùng cái nào cũng được.</p>
+// Bây giờ TypeScript sẽ kiểm tra — thiếu thuộc tính sẽ báo lỗi!
+const nv1: NhanVien = {
+  ten: "Nguyễn Văn An",
+  tuoi: 28,
+  viTri: "Developer"
+};
+console.log("NV1:", nv1.ten, "-", nv1.viTri);
 
-<h3>3. Truy cập thuộc tính Object</h3>
-<p>Có 2 cách để truy cập thuộc tính:</p>
-<pre><code>const xe = { hang: "Toyota", mau: "Trắng", nam: 2023 };
+const nv2: NhanVien = {
+  ten: "Trần Thị Bình",
+  tuoi: 32,
+  viTri: "Designer"
+};
+console.log("NV2:", nv2.ten, "-", nv2.viTri);
+
+// Lỗi nếu thiếu thuộc tính:
+// const nv3: NhanVien = { ten: "Cường" }; // LỖI! Thiếu tuoi và viTri</code></pre>
+<p><code>interface</code> giống như một bản <strong>khuôn mẫu</strong>: quy định object phải có những thuộc tính gì và kiểu dữ liệu gì. TypeScript sẽ tự động kiểm tra và báo lỗi nếu sai.</p>
+
+<div class="challenge" data-expected="Buddy&#10;3">
+  <div class="challenge-prompt">Định nghĩa interface <code>ThuCung</code> với <code>ten</code> (string) và <code>tuoi</code> (number), rồi tạo object:</div>
+  <pre><code>interface ThuCung {
+  ten: ___;
+  tuoi: ___;
+}
+
+const meo: ThuCung = { ten: "Buddy", tuoi: 3 };
+console.log(meo.ten);
+console.log(meo.tuoi);</code></pre>
+</div>
+
+<h3>3. Truy cập thuộc tính</h3>
+<p>Giờ bạn cần hiển thị thông tin nhân viên trên giao diện app. Có 2 cách truy cập thuộc tính:</p>
+<pre><code>interface NhanVien {
+  ten: string;
+  tuoi: number;
+  viTri: string;
+}
+
+const nv: NhanVien = {
+  ten: "Nguyễn Văn An",
+  tuoi: 28,
+  viTri: "Developer"
+};
 
 // Cách 1: Dot notation (dấu chấm) — phổ biến nhất
-console.log(xe.hang);  // "Toyota"
-console.log(xe.mau);   // "Trắng"
+console.log("Tên:", nv.ten);      // "Nguyễn Văn An"
+console.log("Vị trí:", nv.viTri); // "Developer"
 
 // Cách 2: Bracket notation (dấu ngoặc vuông)
-console.log(xe["hang"]); // "Toyota"
-console.log(xe["nam"]);  // 2023</code></pre>
-<p><strong>Khi nào dùng bracket notation?</strong> Khi tên thuộc tính là một biến, hoặc tên thuộc tính chứa ký tự đặc biệt (dấu cách, dấu gạch ngang).</p>
-<pre><code>const xe2 = { hang: "Toyota", mau: "Trắng", nam: 2023 };
-const key: string = "mau";
-console.log("key:", key);
-console.log("xe2[key]:", xe2[key]); // "Trắng" — dùng biến làm key</code></pre>
+console.log("Tuổi:", nv["tuoi"]); // 28
+
+// Hiển thị trên giao diện
+console.log(`Nhân viên: ${nv.ten} (${nv.tuoi} tuổi) — ${nv.viTri}`);</code></pre>
+<p><strong>Khi nào dùng bracket notation?</strong> Khi tên thuộc tính nằm trong một biến:</p>
+<pre><code>const nv = { ten: "An", tuoi: 28, viTri: "Developer" };
+
+const key: string = "viTri";
+console.log("Dùng biến làm key:", nv[key]); // "Developer"</code></pre>
+
+<div class="challenge" data-expected="Trần Bình — Designer">
+  <div class="challenge-prompt">Truy cập thuộc tính để in ra theo định dạng "Tên — Vị trí":</div>
+  <pre><code>const nv = { ten: "Trần Bình", tuoi: 30, viTri: "Designer" };
+
+console.log(`${nv.___} — ${nv.___}`);</code></pre>
+</div>
 
 <h3>4. Thay đổi và thêm thuộc tính</h3>
-<pre><code>const nguoi: { ten: string; tuoi: number } = { ten: "An", tuoi: 25 };
-console.log("Trước khi thay đổi:", nguoi);
-
-// Thay đổi giá trị
-nguoi.tuoi = 26;
-console.log("Sau khi thay đổi tuổi:", nguoi.tuoi); // 26
-console.log("nguoi sau thay đổi:", nguoi);
-
-// Lưu ý: dù khai báo bằng const, bạn vẫn có thể thay đổi
-// thuộc tính bên trong object. const chỉ ngăn gán lại
-// toàn bộ object.
-console.log("const chỉ ngăn gán lại toàn bộ object, không ngăn thay đổi thuộc tính");
-// nguoi = { ten: "B", tuoi: 30 }; // LỖI!</code></pre>
-
-<h3>5. Optional Properties (Thuộc tính tùy chọn)</h3>
-<p>Dùng dấu <code>?</code> sau tên thuộc tính để đánh dấu nó là <strong>không bắt buộc</strong>:</p>
-<pre><code>interface NguoiDung {
-  ten: string;
-  email: string;
-  soDienThoai?: string;  // Không bắt buộc
-  diaChi?: string;       // Không bắt buộc
-}
-
-// OK - không cần soDienThoai và diaChi
-const user1: NguoiDung = { ten: "An", email: "an@gmail.com" };
-console.log("user1:", user1);
-console.log("user1.soDienThoai:", user1.soDienThoai); // undefined vì không truyền
-
-// OK - có thêm soDienThoai
-const user2: NguoiDung = {
-  ten: "Bình",
-  email: "binh@gmail.com",
-  soDienThoai: "0901234567"
-};
-console.log("user2:", user2);
-console.log("user2.soDienThoai:", user2.soDienThoai); // "0901234567"</code></pre>
-
-<h3>6. Object lồng nhau (Nested Objects)</h3>
-<p>Thuộc tính của object có thể là một object khác:</p>
-<pre><code>interface DiaChi {
-  soNha: string;
-  duong: string;
-  thanhPho: string;
-}
-
-interface HocSinh {
+<p>Vấn đề mới: nhân viên An được tăng lương và cần bổ sung email liên lạc. Bạn cần <strong>thay đổi</strong> thuộc tính hiện có và <strong>thêm</strong> thuộc tính mới.</p>
+<pre><code>interface NhanVien {
   ten: string;
   tuoi: number;
+  viTri: string;
+  luong: number;
+  email?: string;  // optional — sẽ học ở phần sau
+}
+
+const nv: NhanVien = {
+  ten: "Nguyễn Văn An",
+  tuoi: 28,
+  viTri: "Developer",
+  luong: 20000000
+};
+console.log("Lương ban đầu:", nv.luong);  // 20000000
+
+// Thay đổi thuộc tính — tăng lương
+nv.luong = 25000000;
+console.log("Lương sau tăng:", nv.luong); // 25000000
+
+// Thêm thuộc tính mới
+nv.email = "an@congty.vn";
+console.log("Email:", nv.email);          // "an@congty.vn"
+
+// Thay đổi vị trí
+nv.viTri = "Senior Developer";
+console.log("Vị trí mới:", nv.viTri);    // "Senior Developer"</code></pre>
+<p><strong>Lưu ý:</strong> Dù khai báo bằng <code>const</code>, bạn vẫn thay đổi được thuộc tính bên trong object. <code>const</code> chỉ ngăn gán lại <strong>toàn bộ</strong> object (<code>nv = {...}</code> sẽ lỗi).</p>
+
+<div class="challenge" data-expected="35&#10;Senior Designer">
+  <div class="challenge-prompt">Thay đổi tuổi thành 35 và vị trí thành "Senior Designer":</div>
+  <pre><code>const nv = { ten: "Bình", tuoi: 30, viTri: "Designer" };
+
+nv.___ = 35;
+nv.___ = "Senior Designer";
+
+console.log(nv.tuoi);
+console.log(nv.viTri);</code></pre>
+</div>
+
+<h3>5. Optional properties — Thuộc tính tùy chọn</h3>
+<p>Tiếp theo, bạn nhận ra không phải nhân viên nào cũng có số điện thoại (có người chưa cung cấp). Dùng dấu <code>?</code> để đánh dấu thuộc tính <strong>không bắt buộc</strong>.</p>
+<pre><code>interface NhanVien {
+  ten: string;
+  tuoi: number;
+  viTri: string;
+  soDienThoai?: string;  // ? = không bắt buộc
+  email?: string;         // ? = không bắt buộc
+}
+
+// OK — không cần soDienThoai và email
+const nv1: NhanVien = {
+  ten: "An",
+  tuoi: 28,
+  viTri: "Developer"
+};
+console.log("NV1 SĐT:", nv1.soDienThoai); // undefined
+
+// OK — có thêm soDienThoai
+const nv2: NhanVien = {
+  ten: "Bình",
+  tuoi: 32,
+  viTri: "Designer",
+  soDienThoai: "0901234567"
+};
+console.log("NV2 SĐT:", nv2.soDienThoai); // "0901234567"
+
+// Kiểm tra trước khi dùng
+if (nv1.soDienThoai) {
+  console.log("Gọi cho:", nv1.soDienThoai);
+} else {
+  console.log("NV1 chưa có SĐT");
+}
+// Kết quả: NV1 chưa có SĐT</code></pre>
+
+<div class="challenge" data-expected="undefined&#10;an@email.com">
+  <div class="challenge-prompt">Tạo interface có thuộc tính <code>email</code> tùy chọn. Tạo 2 object: 1 không có email, 1 có email:</div>
+  <pre><code>interface NguoiDung {
+  ten: string;
+  email___  string;  // Thêm dấu để đánh dấu tùy chọn
+}
+
+const u1: NguoiDung = { ten: "An" };
+const u2: NguoiDung = { ten: "Bình", email: "an@email.com" };
+
+console.log(u1.email);
+console.log(u2.email);</code></pre>
+</div>
+
+<h3>6. Object lồng nhau — Thông tin chi tiết hơn</h3>
+<p>Giờ khách hàng yêu cầu mỗi nhân viên cần có <strong>địa chỉ chi tiết</strong> gồm thành phố và quận. Thuộc tính của object có thể là một object khác.</p>
+<pre><code>interface DiaChi {
+  thanhPho: string;
+  quan: string;
+}
+
+interface NhanVien {
+  ten: string;
+  tuoi: number;
+  viTri: string;
   diaChi: DiaChi;
 }
 
-const hs: HocSinh = {
-  ten: "Dung",
-  tuoi: 16,
+const nv: NhanVien = {
+  ten: "Nguyễn Văn An",
+  tuoi: 28,
+  viTri: "Developer",
   diaChi: {
-    soNha: "123",
-    duong: "Lê Lợi",
-    thanhPho: "Hồ Chí Minh"
+    thanhPho: "Hồ Chí Minh",
+    quan: "Quận 1"
   }
 };
 
-console.log("Học sinh:", hs);
-console.log("Tên:", hs.ten);
-console.log("Địa chỉ:", hs.diaChi);
-console.log("Thành phố:", hs.diaChi.thanhPho); // "Hồ Chí Minh"</code></pre>
+console.log("Tên:", nv.ten);
+console.log("Thành phố:", nv.diaChi.thanhPho);  // "Hồ Chí Minh"
+console.log("Quận:", nv.diaChi.quan);             // "Quận 1"
+console.log(`${nv.ten} ở ${nv.diaChi.quan}, ${nv.diaChi.thanhPho}`);</code></pre>
 
-<h3>7. Destructuring (Phân rã Object)</h3>
-<p>Destructuring cho phép bạn <strong>trích xuất</strong> các thuộc tính từ object thành các biến riêng lẻ một cách gọn gàng:</p>
-<pre><code>const sanPham = { ten: "iPhone", gia: 30000000, mau: "Đen" };
-console.log("sanPham:", sanPham);
+<div class="challenge" data-expected="Hà Nội&#10;Ba Đình">
+  <div class="challenge-prompt">Truy cập thông tin địa chỉ của nhân viên:</div>
+  <pre><code>const nv = {
+  ten: "Bình",
+  diaChi: {
+    thanhPho: "Hà Nội",
+    quan: "Ba Đình"
+  }
+};
 
-// Cách thường
-const ten1 = sanPham.ten;
-const gia1 = sanPham.gia;
-console.log("Cách thường - ten1:", ten1);
-console.log("Cách thường - gia1:", gia1);
+console.log(nv.___.___);    // "Hà Nội"
+console.log(nv.___.___);</code></pre>
+</div>
 
-// Destructuring — gọn hơn!
-const { ten, gia, mau } = sanPham;
-console.log("Destructuring - ten:", ten);   // "iPhone"
-console.log("Destructuring - gia:", gia);   // 30000000
-console.log("Destructuring - mau:", mau);   // "Đen"
-
-// Đổi tên biến khi destructuring
-const { ten: tenSP, gia: giaSP } = sanPham;
-console.log("Đổi tên - tenSP:", tenSP); // "iPhone"
-console.log("Đổi tên - giaSP:", giaSP); // 30000000</code></pre>
-
-<h3>8. Array of Objects (Mảng các Object)</h3>
-<p>Trong thực tế, bạn thường làm việc với mảng các object — ví dụ danh sách sản phẩm, danh sách user, v.v.</p>
-<pre><code>interface MonHoc {
+<h3>7. Mảng các Object — Danh sách toàn bộ nhân viên</h3>
+<p>Cuối cùng, bạn cần quản lý <strong>danh sách toàn bộ nhân viên</strong> — đây là mảng mà mỗi phần tử là một object.</p>
+<pre><code>interface NhanVien {
   ten: string;
-  diem: number;
+  tuoi: number;
+  viTri: string;
+  luong: number;
 }
 
-const bangDiem: MonHoc[] = [
-  { ten: "Toán", diem: 9 },
-  { ten: "Lý", diem: 7.5 },
-  { ten: "Hóa", diem: 8 }
+const danhSachNV: NhanVien[] = [
+  { ten: "An", tuoi: 28, viTri: "Developer", luong: 25000000 },
+  { ten: "Bình", tuoi: 32, viTri: "Designer", luong: 20000000 },
+  { ten: "Cường", tuoi: 25, viTri: "Tester", luong: 18000000 }
 ];
 
-console.log("Bảng điểm:", bangDiem);
-console.log("--- In từng môn ---");
-for (const mon of bangDiem) {
-  console.log(`${mon.ten}: ${mon.diem}`);
-}</code></pre>
+console.log("Tổng nhân viên:", danhSachNV.length); // 3
 
-<h3>9. Lỗi thường gặp</h3>
-<ul>
-<li><strong>Thiếu thuộc tính bắt buộc:</strong> TypeScript sẽ báo lỗi nếu bạn thiếu một thuộc tính không có dấu <code>?</code></li>
-<li><strong>Truy cập thuộc tính không tồn tại:</strong> TypeScript sẽ cảnh báo nếu bạn truy cập thuộc tính không được khai báo trong type/interface</li>
-<li><strong>Nhầm lẫn const với immutable:</strong> <code>const</code> chỉ ngăn gán lại biến, không ngăn thay đổi thuộc tính bên trong object</li>
-</ul>
+// Duyệt danh sách
+for (const nv of danhSachNV) {
+  console.log(`${nv.ten} — ${nv.viTri} — ${nv.luong} VND`);
+}
+// An — Developer — 25000000 VND
+// Bình — Designer — 20000000 VND
+// Cường — Tester — 18000000 VND</code></pre>
+<pre><code>// Kết hợp với filter: lọc NV lương >= 20 triệu
+interface NhanVien {
+  ten: string;
+  tuoi: number;
+  viTri: string;
+  luong: number;
+}
+
+const danhSachNV: NhanVien[] = [
+  { ten: "An", tuoi: 28, viTri: "Developer", luong: 25000000 },
+  { ten: "Bình", tuoi: 32, viTri: "Designer", luong: 20000000 },
+  { ten: "Cường", tuoi: 25, viTri: "Tester", luong: 18000000 }
+];
+
+const luongCao: NhanVien[] = danhSachNV.filter(nv => nv.luong >= 20000000);
+console.log("NV lương cao:");
+for (const nv of luongCao) {
+  console.log(`  ${nv.ten}: ${nv.luong}`);
+}
+// NV lương cao:
+//   An: 25000000
+//   Bình: 20000000</code></pre>
+
+<div class="challenge" data-expected="3&#10;An&#10;Cường">
+  <div class="challenge-prompt">Tạo mảng 3 nhân viên, in tổng số, rồi in tên NV đầu và cuối:</div>
+  <pre><code>interface NhanVien {
+  ten: string;
+  viTri: string;
+}
+
+const ds: NhanVien[] = [
+  { ten: "An", viTri: "Dev" },
+  { ten: "Bình", viTri: "Design" },
+  { ten: "Cường", viTri: "Test" }
+];
+
+console.log(ds.___);           // 3
+console.log(ds[___].ten);      // "An"
+console.log(ds[ds.length - ___].ten);  // "Cường"</code></pre>
+</div>
+
+<h3>Tổng hợp kiến thức</h3>
+<table>
+  <tr>
+    <th>Khái niệm</th>
+    <th>Cú pháp</th>
+    <th>Ý nghĩa</th>
+  </tr>
+  <tr>
+    <td>Tạo object</td>
+    <td><code>const obj = { key: value }</code></td>
+    <td>Nhóm nhiều thông tin liên quan</td>
+  </tr>
+  <tr>
+    <td>Interface</td>
+    <td><code>interface Tên { key: kiểu }</code></td>
+    <td>Định nghĩa cấu trúc bắt buộc</td>
+  </tr>
+  <tr>
+    <td>Dot notation</td>
+    <td><code>obj.key</code></td>
+    <td>Truy cập thuộc tính (phổ biến nhất)</td>
+  </tr>
+  <tr>
+    <td>Bracket notation</td>
+    <td><code>obj["key"]</code></td>
+    <td>Truy cập khi key là biến</td>
+  </tr>
+  <tr>
+    <td>Thay đổi thuộc tính</td>
+    <td><code>obj.key = giá_trị_mới</code></td>
+    <td>Cập nhật giá trị (const vẫn OK)</td>
+  </tr>
+  <tr>
+    <td>Optional property</td>
+    <td><code>key?: kiểu</code></td>
+    <td>Thuộc tính không bắt buộc</td>
+  </tr>
+  <tr>
+    <td>Nested object</td>
+    <td><code>obj.outer.inner</code></td>
+    <td>Object bên trong object</td>
+  </tr>
+  <tr>
+    <td>Mảng object</td>
+    <td><code>const arr: Type[] = [...]</code></td>
+    <td>Danh sách nhiều object cùng kiểu</td>
+  </tr>
+</table>

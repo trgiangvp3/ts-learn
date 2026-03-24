@@ -1,2 +1,9 @@
-<p>Bài này dạy bạn cách viết <strong>Arrow Function</strong> — cú pháp hàm ngắn gọn và hiện đại nhất trong TypeScript. Bạn sẽ học cách chuyển từ function thường sang arrow function, sử dụng <em>implicit return</em>, viết callback ngắn gọn với các phương thức mảng như <code>map</code>, <code>filter</code>, và kết hợp arrow function với <code>async/await</code>.</p>
-<p>Arrow function là cú pháp <strong>quan trọng nhất</strong> bạn cần nắm trước khi học Playwright. Mọi test case trong Playwright đều viết dưới dạng <code>test('...', async ({ page }) => { ... })</code> — đó chính là arrow function. Mọi callback, mọi helper, mọi page action đều dùng arrow function. Nếu không hiểu cú pháp này, bạn sẽ không đọc được bất kỳ file test Playwright nào.</p>
+<h2>Destructuring — Phân rã giá trị</h2>
+
+<p>
+  <strong>Destructuring</strong> là cú pháp cho phép bạn "mở hộp" một object hoặc array để lấy các giá trị bên trong ra thành các biến riêng lẻ. Thay vì phải viết <code>person.name</code>, <code>person.age</code> nhiều lần, bạn chỉ cần viết <code>const { name, age } = person</code> — gọn gàng, dễ đọc, và rất phổ biến trong TypeScript hiện đại.
+</p>
+
+<p>
+  Destructuring đặc biệt quan trọng vì đây chính là cú pháp cốt lõi của <strong>Playwright</strong>. Khi bạn viết <code>test('...', async ({ page }) => { })</code>, phần <code>({ page })</code> chính là destructuring — bạn đang lấy <code>page</code> ra từ object fixtures mà Playwright truyền vào. Nếu không hiểu destructuring, bạn sẽ không hiểu được bất kỳ dòng code Playwright nào. Hãy nắm vững bài này trước khi bước sang async/await và Playwright!
+</p>

@@ -1,58 +1,90 @@
-## Arrow Function trong Playwright
+# Destructuring trong Playwright — Pattern quan trọng nhất
 
-Arrow function là cú pháp **mặc định** trong Playwright. Bạn không thể viết test Playwright mà không dùng arrow function. Dưới đây là những nơi arrow function xuất hiện:
+## Tại sao bài này cực kỳ quan trọng?
 
-### 1. Mỗi test case là một arrow function
+Destructuring là **CÚ PHÁP XUẤT HIỆN NHIỀU NHẤT** trong code Playwright. Nếu bạn không hiểu destructuring, bạn sẽ không đọc được bất kỳ test Playwright nào.
+
+## Pattern #1: Test function — `({ page }) => {}`
 
 ```typescript
-test('đăng nhập thành công', async ({ page }) => {
-  await page.goto('/login');
+test('login test', async ({ page }) => {
+  await page.goto('https://example.com');
   await page.fill('#username', 'admin');
-  await page.fill('#password', '123456');
-  await page.click('button[type="submit"]');
-  await expect(page).toHaveURL('/dashboard');
+  await page.click('#login');
 });
 ```
 
-Pattern `async ({ page }) => { ... }` là thứ bạn viết **mỗi ngày** khi làm automation test. Đây là arrow function nhận tham số destructured `{ page }` — bạn sẽ học destructuring ở bài sau.
-
-### 2. Locator và filter dùng arrow function
+Phần `({ page })` chính là destructuring! Playwright truyền vào một object chứa nhiều fixtures, và bạn **destructure** để lấy ra `page`. Tương đương với:
 
 ```typescript
-// Lọc element theo điều kiện
-const row = page.locator('tr').filter({ hasText: 'Hoàn thành' });
-
-// Xử lý danh sách element
-const allItems = await page.locator('.item').all();
-const texts = await Promise.all(
-  allItems.map(item => item.textContent())
-);
-```
-
-### 3. Helper function là arrow function
-
-```typescript
-// Helper function dùng lại trong nhiều test
-const login = async (page: Page, user: string, pass: string) => {
-  await page.goto('/login');
-  await page.fill('#username', user);
-  await page.fill('#password', pass);
-  await page.click('#login-btn');
-};
-
-// beforeEach dùng arrow function
-test.beforeEach(async ({ page }) => {
-  await login(page, 'admin', '123456');
+test('login test', async (fixtures) => {
+  const page = fixtures.page;
+  await page.goto('https://example.com');
 });
 ```
 
-### 4. Mọi file test Playwright đều đầy arrow function
+## Pattern #2: Lấy nhiều fixtures cùng lúc
 
-Mở bất kỳ file test Playwright nào, bạn sẽ thấy:
-- `test('...', async ({ page }) => { })` — test case
-- `test.describe('...', () => { })` — nhóm test
-- `test.beforeEach(async ({ page }) => { })` — setup
-- `test.afterEach(async ({ page }) => { })` — cleanup
-- `expect(value).toSatisfy(v => v > 0)` — assertion tùy chỉnh
+```typescript
+// Destructure nhiều fixtures từ cùng một object
+test('api test', async ({ page, request, context }) => {
+  const response = await request.get('/api/users');
+  await page.goto('/users');
+});
+```
 
-**Tóm lại**: Nắm vững arrow function = đọc hiểu được mọi file test Playwright. Đây là bước bắt buộc trước khi bạn bắt đầu viết automation test.
+Bạn có thể lấy bao nhiêu fixtures tùy thích — chỉ cần liệt kê trong `{ }`.
+
+## Pattern #3: Destructure từ kết quả trả về
+
+```typescript
+// Destructure response từ API call
+const { status, statusText } = await request.get('/api/users');
+console.log(status); // 200
+
+// Destructure context options
+const { baseURL, timeout } = config.use;
+
+// Destructure từ browser.newContext()
+const { request, context } = await browser.newContext();
+```
+
+## Pattern #4: Config destructuring
+
+```typescript
+// playwright.config.ts thường dùng destructuring
+const { BASE_URL, API_KEY } = process.env;
+
+export default defineConfig({
+  use: {
+    baseURL: BASE_URL,
+  },
+});
+```
+
+## Pattern #5: Destructuring trong expect
+
+```typescript
+test('check user', async ({ page }) => {
+  const user = await page.evaluate(() => {
+    return { name: 'An', role: 'admin' };
+  });
+
+  // Destructure kết quả
+  const { name, role } = user;
+  expect(name).toBe('An');
+  expect(role).toBe('admin');
+});
+```
+
+## Tóm tắt
+
+| Pattern | Ví dụ | Giải thích |
+|---------|-------|------------|
+| Test fixtures | `async ({ page }) => {}` | Lấy `page` từ fixtures object |
+| Nhiều fixtures | `async ({ page, request }) => {}` | Lấy nhiều fixtures cùng lúc |
+| API response | `const { status } = response` | Lấy `status` từ response object |
+| Config | `const { baseURL } = config` | Lấy config values |
+| Environment | `const { BASE_URL } = process.env` | Lấy biến môi trường |
+
+**Quy tắc vàng:** Mỗi khi thấy `{ }` bên trái dấu `=` hoặc trong tham số hàm `({ })`, đó là destructuring. Đây là cú pháp bạn sẽ dùng trong MỌI file test Playwright.

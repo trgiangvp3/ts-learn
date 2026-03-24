@@ -1,110 +1,253 @@
-<h3>1. Function là gì?</h3>
-<p>Function (hàm) là một khối code được đặt tên, có thể tái sử dụng nhiều lần. Thay vì viết lại cùng một đoạn code, bạn gói nó vào một function và gọi lại khi cần. Function là nền tảng quan trọng nhất trong lập trình — mọi chương trình đều được xây dựng từ các function.</p>
-<p>Hãy tưởng tượng function như một <strong>công thức nấu ăn</strong>: bạn viết công thức một lần (định nghĩa function), và mỗi khi muốn nấu món đó, bạn chỉ cần làm theo công thức (gọi function). Nguyên liệu bạn bỏ vào là <strong>tham số (parameters)</strong>, món ăn hoàn thành là <strong>giá trị trả về (return value)</strong>.</p>
+<h3>1. Tại sao cần hàm?</h3>
+<p>Nối tiếp bài 06, bạn đã có danh sách nhân viên. Giờ sếp giao việc: <strong>tính lương cho từng nhân viên</strong>. Bạn bắt đầu viết code tính lương cho nhân viên đầu tiên:</p>
+<pre><code>const luongCoBan1 = 10_000_000;
+const heSo1 = 1.5;
+const luong1 = luongCoBan1 * heSo1;
+console.log("Lương NV1:", luong1);
+// Kết quả: Lương NV1: 15000000</code></pre>
+<p>Rồi nhân viên thứ hai, thứ ba... Bạn copy-paste 100 lần? Nếu công thức thay đổi, bạn phải sửa <strong>100 chỗ</strong>. Đó là lý do chúng ta cần <strong>hàm (function)</strong> — viết một lần, dùng mọi nơi.</p>
 
-<h3>2. Khai báo Function (Function Declaration)</h3>
-<p>Cách phổ biến nhất để tạo function trong TypeScript:</p>
-<pre><code>// Cú pháp khai báo function (ví dụ minh họa):
-// function tenHam(thamSo1: kieuDuLieu, thamSo2: kieuDuLieu): kieuTraVe {
-//   // code xử lý
-//   return ketQua;
-// }
+<div class="challenge" data-expected="Lương NV1: 15000000&#10;Lương NV2: 24000000">
+  <div class="challenge-prompt">Tính lương cho 2 nhân viên bằng cách thủ công (chưa dùng hàm). NV1: lương cơ bản 10000000, hệ số 1.5. NV2: lương cơ bản 12000000, hệ số 2:</div>
+  <pre><code>const luongCoBan1 = 10_000_000;
+const heSo1 = 1.5;
+const luong1 = luongCoBan1 * ___;
+console.log("Lương NV1:", luong1);
 
-// Ví dụ thực tế:
-function tinhTich(a: number, b: number): number {
-  return a * b;
+const luongCoBan2 = ___;
+const heSo2 = 2;
+const luong2 = ___ * heSo2;
+console.log("Lương NV2:", luong2);</code></pre>
+</div>
+
+<h3>2. Khai báo hàm — Viết một lần, dùng mọi nơi</h3>
+<p>Thay vì copy-paste, ta gói công thức vào một <strong>hàm</strong>:</p>
+<pre><code>function tinhLuong(luongCoBan: number, heSo: number): number {
+  return luongCoBan * heSo;
 }
-console.log("tinhTich(3, 4):", tinhTich(3, 4)); // 12</code></pre>
-<p>Ví dụ cụ thể:</p>
-<pre><code>function chaoMung(ten: string): string {
-  return "Xin chào, " + ten + "!";
-}
-console.log(chaoMung("Minh"));  // Xin chào, Minh!
-console.log(chaoMung("Lan"));   // Xin chào, Lan!
-console.log(chaoMung("Hùng"));  // Xin chào, Hùng!</code></pre>
-<p>Trong TypeScript, bạn <strong>phải chỉ định kiểu dữ liệu</strong> cho tham số. Kiểu trả về có thể để TypeScript tự suy luận, nhưng nên viết rõ để code dễ đọc hơn.</p>
 
-<h3>3. Arrow Function (Hàm mũi tên)</h3>
-<p>Arrow function là cách viết ngắn gọn hơn, được sử dụng rất phổ biến trong JavaScript/TypeScript hiện đại:</p>
-<pre><code>// Cú pháp arrow function (ví dụ minh họa):
-// const tenHam = (thamSo: kieuDuLieu): kieuTraVe => {
-//   return ketQua;
-// };
+// Giờ tính lương chỉ cần 1 dòng cho mỗi nhân viên!
+console.log("Lương NV1:", tinhLuong(10_000_000, 1.5));
+// Kết quả: Lương NV1: 15000000
 
-// Ví dụ thực tế:
-const tinhHieu = (a: number, b: number): number => {
-  return a - b;
-};
-console.log("tinhHieu(10, 3):", tinhHieu(10, 3)); // 7</code></pre>
-<p>Nếu function chỉ có một dòng return, bạn có thể viết ngắn hơn nữa:</p>
-<pre><code>const cong = (a: number, b: number): number => a + b;
-console.log("cong(5, 7):", cong(5, 7));   // 12
-console.log("cong(10, 20):", cong(10, 20)); // 30</code></pre>
-<p>Arrow function rất phổ biến khi dùng làm callback (sẽ nói ở phần sau).</p>
+console.log("Lương NV2:", tinhLuong(12_000_000, 2));
+// Kết quả: Lương NV2: 24000000
 
-<h3>4. Tham số và kiểu trả về</h3>
-<p>TypeScript yêu cầu bạn chỉ định kiểu cho mỗi tham số. Điều này giúp phát hiện lỗi sớm:</p>
+console.log("Lương NV3:", tinhLuong(8_000_000, 1.2));
+// Kết quả: Lương NV3: 9600000</code></pre>
+<p>Cấu trúc của hàm:</p>
 <ul>
-<li><strong>Tham số bắt buộc</strong>: Phải truyền khi gọi function — <code>function greet(name: string)</code></li>
-<li><strong>Kiểu trả về</strong>: Đặt sau dấu ngoặc đóng — <code>function add(a: number, b: number): number</code></li>
+<li><code>function tinhLuong</code> — từ khóa <code>function</code> + tên hàm</li>
+<li><code>(luongCoBan: number, heSo: number)</code> — <strong>tham số</strong> (dữ liệu đầu vào)</li>
+<li><code>: number</code> — kiểu dữ liệu của <strong>giá trị trả về</strong></li>
+<li><code>return luongCoBan * heSo</code> — trả về kết quả ra ngoài</li>
 </ul>
 
-<h3>5. Default Parameters (Tham số mặc định)</h3>
-<p>Bạn có thể gán giá trị mặc định cho tham số. Nếu người gọi không truyền giá trị, giá trị mặc định sẽ được sử dụng:</p>
-<pre><code>function chao(ten: string, loiChao: string = "Xin chào"): string {
-  return loiChao + ", " + ten + "!";
+<div class="challenge" data-expected="Thưởng NV An: 3000000&#10;Thưởng NV Bình: 5000000">
+  <div class="challenge-prompt">Viết hàm <code>tinhThuong</code> nhận <code>luong</code> (number) và <code>thangLam</code> (number), trả về thưởng = luong * thangLam / 12. Gọi hàm cho An (luong 12000000, 3 tháng) và Bình (luong 12000000, 5 tháng):</div>
+  <pre><code>function tinhThuong(luong: number, thangLam: number): ___ {
+  return ___ * thangLam / 12;
 }
-console.log(chao("An"));           // Xin chào, An! (dùng giá trị mặc định)
-console.log(chao("An", "Hello"));  // Hello, An! (truyền giá trị riêng)
-console.log(chao("Bình"));         // Xin chào, Bình!</code></pre>
 
-<h3>6. Optional Parameters (Tham số tùy chọn)</h3>
-<p>Thêm dấu <code>?</code> sau tên tham số để đánh dấu nó là tùy chọn (không bắt buộc phải truyền):</p>
-<pre><code>function taoProfile(ten: string, tuoi?: number): string {
-  if (tuoi !== undefined) {
-    return ten + " - " + tuoi + " tuổi";
-  }
-  return ten;
+console.log("Thưởng NV An:", tinhThuong(12_000_000, ___));
+console.log("Thưởng NV Bình:", ___(12_000_000, 5));</code></pre>
+</div>
+
+<h3>3. Tham số và giá trị trả về</h3>
+<p>Giờ có yêu cầu mới: tính <strong>lương thực nhận</strong> sau khi trừ thuế. Hàm có thể gọi hàm khác — đó là sức mạnh của function:</p>
+<pre><code>function tinhLuong(luongCoBan: number, heSo: number): number {
+  return luongCoBan * heSo;
 }
-console.log(taoProfile("An"));       // "An" (không truyền tuổi)
-console.log(taoProfile("Bình", 25)); // "Bình - 25 tuổi" (có truyền tuổi)</code></pre>
-<p><strong>Lưu ý</strong>: Tham số tùy chọn phải đặt SAU tham số bắt buộc. Giá trị của tham số tùy chọn khi không truyền sẽ là <code>undefined</code>.</p>
 
-<h3>7. Rest Parameters (Tham số còn lại)</h3>
-<p>Khi bạn muốn nhận một số lượng tham số không xác định, dùng rest parameters với dấu <code>...</code>:</p>
-<pre><code>function tinhTong(...cacSo: number[]): number {
-  let tong = 0;
-  for (const so of cacSo) {
-    tong += so;
-  }
-  return tong;
+function tinhThue(luong: number, thueSuat: number): number {
+  return luong * thueSuat / 100;
 }
-console.log("tinhTong(1, 2, 3):", tinhTong(1, 2, 3));             // 6
-console.log("tinhTong(10, 20, 30, 40):", tinhTong(10, 20, 30, 40)); // 100
-console.log("tinhTong(5):", tinhTong(5));                           // 5</code></pre>
 
-<h3>8. Void — Function không trả về giá trị</h3>
-<p>Khi function chỉ thực hiện hành động mà không trả về gì, dùng kiểu <code>void</code>:</p>
-<pre><code>function inThongBao(msg: string): void {
-  console.log("[THÔNG BÁO]: " + msg);
-  // không có return
+function tinhLuongThucNhan(luongCoBan: number, heSo: number, thueSuat: number): number {
+  const luongGop = tinhLuong(luongCoBan, heSo);
+  const thue = tinhThue(luongGop, thueSuat);
+  return luongGop - thue;
 }
-inThongBao("Hệ thống đang khởi động...");
-inThongBao("Đã kết nối thành công!");
-console.log("Kết quả trả về:", inThongBao("Test")); // undefined vì void</code></pre>
-<p>Function <code>void</code> rất phổ biến khi bạn chỉ muốn in ra màn hình, ghi log, hoặc thay đổi dữ liệu.</p>
 
-<h3>9. Function như giá trị và Callback</h3>
-<p>Trong TypeScript, function là <strong>first-class citizen</strong> — nghĩa là function có thể được gán cho biến, truyền như tham số, hoặc trả về từ function khác:</p>
-<pre><code>// Gán function cho biến
-const phepCong = (a: number, b: number): number => a + b;
-const phepNhan = (a: number, b: number): number => a * b;
-
-// Truyền function như tham số (callback)
-function thucHienPhepTinh(a: number, b: number, callback: (x: number, y: number) => number): number {
-  return callback(a, b);
+const luongNhan = tinhLuongThucNhan(10_000_000, 1.5, 10);
+console.log("Lương gộp:", tinhLuong(10_000_000, 1.5));
+// Kết quả: Lương gộp: 15000000
+console.log("Thuế 10%:", tinhThue(15_000_000, 10));
+// Kết quả: Thuế 10%: 1500000
+console.log("Lương thực nhận:", luongNhan);
+// Kết quả: Lương thực nhận: 13500000</code></pre>
+<p>Hàm không có <code>return</code> sẽ có kiểu trả về là <code>void</code> — tức là chỉ thực hiện hành động, không trả ra giá trị:</p>
+<pre><code>function inPhieuLuong(tenNV: string, luong: number): void {
+  console.log("--- PHIẾU LƯƠNG ---");
+  console.log("Nhân viên:", tenNV);
+  console.log("Số tiền:", luong);
 }
-console.log("Phép cộng 5 + 3:", thucHienPhepTinh(5, 3, phepCong));   // 8
-console.log("Phép nhân 5 * 3:", thucHienPhepTinh(5, 3, phepNhan));   // 15
-console.log("Phép trừ 10 - 4:", thucHienPhepTinh(10, 4, (a, b) => a - b)); // 6</code></pre>
-<p><strong>Callback function</strong> là function được truyền vào function khác như tham số. Đây là pattern rất quan trọng và bạn sẽ gặp nó ở khắp nơi trong TypeScript và Playwright.</p>
+
+inPhieuLuong("An", 13_500_000);
+// Kết quả:
+// --- PHIẾU LƯƠNG ---
+// Nhân viên: An
+// Số tiền: 13500000</code></pre>
+
+<div class="challenge" data-expected="Lương gộp: 24000000&#10;Thuế: 2400000&#10;Thực nhận: 21600000">
+  <div class="challenge-prompt">Dùng các hàm <code>tinhLuong</code> và <code>tinhThue</code> ở trên. Tính cho NV Bình: lương cơ bản 12000000, hệ số 2, thuế suất 10%. In ra lương gộp, thuế, và thực nhận:</div>
+  <pre><code>function tinhLuong(luongCoBan: number, heSo: number): number {
+  return luongCoBan * heSo;
+}
+function tinhThue(luong: number, thueSuat: number): number {
+  return luong * thueSuat / 100;
+}
+
+const luongGop = tinhLuong(12_000_000, ___);
+const thue = ___(luongGop, 10);
+const thucNhan = luongGop - ___;
+console.log("Lương gộp:", luongGop);
+console.log("Thuế:", thue);
+console.log("Thực nhận:", thucNhan);</code></pre>
+</div>
+
+<h3>4. Arrow function — Cách viết ngắn gọn hơn</h3>
+<p>Code trên hoạt động tốt, nhưng có thể viết <strong>ngắn gọn hơn</strong> bằng arrow function. Đây là cách viết hiện đại, phổ biến nhất trong TypeScript:</p>
+<pre><code>// Function thường
+function tinhLuong(luongCoBan: number, heSo: number): number {
+  return luongCoBan * heSo;
+}
+
+// Arrow function — viết ngắn gọn hơn
+const tinhLuongArrow = (luongCoBan: number, heSo: number): number => {
+  return luongCoBan * heSo;
+};
+
+// Cả hai cho cùng kết quả
+console.log("Function thường:", tinhLuong(10_000_000, 1.5));
+// Kết quả: Function thường: 15000000
+console.log("Arrow function:", tinhLuongArrow(10_000_000, 1.5));
+// Kết quả: Arrow function: 15000000</code></pre>
+<p>Khác biệt: bỏ từ khóa <code>function</code>, thêm dấu <code>=></code> (mũi tên), và gán vào biến <code>const</code>.</p>
+<p>Nếu hàm chỉ có <strong>một biểu thức</strong>, bạn có thể bỏ luôn <code>{}</code> và <code>return</code> — gọi là <strong>implicit return</strong>:</p>
+<pre><code>// Đầy đủ
+const tinhThue1 = (luong: number, thueSuat: number): number => {
+  return luong * thueSuat / 100;
+};
+
+// Implicit return — bỏ {} và return
+const tinhThue2 = (luong: number, thueSuat: number): number => luong * thueSuat / 100;
+
+console.log("Đầy đủ:", tinhThue1(15_000_000, 10));
+// Kết quả: Đầy đủ: 1500000
+console.log("Implicit return:", tinhThue2(15_000_000, 10));
+// Kết quả: Implicit return: 1500000</code></pre>
+
+<div class="challenge" data-expected="Phụ cấp NV An: 1500000&#10;Phụ cấp NV Bình: 2400000">
+  <div class="challenge-prompt">Viết arrow function <code>tinhPhuCap</code> (implicit return) nhận <code>luong</code> (number) và trả về 10% lương. Gọi cho An (luong 15000000) và Bình (luong 24000000):</div>
+  <pre><code>const tinhPhuCap = (luong: number): number => ___ * 0.1;
+
+console.log("Phụ cấp NV An:", tinhPhuCap(___));
+console.log("Phụ cấp NV Bình:", ___(24_000_000));</code></pre>
+</div>
+
+<h3>5. Default + Optional params — Hệ số mặc định, phụ cấp tùy chọn</h3>
+<p>Vấn đề tiếp theo: hầu hết nhân viên có hệ số 1 (nhân viên mới). Chỉ một số ít có hệ số cao hơn. Viết <code>tinhLuong(10_000_000, 1)</code> mỗi lần rất phiền — ta muốn hệ số <strong>mặc định là 1</strong>. Ngoài ra, một số nhân viên có phụ cấp, một số thì không.</p>
+<pre><code>// heSo mặc định = 1, phuCap là tùy chọn (optional)
+const tinhLuongDay = (
+  luongCoBan: number,
+  heSo: number = 1,
+  phuCap?: number
+): number => {
+  const luongGop = luongCoBan * heSo;
+  const tongPhuCap = phuCap ?? 0; // Nếu phuCap undefined thì dùng 0
+  return luongGop + tongPhuCap;
+};
+
+// Nhân viên mới: chỉ truyền lương cơ bản (heSo mặc định = 1, không phụ cấp)
+console.log("NV mới:", tinhLuongDay(10_000_000));
+// Kết quả: NV mới: 10000000
+
+// Nhân viên cấp cao: hệ số 2
+console.log("NV cấp cao:", tinhLuongDay(10_000_000, 2));
+// Kết quả: NV cấp cao: 20000000
+
+// Nhân viên có phụ cấp: hệ số 1.5, phụ cấp 2 triệu
+console.log("NV có phụ cấp:", tinhLuongDay(10_000_000, 1.5, 2_000_000));
+// Kết quả: NV có phụ cấp: 17000000</code></pre>
+<p><strong>Default parameter</strong> (<code>heSo: number = 1</code>): giá trị được dùng khi không truyền tham số đó. <strong>Optional parameter</strong> (<code>phuCap?: number</code>): tham số có thể có hoặc không, nếu không truyền thì giá trị là <code>undefined</code>.</p>
+
+<div class="challenge" data-expected="Thuế NV An: 1500000&#10;Thuế NV Bình: 3000000">
+  <div class="challenge-prompt">Viết arrow function <code>tinhThue</code> nhận <code>luong</code> (number) và <code>thueSuat</code> (number, mặc định 10). Trả về luong * thueSuat / 100. Gọi cho An (luong 15000000, dùng thuế mặc định) và Bình (luong 15000000, thuế 20%):</div>
+  <pre><code>const tinhThue = (luong: number, thueSuat: number = ___): number => {
+  return luong * ___ / 100;
+};
+
+console.log("Thuế NV An:", tinhThue(15_000_000));
+console.log("Thuế NV Bình:", tinhThue(15_000_000, ___));</code></pre>
+</div>
+
+<h3>6. Callback — Áp dụng hàm tính cho danh sách NV</h3>
+<p>Giờ có yêu cầu mới: áp dụng hàm tính lương cho <strong>toàn bộ danh sách nhân viên</strong>. Đây là lúc arrow function tỏa sáng nhất — làm <strong>callback</strong> cho các phương thức mảng:</p>
+<pre><code>const danhSachLuong = [8_000_000, 10_000_000, 12_000_000, 15_000_000, 20_000_000];
+
+// forEach — in lương từng NV
+console.log("--- Lương từng NV ---");
+danhSachLuong.forEach(luong => console.log("Lương:", luong));
+// Kết quả:
+// Lương: 8000000
+// Lương: 10000000
+// Lương: 12000000
+// Lương: 15000000
+// Lương: 20000000
+
+// map — tính lương sau thuế 10% cho tất cả
+const luongSauThue = danhSachLuong.map(luong => luong * 0.9);
+console.log("Lương sau thuế:", luongSauThue);
+// Kết quả: Lương sau thuế: [7200000, 9000000, 10800000, 13500000, 18000000]
+
+// filter — lọc NV lương cao (trên 12 triệu)
+const luongCao = danhSachLuong.filter(luong => luong > 12_000_000);
+console.log("Lương cao:", luongCao);
+// Kết quả: Lương cao: [15000000, 20000000]
+
+// Kết hợp: lọc lương >= 10 triệu, tính sau thuế, in ra
+console.log("--- Lương >= 10tr sau thuế ---");
+danhSachLuong
+  .filter(luong => luong >= 10_000_000)
+  .map(luong => luong * 0.9)
+  .forEach(luong => console.log("Thực nhận:", luong));
+// Kết quả:
+// Thực nhận: 9000000
+// Thực nhận: 10800000
+// Thực nhận: 13500000
+// Thực nhận: 18000000</code></pre>
+<p><strong>Callback</strong> là khi bạn truyền một hàm làm tham số cho hàm khác. Arrow function giúp callback gọn gàng hơn rất nhiều so với function thường:</p>
+<pre><code>// Không dùng arrow — dài dòng
+const kq1 = danhSachLuong.filter(function(luong) {
+  return luong > 12_000_000;
+});
+console.log("Không arrow:", kq1);
+
+// Dùng arrow — gọn gàng
+const kq2 = danhSachLuong.filter(luong => luong > 12_000_000);
+console.log("Dùng arrow:", kq2);
+// Cả hai cho cùng kết quả: [15000000, 20000000]</code></pre>
+
+<div class="challenge" data-expected="Lương sau tăng: 8800000,11000000,13200000,16500000,22000000&#10;NV lương thấp: 8800000">
+  <div class="challenge-prompt">Cho mảng <code>danhSachLuong</code>. Dùng <code>map</code> để tăng lương 10% cho tất cả NV. Sau đó dùng <code>filter</code> trên kết quả để lọc NV có lương sau tăng dưới 10 triệu:</div>
+  <pre><code>const danhSachLuong = [8_000_000, 10_000_000, 12_000_000, 15_000_000, 20_000_000];
+
+const luongSauTang = danhSachLuong.map(luong => luong * ___);
+console.log("Lương sau tăng:", luongSauTang.toString());
+
+const luongThap = luongSauTang.filter(luong => luong ___ 10_000_000);
+console.log("NV lương thấp:", luongThap.toString());</code></pre>
+</div>
+
+<h3>Tổng hợp kiến thức</h3>
+<table>
+  <tr><th>Khái niệm</th><th>Cú pháp</th><th>Ví dụ</th></tr>
+  <tr><td>Function thường</td><td><code>function tên(tham_số): kiểu_trả_về { }</code></td><td><code>function tinhLuong(l: number): number { return l; }</code></td></tr>
+  <tr><td>Arrow function</td><td><code>const tên = (tham_số): kiểu_trả_về => { }</code></td><td><code>const tinhLuong = (l: number): number => { return l; }</code></td></tr>
+  <tr><td>Implicit return</td><td><code>const tên = (tham_số): kiểu => biểu_thức</code></td><td><code>const nhanDoi = (n: number): number => n * 2</code></td></tr>
+  <tr><td>Default parameter</td><td><code>(tham_số: kiểu = giá_trị_mặc_định)</code></td><td><code>(heSo: number = 1)</code></td></tr>
+  <tr><td>Optional parameter</td><td><code>(tham_số?: kiểu)</code></td><td><code>(phuCap?: number)</code></td></tr>
+  <tr><td>Hàm void</td><td><code>function tên(): void { }</code></td><td><code>function inLog(): void { console.log("..."); }</code></td></tr>
+  <tr><td>Callback</td><td>Truyền hàm làm tham số</td><td><code>arr.map(x => x * 2)</code></td></tr>
+</table>
